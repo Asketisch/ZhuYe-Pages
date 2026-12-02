@@ -1,0 +1,10 @@
+title: 烛夜 ZhuYe
+description: 一个引擎，两种界面。为你的 AI Agent 工作流点一盏灯。
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://zhuye.info
+root: /
+permalink: :year/:month/:day/:title/
+theme: zhuye
+highlight:
+  enable: false

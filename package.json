@@ -1,0 +1,21 @@
+{
+  "name": "zhuye-pages",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "assets": "node tools/sync-assets.mjs",
+    "build": "npm run assets && hexo generate",
+    "clean": "hexo clean",
+    "server": "npm run assets && hexo server"
+  },
+  "dependencies": {
+    "hexo": "^7.3.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.0",
+    "hexo-server": "^3.0.0"
+  },
+  "hexo": {
+    "version": "7.3.0"
+  }
+}
