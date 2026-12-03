@@ -9,6 +9,8 @@
   });
   const lang = document.querySelector('[data-language]');
   lang?.addEventListener('click', () => { try { localStorage.setItem('zhuye-language', lang.dataset.language); } catch (_) {} });
+  const leaderboard = document.querySelector('[data-leaderboard-language]');
+  leaderboard?.addEventListener('click', () => { try { localStorage.setItem('zhuye-language', leaderboard.dataset.leaderboardLanguage); } catch (_) {} });
   // The language preference applies only at the default landing page; direct links stay shareable.
   try {
     const home = document.querySelector('.brand')?.getAttribute('href');

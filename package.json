@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "assets": "node tools/sync-assets.mjs",
-    "build": "npm run assets && hexo generate --force",
+    "build": "npm run assets && hexo clean && hexo generate",
+    "test:leaderboards": "node --test tests/*.test.cjs",
     "clean": "hexo clean",
-    "server": "npm run assets && hexo server"
+    "server": "npm run build && hexo server"
   },
   "dependencies": {
     "hexo": "^7.3.0",

@@ -1,0 +1,168 @@
+---
+layout: false
+---
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Leaderboards Hub — Global Open Mirror &amp; Unified Static JSON API for LLM Benchmarks</title>
+  <meta name="description" content="Aggregated AI model leaderboards (Arena, LiveBench, Rank, LLM2014, BenchLM) with direct public JSON endpoints for global accessibility." />
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('zhuye-theme') || localStorage.getItem('lb_theme') || 'auto'; } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/leaderboards/css/style.css" />
+  <script>
+    window.__SITE_ROOT__ = "/leaderboards/";
+    window.__ZHUYE_HOME__ = "/";
+  </script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">✳</div>
+      <div>
+        <h1 class="brand-title" data-i18n="siteTitle">LLM Leaderboards Hub</h1>
+        <p class="brand-subtitle" data-i18n="siteSubtitle">全球可直连的多源大模型评测镜像与开放 JSON 接口</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <a id="return-home" class="home-link" href="/" data-dash="backHome">← 返回烛夜首页</a>
+      <button id="btn-api-drawer" class="btn btn-outline" type="button" data-i18n="openApiBtn">
+        开放 JSON API
+      </button>
+      <button id="btn-lang" class="btn btn-ghost" type="button" aria-label="Switch language">
+        EN / 中文
+      </button>
+      <button id="btn-theme" class="btn btn-ghost" type="button" aria-label="Toggle color theme">
+        ◐
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container main-content">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">THE MODEL LANDSCAPE <span> / </span> 01</p>
+      <h2 id="hero-title" data-dash="heroTitle">把模型选择，<br>变得清晰一点。</h2>
+      <p class="hero-copy" data-dash="heroCopy">从综合能力到调用成本，用数据找到适合你的 AI 模型。</p>
+      <a class="hero-link" href="#overview" data-dash="explore">探索排行榜 <span>↘</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span>MODEL<br>INTELLIGENCE<br>INDEX<span class="art-dot">.</span></span><i>01 / DATA SIGNAL</i></div>
+  </section>
+
+  <p id="data-error" class="empty-state hidden" role="alert"></p>
+  <div id="overview" class="section-heading"><div><p class="eyebrow">01 / OVERVIEW</p><h2 data-dash="overview">数据概览</h2></div><span class="live-indicator"><i></i> DATA SNAPSHOT</span></div>
+  <section class="status-strip" id="status-strip">
+    <div class="kpi-card">
+      <span class="kpi-label" data-i18n="kpiSources">已接入开放源</span>
+      <strong class="kpi-value" id="kpi-sources-count">—</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label" data-i18n="kpiModels">跨榜归一化模型数</span>
+      <strong class="kpi-value" id="kpi-models-count">—</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label" data-i18n="kpiUpdated">最近同步时间 (UTC)</span>
+      <strong class="kpi-value kpi-mono" id="kpi-last-sync">—</strong>
+    </div>
+    <div class="kpi-card kpi-endpoint-card">
+      <span class="kpi-label" data-i18n="kpiCurrentJson">当前视图直连 JSON</span>
+      <div class="endpoint-inline">
+        <code id="current-json-url">/api/v1/manifest.json</code>
+        <button id="btn-copy-current" class="btn-mini" type="button" data-i18n="copyBtn">复制</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="insights" aria-labelledby="insights-title">
+    <div class="section-heading"><div><p class="eyebrow">02 / INTELLIGENCE &amp; COST</p><h2 id="insights-title" data-dash="insights">能力与价格，一起看</h2><p data-dash="insightsDesc">越靠左价格越低，越靠上综合能力越强。连线标出各价位的最优选择。</p></div></div>
+    <div class="insights-grid">
+      <div class="chart-card"><div class="card-top"><div><span class="eyebrow">API VALUE MAP</span><h3 data-dash="chartTitle">能力 / 调用成本</h3></div><span class="chart-legend"><i></i><span data-dash="frontier">最优选择线</span></span></div>
+        <div class="ratio-control"><label for="input-ratio" data-dash="ratio">输入比例</label><input id="input-ratio" type="range" min="0" max="100" value="75" step="5"><output id="ratio-value" for="input-ratio">75% / 25%</output></div>
+        <div id="cost-chart" class="cost-chart" role="img" aria-label="Model capability and estimated API cost"></div>
+        <div id="frontier-list" class="frontier-list" aria-label="Best models for the cost"></div>
+        <p class="chart-note" data-dash="chartNote">费用按每百万 token 的输入与输出价格加权估算，不代表单次任务成本。仅展示有正式综合排名及完整价格的模型。</p>
+      </div>
+      <div class="top-card"><div class="card-top"><div><span class="eyebrow">THE LEADERBOARD</span><h3 data-dash="topModels">综合能力 TOP 10</h3></div><span class="card-code">SCORE / 100</span></div><div id="top-models" class="top-models"></div><a href="#leaderboard-panel" class="see-all" data-dash="allModels">查看完整排行榜 <span>↗</span></a></div>
+    </div>
+    <p class="method-note" data-dash="method">综合分为多源相对评分，至少覆盖两个评测支柱才参与正式排名；不同覆盖范围可能影响可比性。</p>
+  </section>
+
+  <section class="plans-section" aria-labelledby="plans-title"><div class="section-heading"><div><p class="eyebrow">03 / SUBSCRIPTION PLANS</p><h2 id="plans-title" data-dash="plans">按预算比较订阅</h2><p data-dash="plansDesc">在相同月费档位里查看模型和套餐。用量限制与实际价格请以来源为准。</p></div></div>
+    <div class="plans-card"><div class="plans-controls"><div class="segmented" id="plan-types"><button type="button" data-kind="chat" class="active" data-dash="chat">聊天</button><button type="button" data-kind="coding" data-dash="coding">编程</button><button type="button" data-kind="other" data-dash="other">待分类</button></div><label><span data-dash="budget">月费预算</span> <select id="plan-tier" class="select-input"><option value="all" data-dash="allTiers">全部档位</option><option value="free" data-dash="free">免费</option><option value="10">$0–10</option><option value="30">$10–30</option><option value="100">$30–100</option><option value="above">$100+</option><option value="unknown" data-dash="unknown">价格未公开</option></select></label></div><div id="plan-results" class="plan-results"></div><p class="chart-note" data-dash="plansNote">数据源仅提供部分模型的低成本套餐记录，并非完整套餐目录；未公开的用量和限制不作推断。</p><a id="plans-source" class="source-link" href="https://tokenews.xyz/" target="_blank" rel="noopener noreferrer" data-dash="source">来源 ↗</a></div>
+  </section>
+
+  <div class="section-heading matrix-heading"><div><p class="eyebrow">04 / EXPLORE THE DATA</p><h2 data-dash="details">查看完整数据</h2></div></div>
+
+  <nav class="view-tabs" id="view-tabs" aria-label="Leaderboard views">
+    <button class="tab-btn active" data-view="unified" type="button" data-i18n="tabUnified">
+      跨榜全景矩阵
+    </button>
+    <div id="source-tabs-mount" class="source-tabs-group"></div>
+    <button class="tab-btn" data-view="directory" type="button" data-i18n="tabDirectory">
+      全网榜单导航与协议
+    </button>
+  </nav>
+
+  <section class="toolbar" id="table-toolbar">
+    <div class="search-wrap">
+      <input
+        id="search-input"
+        type="search"
+        class="search-input"
+        placeholder="搜索模型名称或标准 ID（如 claude, gpt, gemini, qwen, deepseek）..."
+        data-i18n-placeholder="searchPlaceholder"
+      />
+    </div>
+    <div class="filter-wrap">
+      <select id="provider-select" class="select-input" aria-label="Filter by provider">
+        <option value="all" data-i18n="allProviders">全部厂商</option>
+      </select>
+    </div>
+  </section>
+
+  <section id="source-banner" class="source-banner hidden"></section>
+
+  <section class="table-card" id="leaderboard-panel">
+    <div class="table-scroll">
+      <table class="lb-table" id="lb-table">
+        <thead id="lb-thead"></thead>
+        <tbody id="lb-tbody"></tbody>
+      </table>
+    </div>
+    <div id="empty-state" class="empty-state hidden"></div>
+  </section>
+
+  <section id="directory-panel" class="directory-grid hidden"></section>
+</main>
+
+<aside id="api-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="api-modal-title" data-i18n="apiModalTitle">外网直连静态 JSON 接口列表</h2>
+      <button id="btn-close-modal" class="btn-icon" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="modal-desc" data-i18n="apiModalDesc">
+      所有接口均为构建期静态生成的标准 JSON，已通过 _headers 配置 Access-Control-Allow-Origin: *，支持浏览器前端、Python 脚本或第三方应用直接跨域拉取。
+    </p>
+    <div id="api-endpoints-list" class="api-list"></div>
+  </div>
+</aside>
+
+<footer class="footer container">
+  <p data-i18n="footerNote">
+    数据由 GitHub Actions 定时从上游公开数据集与授权接口同步，各基准原始版权与评测解释权归原发布方所有。
+  </p>
+  <p>Data includes <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">Arena leaderboard dataset (CC BY 4.0)</a> and third-party reports compiled by <a href="https://llmleaderboard.com/data-license" target="_blank" rel="noopener noreferrer">Rank</a>. Sources retain their own terms.</p>
+</footer>
+
+  <script src="/leaderboards/js/data.js" defer></script>
+  <script src="/leaderboards/js/app.js" defer></script>
+  <script src="/leaderboards/js/dashboard-math.js" defer></script>
+  <script src="/leaderboards/js/dashboard.js" defer></script>
+</body>
+</html>
