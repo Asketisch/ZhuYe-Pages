@@ -703,15 +703,19 @@
     });
 
     var modal = document.getElementById("api-modal");
-    document.getElementById("btn-api-drawer").addEventListener("click", function () {
+    var apiDrawer = document.getElementById("btn-api-drawer");
+    apiDrawer.addEventListener("click", function () {
       populateApiModal();
-      modal.classList.remove("hidden");
+      modal.showModal();
     });
     document.getElementById("btn-close-modal").addEventListener("click", function () {
-      modal.classList.add("hidden");
+      modal.close();
     });
     modal.addEventListener("click", function (e) {
-      if (e.target === modal) modal.classList.add("hidden");
+      if (e.target === modal) modal.close();
+    });
+    modal.addEventListener("close", function () {
+      apiDrawer.focus();
     });
   }
 

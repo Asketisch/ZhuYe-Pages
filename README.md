@@ -13,6 +13,21 @@ npm run test:leaderboards  # 校验榜单子路径和接口
 
 首页和介绍页直接使用 `ZhuYe-CLI/res/main.jpg`（TUI）与 `ZhuYe-Desktop/res/main.jpg`（桌面主图）。替换对应项目的原图后，在官网运行 `npm run build` 即可同步更新。
 
+## Desktop 下载
+
+首页使用 `source/_data/downloads.json` 中经核验的 Desktop Release 快照，并在浏览器中优先查询 GitHub 的最新稳定版，失败时通过 gh-proxy 查询。成功的结果在浏览器缓存 15 分钟；请求失败不会清除上次可用的数据，缓存状态会显示核验日期。安装包链接来自 Release 实际资产，同时提供加速和 GitHub 直链。系统或架构无法可靠识别时，访客可手动选择；没有安装包的平台显示不可用。
+
+快照是首次访问及网络不可用时的后备数据，维护者应在重要版本发布后更新快照并重新构建。开发版截图与已发布安装包可能不同，页面需保留版本说明。
+
+## 用户反馈与赞助
+
+赞助页面位于 `/sponsors/` 和 `/en/sponsors/`。目前没有已公开的赞助名单，因此页面显示空状态。首页反馈由 `source/_data/testimonials.yml` 管理；添加获得展示许可的真实反馈后重新构建，每条包含 `quote` 与 `author`，多条反馈会滚动展示，减少动态效果设置下可手动横向浏览。尚无反馈时显示空状态。
+
+```yaml
+- quote: "用户的真实反馈"
+  author: "经授权展示的署名"
+```
+
 网站部署在子路径时，修改 `_config.yml` 中的 `url` 和 `root`。内容位于 `themes/zhuye/layout/` 与 `themes/zhuye/_config.yml`，页面入口位于 `source/`。
 
 ## 模型排行榜

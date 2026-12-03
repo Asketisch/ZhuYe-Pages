@@ -14,7 +14,7 @@ engine:
     features:
       - ["Run it where you need it", "Embed in Rust or connect your service through the Python or TypeScript SDK."]
       - ["Choose a model", "Connect supported providers and use routing and fallback rules to fit your workload."]
-      - ["Keep control of tools", "Use permissions and hooks to decide how tools can run."]
+      - ["Keep control of tools", "Set tool permissions and use hooks to allow, review, or block calls."]
     start: Choose how to integrate
     startText: Embed the Rust library in your process or use a Python or TypeScript SDK to drive a persistent agent session. Configure a model provider for the tool examples.
     link: Read the SDK integration guide
@@ -34,7 +34,7 @@ engine:
     features:
       - ["按产品架构接入", "用 Rust 在进程内嵌入，或通过 Python 和 TypeScript SDK 从现有服务调用。"]
       - ["按任务选择模型", "接入支持的模型服务，按任务配置模型路由与回退。"]
-      - ["掌控工具权限", "通过权限与钩子控制工具如何运行。"]
+      - ["掌控工具权限", "通过权限规则和钩子放行、审批或拦截工具调用。"]
     start: 选择接入方式
     startText: Rust 项目可以直接嵌入库，Python 和 TypeScript 项目可以使用 SDK 驱动常驻会话。运行下列工具示例前，先配置模型服务。
     link: 阅读 SDK 接入指南
@@ -91,7 +91,7 @@ desktop:
     name: ZhuYe Desktop
     label: Native desktop client
     title: Pick up a task where you left off
-    intro: Use a native desktop workspace built with Rust and GPUI to organize conversations and return to ongoing work.
+    intro: Organize conversations and return to ongoing work. The development version uses a native Rust and GPUI workspace.
     example: Turn a spring outing notice into a checklist
     prompt: Meet at the school gate at 8:30 on Saturday. Bring water and lunch. Submit the permission slip on Friday. Turn this into a checklist.
     result: A checklist for the Friday permission slip, Saturday’s meeting time and place, and what to pack.
@@ -102,18 +102,18 @@ desktop:
     features:
       - ["Organize by workspace", "Group conversations, pin important sessions, and return to them from the sidebar."]
       - ["See what happened", "Review plans and tool approvals. Developers can inspect code diffs alongside their conversation."]
-      - ["Work in a native window", "Use a native GPUI interface, including Chinese input support and an integrated terminal."]
+      - ["A native desktop experience", "The GPUI development version supports Chinese input and includes an integrated terminal."]
     start: Open the desktop app
-    startText: The documented quick install is for Apple silicon Macs. The build guide covers macOS, Linux, and Windows.
+    startText: Check Releases for current packages. The source build below is for Apple silicon Macs. The build guide also covers Linux and Windows.
     link: Build and installation guide
     url: https://github.com/Asketisch/ZhuYe-Desktop/blob/main/README.en.md
     imageAlt: Actual ZhuYe Desktop home screen showing workspaces, conversations, and the message composer
-    imageCaption: ZhuYe Desktop home screen
+    imageCaption: Development interface preview; the current release may differ.
   zh:
     name: ZhuYe Desktop
     label: 原生桌面客户端
     title: 上次的事，打开就能接着做
-    intro: 在基于 Rust 与 GPUI 的原生桌面工作台里整理会话，随时回来继续手头的任务。
+    intro: 在桌面工作台里整理会话，随时回来继续手头的任务。开发版采用 Rust 与 GPUI 构建原生界面。
     example: 把春游通知整理成清单
     prompt: 周六 8:30 在校门口集合，自带水和午饭，周五交回执。帮我整理成清单。
     result: 得到一份清单，列出周五要交的回执、周六集合的时间地点，以及要带的物品。
@@ -124,10 +124,10 @@ desktop:
     features:
       - ["按工作区整理", "在侧栏按工作区归类会话，置顶重要会话并随时恢复。"]
       - ["看清任务进展", "在会话里审阅计划和工具审批，开发时也能查看代码差异。"]
-      - ["原生桌面体验", "GPUI 原生窗口支持中文输入法，并集成终端。"]
+      - ["原生桌面体验", "GPUI 开发版原生窗口支持中文输入法，并集成终端。"]
     start: 打开桌面应用
-    startText: 快速安装适用于 Apple 芯片的 Mac。构建指南涵盖 macOS、Linux 与 Windows。
+    startText: 已发布安装包见发布页。下方是 Apple 芯片 Mac 的源码构建步骤，Linux 与 Windows 的步骤见构建指南。
     link: 构建与安装指南
     url: https://github.com/Asketisch/ZhuYe-Desktop/blob/main/README.md
     imageAlt: ZhuYe Desktop 实机首页，展示工作区、会话和消息输入框
-    imageCaption: ZhuYe Desktop 实机首页
+    imageCaption: 开发版界面预览，与当前发布版本可能不同。

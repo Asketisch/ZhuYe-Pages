@@ -1,0 +1,40 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const source = fs.readFileSync(require.resolve('../themes/zhuye/source/js/site.js'), 'utf8');
+
+test('language preference and switch retain the current query and anchor', () => {
+  const lang = { href: 'https://zhuye.info/en/', dataset: { language: 'en' }, addEventListener() {} };
+  let redirected;
+  const location = {
+    href: 'https://zhuye.info/?from=docs#download', pathname: '/', search: '?from=docs', hash: '#download',
+    replace(value) { redirected = value; },
+  };
+  const document = {
+    documentElement: { lang: 'zh-CN', dataset: {} },
+    querySelector(selector) {
+      if (selector === '[data-language]') return lang;
+      if (selector === '.brand') return { getAttribute: () => '/' };
+      return null;
+    },
+  };
+  vm.runInNewContext(source, { document, location, URL, localStorage: { getItem: () => 'en' } });
+  assert.equal(lang.href, 'https://zhuye.info/en/?from=docs#download');
+  assert.equal(redirected, lang.href);
+});
+
+test('desktop download actions lead to the corresponding language homepage', () => {
+  const ejs = require('ejs');
+  const template = fs.readFileSync(require.resolve('../themes/zhuye/layout/product.ejs'), 'utf8');
+  const product = { steps: [], features: [], name: 'Desktop', label: '', title: '', intro: '', imageAlt: '', imageCaption: '', example: '', prompt: '', result: '', start: '', startText: '', url: '#', link: '' };
+  for (const [lang, expected] of [['zh-CN', '/#download'], ['en', '/en/#download']]) {
+    const output = ejs.render(template, {
+      page: { lang, product: 'desktop' },
+      site: { data: { products: { desktop: { zh: product, en: product } }, product_examples: { desktop: 'build' } } },
+      url_for: (path) => '/' + path, partial: () => '',
+    });
+    assert.ok(output.includes(`href="${expected}"`), `${lang} should link to ${expected}`);
+  }
+});

@@ -1,0 +1,22 @@
+<% const en = page.lang === 'en'; %>
+<div class="shell sponsorship">
+  <header class="sponsorship-intro">
+    <h1><%= page.title %></h1>
+    <p><%= en ? 'Support the development and maintenance of ZhuYe, an open-source AI agent runtime and its terminal and desktop clients.' : '支持烛夜开源 AI Agent 运行时及终端、桌面客户端的开发与维护。' %></p>
+  </header>
+  <div class="sponsorship-grid">
+    <section class="sponsorship-card" aria-labelledby="sponsors-heading">
+      <h2 id="sponsors-heading"><%= en ? 'Sponsors' : '赞助商' %></h2>
+      <div class="sponsorship-empty">
+        <p><%= en ? 'No sponsors have been announced yet.' : '暂无已公开的赞助商。' %></p>
+      </div>
+    </section>
+    <% if (config.contact_email) { %>
+    <section class="sponsorship-card sponsorship-contact" aria-labelledby="sponsorship-contact-heading">
+      <h2 id="sponsorship-contact-heading"><%= en ? 'Get in touch' : '联系合作' %></h2>
+      <p><%= en ? 'Email us to discuss sponsorship or other ways to support the project.' : '欢迎通过邮件沟通赞助或其他支持项目的方式。' %></p>
+      <a class="button primary" href="mailto:<%= config.contact_email %>"><%= en ? 'Email us' : '发送邮件' %></a>
+    </section>
+    <% } %>
+  </div>
+</div>

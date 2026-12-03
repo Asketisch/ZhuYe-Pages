@@ -8,6 +8,12 @@
     try { localStorage.setItem('zhuye-theme', next); } catch (_) {}
   });
   const lang = document.querySelector('[data-language]');
+  if (lang) {
+    const target = new URL(lang.href, location.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    lang.href = target.href;
+  }
   lang?.addEventListener('click', () => { try { localStorage.setItem('zhuye-language', lang.dataset.language); } catch (_) {} });
   const leaderboard = document.querySelector('[data-leaderboard-language]');
   leaderboard?.addEventListener('click', () => { try { localStorage.setItem('zhuye-language', leaderboard.dataset.leaderboardLanguage); } catch (_) {} });

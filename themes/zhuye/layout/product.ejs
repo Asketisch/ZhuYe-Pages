@@ -6,25 +6,35 @@ const desktop = page.product === 'desktop';
 const product = site.data.products[page.product][en ? 'en' : 'zh'];
 const screenshot = desktop ? 'desktop.jpg' : 'cli.jpg';
 const code = site.data.product_examples;
+const repository = desktop ? 'ZhuYe-Desktop' : 'ZhuYe-CLI';
+const flow = en ? ['Your app', 'ZhuYe runtime', 'Model and tools'] : ['你的应用', '烛夜运行时', '模型与工具'];
 %>
-<div class="product-detail">
+<div class="product-detail product-detail--<%= page.product %>">
   <section class="shell product-intro">
     <nav class="breadcrumbs" aria-label="<%= en ? 'Breadcrumbs' : '面包屑导航' %>">
       <a href="<%- url_for(base) %>"><%= en ? 'Home' : '首页' %></a>
       <span aria-hidden="true">/</span><%= product.name %>
     </nav>
-    <div class="product-intro-content<%= engine ? '' : ' product-intro-content--with-image' %>">
+    <div class="product-intro-content">
       <div class="product-intro-copy">
         <p class="product-label"><%= product.name %> · <%= product.label %></p>
         <h1><%= product.title %></h1>
-        <%- partial('_partial/epigraph') %>
         <p class="product-lead"><%= product.intro %></p>
         <div class="actions">
-          <a class="button primary" href="#get-started"><%= en ? 'Get started' : '开始使用' %></a>
+          <a class="button primary" href="<%- desktop ? url_for(base) + '#download' : (engine ? '#sdk' : '#get-started') %>"><%= desktop ? (en ? 'Download Desktop' : '下载 Desktop') : (engine ? (en ? 'Explore the SDKs' : '查看 SDK') : (en ? 'Get started' : '开始使用')) %></a>
           <a class="button secondary" href="#example"><%= en ? 'See an example' : '查看使用示例' %></a>
         </div>
       </div>
-      <% if (!engine) { %>
+      <% if (engine) { %>
+        <figure class="product-runtime-flow">
+          <figcaption><%= en ? 'One turn in an embedded agent' : '嵌入式 Agent 如何处理一轮请求' %></figcaption>
+          <ol aria-label="<%= en ? 'Request path' : '请求路径' %>">
+            <li><strong><%= flow[0] %></strong><span><%= en ? 'Conversation and context' : '会话与上下文' %></span></li>
+            <li><strong><%= flow[1] %></strong><span><%= en ? 'State, permissions and hooks' : '状态、权限与钩子' %></span></li>
+            <li><strong><%= flow[2] %></strong><span><%= en ? 'Model calls and registered functions' : '模型调用与已注册函数' %></span></li>
+          </ol>
+        </figure>
+      <% } else { %>
         <figure class="product-capture">
           <div class="screen">
             <img src="<%- url_for('assets/generated/' + screenshot) %>" alt="<%= product.imageAlt %>" width="<%= desktop ? 2560 : 1720 %>" height="<%= desktop ? 1600 : 998 %>" loading="eager" fetchpriority="high">
@@ -33,6 +43,7 @@ const code = site.data.product_examples;
         </figure>
       <% } %>
     </div>
+    <%- partial('_partial/epigraph') %>
   </section>
 
   <section class="shell product-example" id="example" aria-labelledby="product-example-title">
@@ -66,7 +77,13 @@ const code = site.data.product_examples;
       <div class="product-start-copy">
         <h2 id="product-start-title"><%= product.start %></h2>
         <p><%= product.startText %></p>
-        <a class="text-link" href="<%= product.url %>"><%= product.link %> <span aria-hidden="true">↗</span></a>
+        <div class="product-start-links">
+          <% if (desktop) { %><a class="text-link" href="<%- url_for(base) + '#download' %>"><%= en ? 'Choose a Desktop download' : '选择 Desktop 下载版本' %></a><% } %>
+          <a class="text-link" href="<%= product.url %>"><%= product.link %> <span aria-hidden="true">↗</span></a>
+          <% if (!engine) { %>
+            <a class="text-link" href="https://github.com/Asketisch/<%= repository %>/releases"><%= en ? 'View releases' : '查看发布版本' %> <span aria-hidden="true">↗</span></a>
+          <% } %>
+        </div>
       </div>
       <% if (engine) { %>
         <div class="product-sdk" id="sdk">
@@ -92,7 +109,7 @@ const code = site.data.product_examples;
         </div>
       <% } else { %>
         <figure class="product-code">
-          <figcaption><%= desktop ? (en ? 'macOS · Apple silicon' : 'macOS · Apple 芯片') : (en ? 'Terminal' : '终端') %></figcaption>
+          <figcaption><%= desktop ? (en ? 'Build from source · Apple silicon' : '从源码构建 · Apple 芯片') : (en ? 'Build from source · Terminal' : '从源码构建 · 终端') %></figcaption>
           <pre tabindex="0"><code><%= code[page.product].trim() %></code></pre>
         </figure>
       <% } %>

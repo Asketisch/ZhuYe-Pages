@@ -1,0 +1,45 @@
+{
+    "assets": [
+        {
+            "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.8/ZhuYe_0.0.8_aarch64.dmg",
+            "digest": "sha256:7d84a68cd78859ada6967ad6a143cc216985f17c906f8cb5042c4092bcf30a75",
+            "name": "ZhuYe_0.0.8_aarch64.dmg",
+            "size": 27794666,
+            "state": "uploaded"
+        },
+        {
+            "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.8/ZhuYe_0.0.8_amd64.AppImage",
+            "digest": "sha256:18e7c4190ab1cf4bcdf42313082d9d505e545ca68f661f63d5b2f8254f234245",
+            "name": "ZhuYe_0.0.8_amd64.AppImage",
+            "size": 104581624,
+            "state": "uploaded"
+        },
+        {
+            "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.8/ZhuYe_0.0.8_amd64.deb",
+            "digest": "sha256:8f40d715ddfe86cdc045e38c907165049a8de11b41f50593478d47ceef2924e6",
+            "name": "ZhuYe_0.0.8_amd64.deb",
+            "size": 29454430,
+            "state": "uploaded"
+        },
+        {
+            "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.8/ZhuYe_0.0.8_x64.dmg",
+            "digest": "sha256:7da3c1b0d6b63e5dd30347e0263123a1abf0e952944812f894efaee62640603d",
+            "name": "ZhuYe_0.0.8_x64.dmg",
+            "size": 30218001,
+            "state": "uploaded"
+        },
+        {
+            "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.8/ZhuYe_0.0.8_x64_en-US.msi",
+            "digest": "sha256:e576b935e3773c62de22821c250d83f0a7780bee00bee68ebdd2fa00f7fe231b",
+            "name": "ZhuYe_0.0.8_x64_en-US.msi",
+            "size": 28790784,
+            "state": "uploaded"
+        }
+    ],
+    "checked_at": "2026-12-03T16:35:53Z",
+    "draft": false,
+    "html_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/tag/v0.0.8",
+    "prerelease": false,
+    "published_at": "2026-11-27T01:04:10Z",
+    "tag_name": "v0.0.8"
+}

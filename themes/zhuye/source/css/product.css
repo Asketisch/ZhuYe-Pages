@@ -1,7 +1,11 @@
 .product-detail {
   --product-serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  --product-radius: 14px;
+  --product-radius: 20px;
+  --product-tone: var(--accent);
 }
+
+.product-detail--desktop { --product-tone: #9b83d3; }
+.product-detail--cli { --product-tone: #459d89; }
 
 .product-detail h1,
 .product-detail h2 {
@@ -30,14 +34,14 @@
 .product-intro {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(2.25rem, 5vw, 4rem) clamp(3.5rem, 10vw, 8rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.8rem, 7vw, 5.5rem);
 }
 
 .product-intro::after {
   position: absolute;
   z-index: -1;
   inset: 5% 0 0 30%;
-  background: radial-gradient(ellipse at 83% 42%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 68%);
+  background: radial-gradient(ellipse at 83% 42%, color-mix(in srgb, var(--product-tone) 19%, transparent), transparent 65%);
   content: "";
   pointer-events: none;
 }
@@ -46,9 +50,9 @@
   margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
 }
 
-.product-intro-content--with-image {
+.product-intro-content {
   display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.42fr);
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.22fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3rem);
 }
@@ -63,17 +67,83 @@
 
 .product-intro h1 {
   max-width: 19ch;
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.6rem, 7.2vw, 6.3rem);
+  margin: 0 0 1rem;
+  font-size: clamp(2.6rem, 5.2vw, 4.9rem);
   letter-spacing: -.045em;
 }
 
-.product-intro-content--with-image h1 {
-  font-size: clamp(2.45rem, 4.7vw, 4.45rem);
+.product-intro .actions {
+  margin-top: 1.6rem;
 }
 
-.product-intro-copy .epigraph {
-  margin-block: 0 1.2rem;
+.product-intro .button {
+  border-radius: 8px;
+}
+
+.product-intro > .epigraph {
+  margin-top: clamp(1.3rem, 3vw, 2.5rem);
+  border-width: 1px;
+  color: var(--muted);
+}
+
+.product-intro > .epigraph p { font-size: 1rem; }
+.product-intro > .epigraph cite { font-size: .8rem; }
+
+.product-runtime-flow {
+  margin: 0;
+  padding: clamp(1.1rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--product-radius);
+  background: color-mix(in srgb, var(--surface) 94%, var(--product-tone));
+  box-shadow: var(--shadow);
+}
+
+.product-runtime-flow figcaption {
+  margin-bottom: 1.1rem;
+  color: var(--amber);
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+.product-runtime-flow ol {
+  display: grid;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-runtime-flow li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .8rem;
+  padding: .7rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.product-runtime-flow li + li::before {
+  position: absolute;
+  inset-inline-start: 1.1rem;
+  bottom: 100%;
+  width: 1px;
+  height: 1.15rem;
+  background: var(--product-tone);
+  content: "";
+}
+
+.product-runtime-flow li:nth-child(2) {
+  border-color: var(--product-tone);
+  background: color-mix(in srgb, var(--surface) 90%, var(--product-tone));
+}
+
+.product-runtime-flow li span {
+  color: var(--muted);
+  font-size: .8rem;
 }
 
 .product-lead,
@@ -147,10 +217,18 @@
   margin: 0;
 }
 
+.product-capture .screen {
+  padding: clamp(.3rem, .8vw, .65rem);
+  border-color: color-mix(in srgb, var(--line) 70%, var(--product-tone));
+  border-radius: var(--product-radius);
+  background: color-mix(in srgb, var(--surface) 91%, var(--product-tone));
+}
+
 .product-capture img {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: calc(var(--product-radius) - 7px);
 }
 
 .product-capture figcaption {
@@ -198,6 +276,12 @@
 }
 
 .product-start-copy p { max-width: 46rem; }
+
+.product-start-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
 
 .product-sdk-grid {
   display: grid;
@@ -248,7 +332,7 @@
 .product-rust summary { color: var(--amber); cursor: pointer; font-weight: 750; }
 
 @media (max-width: 760px) {
-  .product-intro-content--with-image,
+  .product-intro-content,
   .product-example,
   .product-start-inner,
   .product-sdk-grid,
