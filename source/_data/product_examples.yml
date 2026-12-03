@@ -1,0 +1,77 @@
+python: |
+  from zhuye import ContentBlock, ToolOutput, ZhuyeAgent
+
+  notes = {"lighthouse": "Chapter 4: fog hides the lighthouse."}
+
+  agent = ZhuyeAgent.spawn()
+  try:
+      agent.register_tool(
+          name="find_note",
+          description="Look up a reading note by topic",
+          parameters={
+              "type": "object",
+              "properties": {"topic": {"type": "string"}},
+              "required": ["topic"],
+          },
+          handler=lambda args: ToolOutput(
+              content=[ContentBlock(
+                  type="text",
+                  text=notes.get(args["topic"], "No matching note"),
+              )],
+              is_error=False,
+              metadata={},
+              elapsed_ms=0,
+          ),
+      )
+      print(agent.prompt("Use find_note to look up lighthouse."))
+  finally:
+      agent.close()
+typescript: |
+  import { ZhuyeAgent } from 'zhuye';
+
+  const notes = new Map([
+    ['lighthouse', 'Chapter 4: fog hides the lighthouse.'],
+  ]);
+
+  const agent = await ZhuyeAgent.spawn();
+  try {
+    await agent.registerTool(
+      'find_note',
+      'Look up a reading note by topic',
+      {
+        type: 'object',
+        properties: { topic: { type: 'string' } },
+        required: ['topic'],
+      },
+      async ({ topic }) => ({
+        content: [{
+          type: 'text',
+          text: notes.get(String(topic)) ?? 'No matching note',
+        }],
+        is_error: false,
+        metadata: {},
+        elapsed_ms: 0,
+      }),
+    );
+    console.log(await agent.prompt('Use find_note to look up lighthouse.'));
+  } finally {
+    await agent.close();
+  }
+rust: |
+  use zhuye::{Submission, Zhuye};
+
+  let agent = Zhuye::builder("mock").workspace(".").build()?;
+  let mut stream = agent.submit(Submission::user_input("hello")).await;
+  while let Some(event) = stream.next().await {
+      println!("{event:?}");
+  }
+cli: |
+  git clone --recursive https://github.com/Asketisch/ZhuYe-CLI.git
+  cd ZhuYe-CLI
+  make build
+  make run
+desktop: |
+  git clone --recursive https://github.com/Asketisch/ZhuYe-Desktop.git
+  cd ZhuYe-Desktop
+  bash scripts/build.sh
+  bash scripts/install.sh

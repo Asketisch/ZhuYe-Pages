@@ -1,0 +1,133 @@
+engine:
+  en:
+    name: ZhuYe
+    label: Rust AI agent runtime
+    title: Give your product an agent
+    intro: Embed ZhuYe so people can ask your product to use its own tools, find information, and continue a task across messages.
+    example: Find a passage in a reading app
+    prompt: What did I write about the lighthouse in my reading notes?
+    result: The app finds the note about the lighthouse and uses it to answer in the same conversation.
+    steps:
+      - ["Connect the notes", "Register the app’s note lookup function as an agent tool."]
+      - ["Ask in plain language", "The agent can call that tool and use what it finds to answer."]
+      - ["Keep the conversation going", "Ask which chapter the note came from or what other notes mention the same place."]
+    features:
+      - ["Run it where you need it", "Embed in Rust or connect your service through the Python or TypeScript SDK."]
+      - ["Choose a model", "Connect supported providers and use routing and fallback rules to fit your workload."]
+      - ["Keep control of tools", "Use permissions and hooks to decide how tools can run."]
+    start: Choose how to integrate
+    startText: Embed the Rust library in your process or use a Python or TypeScript SDK to drive a persistent agent session. Configure a model provider for the tool examples.
+    link: Read the SDK integration guide
+    url: https://github.com/Asketisch/ZhuYe/blob/main/docs/sdk.en.md
+  zh:
+    name: ZhuYe
+    label: Rust AI Agent 运行时
+    title: 让你的产品也能使用 Agent
+    intro: 将烛夜嵌入产品，用户就能用自然语言查找信息、调用产品里的工具，并通过多轮对话继续任务。
+    example: 在阅读软件里找一条笔记
+    prompt: 我在阅读笔记里是怎么写那座灯塔的？
+    result: 阅读软件查到与灯塔有关的笔记，并在当前会话中根据笔记回答。
+    steps:
+      - ["接入笔记", "把应用里的笔记查询函数注册为 Agent 工具。"]
+      - ["自然提问", "Agent 可以调用笔记查询工具，再根据查到的内容回答。"]
+      - ["接着问", "继续追问笔记来自哪一章，或还有哪些笔记提到同一个地方。"]
+    features:
+      - ["按产品架构接入", "用 Rust 在进程内嵌入，或通过 Python 和 TypeScript SDK 从现有服务调用。"]
+      - ["按任务选择模型", "接入支持的模型服务，按任务配置模型路由与回退。"]
+      - ["掌控工具权限", "通过权限与钩子控制工具如何运行。"]
+    start: 选择接入方式
+    startText: Rust 项目可以直接嵌入库，Python 和 TypeScript 项目可以使用 SDK 驱动常驻会话。运行下列工具示例前，先配置模型服务。
+    link: 阅读 SDK 接入指南
+    url: https://github.com/Asketisch/ZhuYe/blob/main/docs/sdk.md
+cli:
+  en:
+    name: ZhuYe CLI
+    label: Terminal client
+    title: Work through a fix in your terminal
+    intro: Open the terminal client in a project and stay in the same session while you plan a change, run tests, and review the diff.
+    example: Fix a signup form that accepts a blank name
+    prompt: The signup form accepts a name made up of spaces. Find the cause and propose a fix with tests.
+    result: Add a regression test for whitespace-only names, run the form tests, and review the resulting diff.
+    steps:
+      - ["/plan", "Ask the agent to inspect validation and propose a fix. Approve the plan before asking it to make changes."]
+      - ["Run the tests", "Ask it to add a regression test and run your project’s test command. Check the test output in the terminal."]
+      - ["/review", "Review the current changes, including the new test and how validation handles existing valid names."]
+      - ["zhuye-cli -c", "Reopen the latest session from a new terminal to continue the review."]
+    features:
+      - ["Terminal controls", "Use slash commands to switch models or show context and usage."]
+      - ["Session history", "Resume a particular session or branch off from an earlier message."]
+      - ["Workspace settings", "Adjust themes and keymaps and manage Skills and MCP from the terminal."]
+    start: Run it in your project
+    startText: Build the client from source and configure a model provider before starting an interactive session.
+    link: Model configuration guide
+    url: https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/configuration.md
+    imageAlt: Actual ZhuYe CLI terminal interface
+    imageCaption: ZhuYe CLI running in the terminal
+  zh:
+    name: ZhuYe CLI
+    label: 终端客户端
+    title: 在终端里完成一次修复
+    intro: 在项目目录打开终端客户端，从拟定方案、运行测试到审阅改动，都可以在同一会话里完成。
+    example: 修复报名表接受空名字的问题
+    prompt: 报名表接受全是空格的名字。找出原因，并给出带测试的修复方案。
+    result: 为全空格名字补上回归用例，运行表单测试，再审阅这次改动。
+    steps:
+      - ["/plan", "请 Agent 检查校验逻辑并给出修复方案，确认后再让它动手。"]
+      - ["运行测试", "让它补上回归测试，执行项目的测试命令，并在终端查看结果。"]
+      - ["/review", "审阅当前改动，检查新增用例，以及正常输入是否仍然通过校验。"]
+      - ["zhuye-cli -c", "在新终端打开最近的会话，接着审阅。"]
+    features:
+      - ["终端内控制", "用斜杠命令切换模型，查看上下文或会话用量。"]
+      - ["会话历史", "恢复指定会话，或从历史消息派生新的会话。"]
+      - ["按习惯调整", "在终端里配置主题和快捷键，并管理 Skills 和 MCP。"]
+    start: 在你的项目里运行
+    startText: 从源码构建客户端，配置模型服务后即可开启交互会话。
+    link: 模型配置指南
+    url: https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/configuration.md
+    imageAlt: ZhuYe CLI 的实机终端界面
+    imageCaption: 运行于终端内的 ZhuYe CLI
+desktop:
+  en:
+    name: ZhuYe Desktop
+    label: Native desktop client
+    title: Pick up a task where you left off
+    intro: Use a native desktop workspace built with Rust and GPUI to organize conversations and return to ongoing work.
+    example: Turn a spring outing notice into a checklist
+    prompt: Meet at the school gate at 8:30 on Saturday. Bring water and lunch. Submit the permission slip on Friday. Turn this into a checklist.
+    result: A checklist for the Friday permission slip, Saturday’s meeting time and place, and what to pack.
+    steps:
+      - ["Paste the notice", "Open a conversation and ask for a checklist grouped by deadline and what to bring."]
+      - ["Ask a follow-up", "Ask what needs to be done on Friday, or request a shorter list to share with the family."]
+      - ["Resume later", "Reopen the conversation from the sidebar and update the list if the meeting time changes."]
+    features:
+      - ["Organize by workspace", "Group conversations, pin important sessions, and return to them from the sidebar."]
+      - ["See what happened", "Review plans and tool approvals. Developers can inspect code diffs alongside their conversation."]
+      - ["Work in a native window", "Use a native GPUI interface, including Chinese input support and an integrated terminal."]
+    start: Open the desktop app
+    startText: The documented quick install is for Apple silicon Macs. The build guide covers macOS, Linux, and Windows.
+    link: Build and installation guide
+    url: https://github.com/Asketisch/ZhuYe-Desktop/blob/main/README.en.md
+    imageAlt: Actual ZhuYe Desktop home screen showing workspaces, conversations, and the message composer
+    imageCaption: ZhuYe Desktop home screen
+  zh:
+    name: ZhuYe Desktop
+    label: 原生桌面客户端
+    title: 上次的事，打开就能接着做
+    intro: 在基于 Rust 与 GPUI 的原生桌面工作台里整理会话，随时回来继续手头的任务。
+    example: 把春游通知整理成清单
+    prompt: 周六 8:30 在校门口集合，自带水和午饭，周五交回执。帮我整理成清单。
+    result: 得到一份清单，列出周五要交的回执、周六集合的时间地点，以及要带的物品。
+    steps:
+      - ["贴入通知", "新建会话，把通知发给烛夜，请它按截止时间和要带的物品整理。"]
+      - ["顺手追问", "追问周五要完成哪些事，或请它缩成一份能发给家人的短清单。"]
+      - ["回来继续", "在侧栏重新打开会话，集合时间有变时，请它更新原来的清单。"]
+    features:
+      - ["按工作区整理", "在侧栏按工作区归类会话，置顶重要会话并随时恢复。"]
+      - ["看清任务进展", "在会话里审阅计划和工具审批，开发时也能查看代码差异。"]
+      - ["原生桌面体验", "GPUI 原生窗口支持中文输入法，并集成终端。"]
+    start: 打开桌面应用
+    startText: 快速安装适用于 Apple 芯片的 Mac。构建指南涵盖 macOS、Linux 与 Windows。
+    link: 构建与安装指南
+    url: https://github.com/Asketisch/ZhuYe-Desktop/blob/main/README.md
+    imageAlt: ZhuYe Desktop 实机首页，展示工作区、会话和消息输入框
+    imageCaption: ZhuYe Desktop 实机首页

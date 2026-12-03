@@ -1,0 +1,259 @@
+.product-detail {
+  --product-serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --product-radius: 14px;
+}
+
+.product-detail h1,
+.product-detail h2 {
+  color: var(--ink);
+  font-family: var(--product-serif);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.product-detail h2 {
+  font-size: clamp(1.85rem, 4vw, 3.15rem);
+  margin: 0 0 1rem;
+}
+
+.product-detail h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.product-detail [id] {
+  scroll-margin-top: 6rem;
+}
+
+.product-intro {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.25rem, 5vw, 4rem) clamp(3.5rem, 10vw, 8rem);
+}
+
+.product-intro::after {
+  position: absolute;
+  z-index: -1;
+  inset: 5% 0 0 30%;
+  background: radial-gradient(ellipse at 83% 42%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.product-intro .breadcrumbs {
+  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.product-intro-content--with-image {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.42fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.product-label {
+  margin: 0 0 .8rem;
+  color: var(--amber);
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .045em;
+}
+
+.product-intro h1 {
+  max-width: 19ch;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.6rem, 7.2vw, 6.3rem);
+  letter-spacing: -.045em;
+}
+
+.product-intro-content--with-image h1 {
+  font-size: clamp(2.45rem, 4.7vw, 4.45rem);
+}
+
+.product-intro-copy .epigraph {
+  margin-block: 0 1.2rem;
+}
+
+.product-lead,
+.product-result,
+.product-start p,
+.product-feature-grid p,
+.product-steps p {
+  color: var(--muted);
+}
+
+.product-lead {
+  margin: 0;
+  max-width: 41rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.product-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(1.3rem, 4vw, 3.3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--product-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.product-prompt {
+  margin: 1.6rem 0 0;
+  padding: 1rem 1.2rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+  background: var(--soft);
+}
+
+.product-prompt figcaption {
+  color: var(--amber);
+  font-size: .75rem;
+  font-weight: 750;
+}
+
+.product-prompt blockquote {
+  margin: .35rem 0 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.product-result {
+  margin: 1rem 0 0;
+  font-size: .96rem;
+}
+
+.product-steps {
+  margin: 0;
+  padding-inline-start: 1.55rem;
+}
+
+.product-steps li {
+  padding: .85rem 0 .85rem .25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.product-steps li:first-child { padding-top: 0; }
+.product-steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+.product-steps li::marker { color: var(--amber); font-weight: 750; }
+.product-steps p, .product-feature-grid p { margin: 0; }
+
+.product-capture {
+  min-width: 0;
+  margin: 0;
+}
+
+.product-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-capture figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  text-align: center;
+  font-size: .85rem;
+}
+
+.product-capabilities {
+  padding-block: clamp(3.7rem, 8vw, 7rem);
+}
+
+.product-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--product-radius);
+  overflow: hidden;
+  background: var(--line);
+}
+
+.product-feature-grid article {
+  padding: clamp(1rem, 3vw, 1.8rem);
+  background: var(--surface);
+}
+
+.product-start {
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.product-start-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.product-start-inner:has(.product-sdk) {
+  grid-template-columns: 1fr;
+}
+
+.product-start-copy p { max-width: 46rem; }
+
+.product-sdk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.product-code {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.product-code figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--amber);
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+.product-code code {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.product-code pre {
+  margin: 0;
+  padding: .9rem 1rem;
+  overflow: auto;
+  font-size: .79rem;
+  line-height: 1.65;
+}
+
+.product-code pre:focus-visible,
+.product-rust summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.product-rust { margin-top: 1.5rem; }
+.product-rust summary { color: var(--amber); cursor: pointer; font-weight: 750; }
+
+@media (max-width: 760px) {
+  .product-intro-content--with-image,
+  .product-example,
+  .product-start-inner,
+  .product-sdk-grid,
+  .product-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-intro::after { inset-inline-start: 0; }
+}

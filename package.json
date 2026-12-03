@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "assets": "node tools/sync-assets.mjs",
-    "build": "npm run assets && hexo generate",
+    "build": "npm run assets && hexo generate --force",
     "clean": "hexo clean",
     "server": "npm run assets && hexo server"
   },
