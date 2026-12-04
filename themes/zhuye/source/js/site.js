@@ -24,4 +24,31 @@
       location.replace(lang.href);
     }
   } catch (_) {}
+
+  // 滚动入场。样式只在 html.js 下隐藏元素，脚本没跑起来时内容照常显示。
+  // 这里的 DOM 调用都做了存在性判断，脚本在精简环境里也不会抛错。
+  const revealables = typeof document.querySelectorAll === 'function' ? [...document.querySelectorAll('[data-reveal]')] : [];
+  if (revealables.length) {
+    const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasObserver = typeof window !== 'undefined' && 'IntersectionObserver' in window;
+    const inView = (node) => {
+      const limit = typeof window !== 'undefined' ? window.innerHeight : 0;
+      if (!limit || typeof node.getBoundingClientRect !== 'function') return true;
+      const rect = node.getBoundingClientRect();
+      return rect.top < limit * .92 && rect.bottom > 0;
+    };
+    if (still || !hasObserver) {
+      revealables.forEach((node) => node.classList.add('is-visible'));
+    } else {
+      const observer = new window.IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '0px 0px -10% 0px', threshold: .08 });
+      // 视口内的先直接显示，避免首屏出现空白。
+      revealables.forEach((node) => (inView(node) ? node.classList.add('is-visible') : observer.observe(node)));
+    }
+  }
 })();

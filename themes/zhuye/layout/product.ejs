@@ -4,10 +4,21 @@ const base = en ? 'en/' : '';
 const engine = page.product === 'engine';
 const desktop = page.product === 'desktop';
 const product = site.data.products[page.product][en ? 'en' : 'zh'];
-const screenshot = desktop ? 'desktop.jpg' : 'cli.jpg';
+const screenshot = desktop ? (en ? 'desktop-en.webp' : 'desktop.webp') : 'cli.webp';
+const shotSize = desktop ? [1600, 1050] : [1600, 928];
 const code = site.data.product_examples;
 const repository = desktop ? 'ZhuYe-Desktop' : 'ZhuYe-CLI';
 const flow = en ? ['Your app', 'ZhuYe runtime', 'Model and tools'] : ['你的应用', '烛夜运行时', '模型与工具'];
+const langKey = en ? 'en' : 'zh';
+const gallery = [];
+if (desktop) {
+  for (const section of (site.data.highlights && site.data.highlights.sections) || []) {
+    const text = section[langKey] || {};
+    for (const image of section.images || []) {
+      gallery.push({ id: section.id, kicker: text.kicker || section.id, image });
+    }
+  }
+}
 %>
 <div class="product-detail product-detail--<%= page.product %>">
   <section class="shell product-intro">
@@ -30,7 +41,7 @@ const flow = en ? ['Your app', 'ZhuYe runtime', 'Model and tools'] : ['你的应
       <% } else { %>
         <figure class="product-capture">
           <div class="screen">
-            <img src="<%- url_for('assets/generated/' + screenshot) %>" alt="<%= product.imageAlt %>" width="<%= desktop ? 2560 : 1720 %>" height="<%= desktop ? 1600 : 998 %>" loading="eager" fetchpriority="high">
+            <img src="<%- url_for('assets/hero/' + screenshot) %>" alt="<%= product.imageAlt %>" width="<%= shotSize[0] %>" height="<%= shotSize[1] %>" loading="eager" fetchpriority="high">
           </div>
           <figcaption><%= product.imageCaption %></figcaption>
         </figure>
@@ -38,6 +49,23 @@ const flow = en ? ['Your app', 'ZhuYe runtime', 'Model and tools'] : ['你的应
     </div>
     <%- partial('_partial/epigraph') %>
   </section>
+
+  <% if (gallery.length) { %>
+    <section class="shell product-gallery" aria-labelledby="product-gallery-title">
+      <h2 id="product-gallery-title"><%= en ? 'Inside the desktop app' : '桌面里的这些界面' %></h2>
+      <p class="product-gallery-lead"><%= en ? 'Each shot opens the matching part of the home page.' : '点开一张，回到首页对应的说明。' %></p>
+      <div class="product-shot-row">
+        <% for (const shot of gallery) { %>
+          <a href="<%- url_for(base) %>#<%= shot.id %>">
+            <figure>
+              <img src="<%- url_for('assets/features/' + shot.image.file) %>" width="<%= shot.image.width %>" height="<%= shot.image.height %>" alt="<%= shot.image.alt[langKey] %>" loading="lazy" decoding="async">
+              <figcaption><%= shot.kicker %></figcaption>
+            </figure>
+          </a>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
 
   <% if (engine) { %>
     <section class="engine-runtime shell">

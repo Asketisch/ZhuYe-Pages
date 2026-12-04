@@ -1,44 +1,44 @@
 /* Palette shared with the ZhuYe site. */
 :root {
   color-scheme: light;
-  --bg: #f7f8fa;
+  --bg: #fbf7f1;
   --surface: #ffffff;
-  --text: #161b25;
-  --text-muted: #596275;
-  --border: #e2e6eb;
-  --accent: #a23e28;
-  --accent-soft: #fbece7;
-  --surface-muted: #f1f3f6;
+  --text: #211913;
+  --text-muted: #6b6056;
+  --border: #e8dfd1;
+  --accent: #a8491c;
+  --accent-soft: #f8e7dc;
+  --surface-muted: #f4ece0;
   --badge-bg: var(--surface-muted);
   --radius: 14px;
-  --shadow: 0 1px 3px #161b250a;
+  --shadow: 0 1px 3px rgba(33, 25, 19, .07);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #12151b;
-  --surface: #1b2029;
-  --text: #f4f6f8;
-  --text-muted: #adb8c8;
-  --border: #343c49;
-  --accent: #f39b7f;
-  --accent-soft: #372921;
-  --surface-muted: #252c37;
-  --shadow: 0 1px 3px #0004;
+  --bg: #0b0908;
+  --surface: #16120f;
+  --text: #f7efe6;
+  --text-muted: #a79a8c;
+  --border: #2b231e;
+  --accent: #ffb46b;
+  --accent-soft: #3a2417;
+  --surface-muted: #1c1714;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .5);
 }
 
 @media (prefers-color-scheme: dark) {
   html[data-theme="auto"] {
     color-scheme: dark;
-    --bg: #12151b;
-    --surface: #1b2029;
-    --text: #f4f6f8;
-    --text-muted: #adb8c8;
-    --border: #343c49;
-    --accent: #f39b7f;
-    --accent-soft: #372921;
-    --surface-muted: #252c37;
-    --shadow: 0 1px 3px #0004;
+    --bg: #0b0908;
+    --surface: #16120f;
+    --text: #f7efe6;
+    --text-muted: #a79a8c;
+    --border: #2b231e;
+    --accent: #ffb46b;
+    --accent-soft: #3a2417;
+    --surface-muted: #1c1714;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5);
   }
 }
 
@@ -553,11 +553,21 @@ body {
 .ratio-control { display:flex; align-items:center; gap:12px; margin:24px 0 0; color:var(--text-muted); font-size:.75rem; }
 .ratio-control input { width:140px; accent-color:var(--accent); }
 .ratio-control output { color:var(--text); font-family:ui-monospace,monospace; }
-.cost-chart { width:100%; min-height:280px; display:flex; align-items:center; }
+.cost-chart { width:100%; min-height:280px; display:flex; align-items:center; position:relative; }
 .cost-chart svg { display:block; width:100%; overflow:visible; }
 .chart-grid { stroke:var(--border); stroke-width:1; }.chart-tick,.chart-axis { fill:var(--text-muted); font:12px ui-monospace,monospace; }.chart-axis { font-size:11px; }
 .frontier-line { fill:none; stroke:var(--accent); stroke-width:2.5; }.chart-point { fill:#66717d; opacity:.8; }.chart-point.best { fill:var(--accent); opacity:1; }
 .chart-point:focus { outline:none; stroke:var(--text); stroke-width:2; }
+.chart-icon { cursor:default; }
+.chart-icon > text { fill:#fff; font:700 8.5px ui-monospace,monospace; pointer-events:none; }
+.chart-icon:focus { outline:none; }
+.chart-icon:focus rect { stroke:var(--text); stroke-width:2; }
+.chart-label { fill:var(--text); font:10px ui-monospace,monospace; paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; pointer-events:none; }
+.chart-tip { position:absolute; z-index:5; max-width:260px; padding:8px 10px; background:var(--surface); border:1px solid var(--border); border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,.18); font-size:.72rem; color:var(--text-muted); pointer-events:none; }
+.chart-tip[hidden] { display:none; }
+.chart-tip strong { display:block; color:var(--text); font-size:.76rem; margin-bottom:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chart-tip small { display:block; margin-top:3px; font-size:.66rem; }
+.frontier-badge { display:inline-flex; align-items:center; justify-content:center; flex:none; width:14px; height:14px; border-radius:3.5px; margin-right:6px; color:#fff; font:700 8.5px/1 ui-monospace,monospace; vertical-align:-2px; }
 .chart-note,.method-note { color:var(--text-muted); font-size:.74rem; line-height:1.6; margin:16px 0 0; }
 .top-card { display:flex; flex-direction:column; }.top-models { margin:18px 0; flex:1; }.top-row { display:grid; grid-template-columns:32px minmax(0,1fr) auto; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); }
 .top-rank { color:var(--text-muted); font: .75rem ui-monospace,monospace; }.top-name { min-width:0; }.top-name strong,.top-name small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }.top-name strong { font-size:.8rem; }.top-name small { color:var(--text-muted); font-size:.68rem; }.top-score { font:600 .9rem ui-monospace,monospace; color:var(--accent); }.see-all { display:flex; justify-content:center; text-align:center; }

@@ -7,63 +7,200 @@ const platforms = [
   ['linux-arm64', 'Linux', 'ARM64'], ['linux-x64', 'Linux', 'x64'],
   ['windows-arm64', 'Windows', 'ARM64'], ['windows-x64', 'Windows', 'x64']
 ];
+const models = [['Claude', '✳'], ['GPT', '◎'], ['Gemini', '✦'], ['DeepSeek', '◒'], ['Qwen', '◈'], ['Kimi', '◐']];
+const heroShot = en ? 'desktop-chat-en.webp' : 'desktop-chat.webp';
+const langKey = en ? 'en' : 'zh';
+const highlights = Array.isArray(site.data.highlights && site.data.highlights.sections) ? site.data.highlights.sections : [];
+const entries = [
+  { key: 'desktop', name: 'ZhuYe Desktop', shot: en ? 'desktop-en.webp' : 'desktop.webp', width: 1600, height: 1050,
+    role: en ? 'The full harness in a native window' : '原生窗口里的完整 Harness',
+    alt: en ? 'ZhuYe Desktop workspace interface' : '烛夜 Desktop 工作区界面' },
+  { key: 'cli', name: 'ZhuYe CLI', shot: 'cli.webp', width: 1600, height: 928,
+    role: en ? 'For developers editing code in the terminal' : '程序员在终端里改代码',
+    alt: en ? 'ZhuYe CLI terminal interface' : 'ZhuYe CLI 终端界面' }
+];
 %>
 <div data-downloads>
-  <section class="landing-hero shell">
-    <div class="landing-copy">
-      <p class="landing-label"><span class="label-spark" aria-hidden="true">✳</span> <%= en ? 'OPEN SOURCE AI HARNESS' : '开源 AI HARNESS' %></p>
-      <h1><%= en ? 'Every model.' : '所有模型，' %><br><span><%= en ? 'One harness.' : '一个 Harness。' %></span></h1>
-      <p class="landing-lead"><%= en ? 'A thoughtful home for the models you use. Work in Desktop, or build your own agent with the ZhuYe framework.' : '让每个模型都更好用。在桌面端专注完成任务，也可以用烛夜框架构建属于你的 Agent。' %></p>
-      <div class="landing-actions">
+  <section class="night-hero">
+    <div class="night-hero-aura" aria-hidden="true"></div>
+    <img class="night-hero-phoenix" src="<%- url_for('assets/generated/logo.png') %>" alt="" aria-hidden="true" decoding="async">
+
+    <div class="shell night-hero-copy">
+      <p class="night-label"><span class="label-spark" aria-hidden="true">✳</span> <%= en ? 'OPEN SOURCE AI HARNESS' : '开源 AI HARNESS' %></p>
+      <h1><%= en ? 'Every model.' : '所有模型，' %><span><%= en ? 'One harness.' : '一个 Harness。' %></span></h1>
+      <p class="night-lead"><%= en ? 'Use one harness in the native desktop app, and get the best out of every model. When a quota runs out, ZhuYe switches models and the task keeps going.' : '在原生桌面端里用同一套 Harness，获得最佳使用体验。额度用尽会自动换模型，任务不用停。' %></p>
+      <div class="night-actions">
         <span data-download-recommended hidden></span>
         <a class="button primary download-choices" href="#download"><%= en ? 'Choose a version' : '选择下载版本' %></a>
         <a class="button secondary" href="<%- url_for(base+'engine/') %>"><%= en ? 'Explore the framework' : '了解开发框架' %></a>
       </div>
-      <p class="hero-footnote"><%= en ? 'FREE · OPEN SOURCE · CROSS-PLATFORM' : '免费 · 开源 · 跨平台' %> <span class="hero-release">Desktop <strong data-download-version></strong></span></p>
+      <p class="night-footnote"><%= en ? 'FREE · OPEN SOURCE · CROSS-PLATFORM' : '免费 · 开源 · 跨平台' %> <span class="night-release-tag">Desktop <strong data-download-version></strong></span></p>
     </div>
-    <figure class="hero-window">
-      <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>ZHUYE DESKTOP</span><span class="window-status"><%= en ? 'A space to think and do' : '让想法开始行动' %></span></div>
-      <img src="<%- url_for('assets/generated/desktop.jpg') %>" alt="<%= en ? 'ZhuYe Desktop workspace interface' : '烛夜 Desktop 工作区界面' %>" fetchpriority="high">
+
+    <figure class="night-window">
+      <img src="<%- url_for('assets/hero/' + heroShot) %>" width="1600" height="1035" fetchpriority="high"
+           alt="<%= en ? 'ZhuYe Desktop session with the context lattice inspector on the right' : '烛夜 Desktop 会话界面，右侧为上下文晶格检视器' %>">
       <figcaption><%= en ? 'Development interface preview · Downloads may differ' : '开发版界面预览 · 与当前下载版本可能不同' %></figcaption>
     </figure>
   </section>
 
-  <div class="landing-proof"><div class="shell"><span><%= en ? 'YOUR MODELS, YOUR WORKFLOW' : '你的模型，你的工作方式' %></span><span><%= en ? 'Free and open source' : '免费与开源' %></span><span><%= en ? 'Desktop + Framework' : '桌面应用 + 开发框架' %></span><span><%= en ? 'Built with Rust' : 'Rust 构建' %></span></div></div>
+  <div class="night-proof"><div class="shell">
+    <span class="night-proof-key"><%= en ? 'ONE HARNESS' : '一个 HARNESS' %></span>
+    <span><%= en ? 'Many providers' : '多供应商接入' %></span>
+    <span><%= en ? 'Quota failover' : '额度自动切换' %></span>
+    <span><%= en ? 'System sandbox' : '系统级沙箱' %></span>
+    <span><%= en ? 'Rust and GPUI' : 'Rust 与 GPUI' %></span>
+  </div></div>
 
-  <section class="landing-section shell models-section" id="models">
-    <div class="section-copy"><p class="landing-label"><%= en ? 'PROMPTS THAT FIT' : '智能提示词' %></p><h2><%= en ? 'The right prompt for the model.' : '模型不同，提示词也该不同。' %></h2><p><%= en ? 'ZhuYe matches a prompt to the selected model, with a default fallback and manual selection when you need it.' : '根据当前模型自动匹配提示词；也可以手动选择或自定义，让每一次对话从合适的上下文开始。' %></p><a class="inline-link" href="https://github.com/Asketisch/ZhuYe/blob/main/docs/prompts.md"><%= en ? 'How prompt matching works' : '了解提示词匹配' %></a></div>
-    <div class="model-panel"><div class="model-panel-top"><span><%= en ? 'MODEL FAMILIES' : '模型家族' %></span><span><%= en ? 'MATCHED TO YOUR MODEL' : '自动匹配 · 可手动选择' %></span></div><div class="model-grid">
-      <% for (const [name, symbol] of [['Claude','✳'],['GPT','◎'],['Gemini','✦'],['DeepSeek','◒'],['Qwen','◈'],['Kimi','◐']]) { %><div class="model-item"><span class="model-symbol" aria-hidden="true"><%= symbol %></span><strong><%= name %></strong></div><% } %>
-    </div><p class="panel-caption"><%= en ? 'Framework prompt families shown; availability varies by release.' : '所示为框架提示词家族，具体适配范围以产品版本为准。' %></p></div>
-  </section>
+  <%# 能力章节来自 highlights.yml。带截图的节左右交替，记忆和性能用各自的版式。 %>
+  <% let featureSide = 0; %>
+  <% for (const section of highlights) { const text = section[langKey] || {}; %>
+    <% if (section.layout === 'feature') { %>
+      <section class="night-feature<%= featureSide % 2 ? ' is-flip' : '' %>" id="<%= section.id %>" aria-labelledby="<%= section.id %>-title">
+        <div class="shell night-feature-grid">
+          <div class="night-section-head" data-reveal>
+            <p class="night-label"><%= text.kicker %></p>
+            <h2 id="<%= section.id %>-title"><%= text.title %></h2>
+            <p><%= text.lead %></p>
+            <% if (text.points && text.points.length) { %>
+              <ul class="night-points">
+                <% for (const point of text.points) { %><li><%= point %></li><% } %>
+              </ul>
+            <% } %>
+          </div>
+          <div class="night-feature-shots" data-reveal>
+            <% for (const image of section.images || []) { %>
+              <figure>
+                <img src="<%- url_for('assets/features/' + image.file) %>" width="<%= image.width %>" height="<%= image.height %>" alt="<%= image.alt[langKey] %>" loading="lazy" decoding="async">
+              </figure>
+            <% } %>
+            <% if (text.caption) { %><p class="night-caption"><%= text.caption %></p><% } %>
+          </div>
+        </div>
+        <% if (section.id === 'models') { %>
+          <ul class="night-sr">
+            <% for (const [name] of models) { %><li><%= name %></li><% } %>
+          </ul>
+          <div class="night-marquee" aria-hidden="true">
+            <div class="night-marquee-row">
+              <% for (const pass of [0, 1]) { for (const [name, symbol] of models) { %>
+                <span class="night-marquee-item<%= pass ? ' is-clone' : '' %>"><i><%= symbol %></i><%= name %></span>
+              <% } } %>
+            </div>
+          </div>
+          <% if (text.marquee) { %><p class="night-caption shell"><%= text.marquee %></p><% } %>
+        <% } %>
+      </section>
+      <% featureSide += 1; %>
+    <% } else if (section.layout === 'memory') { %>
+      <section class="night-memory" id="memory" aria-labelledby="memory-title">
+        <div class="shell">
+          <div class="night-section-head" data-reveal>
+            <p class="night-label"><%= text.kicker %></p>
+            <h2 id="memory-title"><%= text.title %></h2>
+            <p><%= text.lead %></p>
+          </div>
+          <div class="night-lanes">
+            <% for (const [name, body] of text.lanes || []) { %>
+              <article class="night-lane" data-reveal>
+                <strong><%= name %></strong>
+                <p><%= body %></p>
+              </article>
+            <% } %>
+          </div>
+        </div>
+      </section>
+    <% } else if (section.layout === 'rust') { %>
+      <section class="night-rust" id="performance" aria-labelledby="rust-title">
+        <div class="shell night-rust-inner">
+          <div data-reveal>
+            <p class="night-label"><%= text.kicker %></p>
+            <h2 id="rust-title"><%= text.title %></h2>
+            <p><%= text.lead %></p>
+          </div>
+          <p class="night-rust-mark" aria-hidden="true">Rust<span>runtime · cli · desktop</span></p>
+        </div>
+      </section>
+    <% } %>
+  <% } %>
 
-  <section class="security-band" id="security"><div class="shell landing-section">
-    <div class="section-intro"><p class="landing-label"><%= en ? 'BUILT WITH CARE' : '安全设计' %></p><h2><%= en ? 'Care at every step.' : '从读入到执行，层层保护。' %></h2><p><%= en ? 'An agent should be useful and considered. ZhuYe brings safeguards to the moments that matter.' : '让 Agent 放手做事，也为关键时刻设好边界。烛夜把安全考量融入每一步。' %></p></div>
-    <div class="security-grid">
-      <article><span class="feature-icon" aria-hidden="true">◈</span><h3><%= en ? 'When tool output looks suspicious' : '当工具返回可疑指令' %></h3><p><%= en ? 'The framework can scan tool text before it reaches the model, block matching threats and flag content for review.' : '框架可在工具文本进入模型前进行检测，拦截命中规则的内容，并标记需要关注的信息。' %></p></article>
-      <article><span class="feature-icon" aria-hidden="true">◎</span><h3><%= en ? 'When an action needs permission' : '当操作需要更高权限' %></h3><p><%= en ? 'Permission rules and risk checks can require approval or deny a tool action before execution.' : '权限规则与风险检查会在工具执行前发挥作用，按策略请求确认或拒绝操作。' %></p></article>
-      <article><span class="feature-icon" aria-hidden="true">▧</span><h3><%= en ? 'When commands run locally' : '当命令在本机运行' %></h3><p><%= en ? 'Built-in shell isolation is available on macOS and Linux; common credential patterns are redacted from tool output.' : 'macOS 与 Linux 支持内置 Shell 系统隔离；工具输出中的常见密钥也会经过脱敏处理。' %></p></article>
-    </div><p class="safety-note"><%= en ? 'Protections depend on product version, platform and configuration. Prompt scanning is available in the framework and supported clients.' : '保护范围取决于产品版本、平台与配置。提示注入检测适用于框架及已接入的客户端。' %></p>
-  </div></section>
-
-  <section class="framework-section shell landing-section" id="projects">
-    <div id="framework">
-      <p class="landing-label"><%= en ? 'BUILD WITH ZHUYE' : '为创造者而建' %></p>
-      <h2><%= en ? 'One runtime, two clear entry points.' : '一个运行时，两个清晰入口。' %></h2>
-      <p><%= en ? 'Desktop and CLI share the ZhuYe runtime. Use the SDKs or embed Rust to bring the same harness into your own product.' : 'Desktop 与 CLI 共用 ZhuYe 运行时。通过 SDK 接入，或直接嵌入 Rust，把同一个 Harness 带进你的产品。' %></p>
-      <a class="button secondary" href="<%- url_for(base+'engine/') %>"><%= en ? 'Explore the framework' : '了解开发框架' %></a>
+  <section class="night-entry shell" id="projects" aria-labelledby="entry-title">
+    <div class="night-section-head" data-reveal>
+      <p class="night-label"><%= en ? 'TWO WAYS IN' : '两个入口' %></p>
+      <h2 id="entry-title"><%= en ? 'The desktop is the main window. The terminal shares its runtime.' : '桌面是主界面，终端接在同一个运行时上。' %></h2>
+      <p><%= en ? 'Desktop and CLI share the ZhuYe runtime. The full harness lives in the native window, and code can still be changed from the terminal.' : 'Desktop 与 CLI 共用 ZhuYe 运行时。完整的 Harness 放在原生窗口里，代码也可以在终端里改。' %></p>
     </div>
-    <div class="runtime-map"><%- partial('_partial/family-map') %></div>
+    <div class="night-entry-grid">
+      <% for (const entry of entries) { %>
+        <figure class="night-entry-card night-entry-card--<%= entry.key %>" data-reveal>
+          <img src="<%- url_for('assets/hero/' + entry.shot) %>" width="<%= entry.width %>" height="<%= entry.height %>" alt="<%= entry.alt %>" loading="lazy" decoding="async">
+          <figcaption>
+            <h3><a href="<%- url_for(base + entry.key + '/') %>"><%= entry.name %></a></h3>
+            <p><%= entry.role %></p>
+          </figcaption>
+        </figure>
+      <% } %>
+    </div>
   </section>
 
-  <section class="performance-band"><div class="shell performance-inner"><div><p class="landing-label"><%= en ? 'BUILT WITH RUST' : 'RUST 构建' %></p><h2><%= en ? 'Performance starts at the foundation.' : '轻快高效，从底层开始。' %></h2><p><%= en ? 'From the runtime and CLI to the native Desktop development version, ZhuYe is built with Rust for a cohesive, capable foundation.' : '从运行时、CLI 到原生桌面开发版，烛夜以 Rust 构建，为流畅可靠的体验打下坚实基础。' %></p></div><div class="rust-mark" aria-hidden="true">Rust<span>runtime · cli · desktop</span></div></div></section>
+  <section class="night-framework" id="framework" aria-labelledby="framework-title">
+    <div class="shell">
+      <div class="night-section-head is-center" data-reveal>
+        <p class="night-label"><%= en ? 'BUILD WITH ZHUYE' : '开发框架' %></p>
+        <h2 id="framework-title"><%= en ? 'Bring the same harness into your own product.' : '把同一个 Harness，带进你的产品。' %></h2>
+        <p><%= en ? 'Connect through the Python or TypeScript SDK, or embed the runtime in Rust, and your app gets the same models, tools and permission model.' : '通过 Python 或 TypeScript SDK 接入，或直接在 Rust 中嵌入运行时，让你的应用拥有同样的模型、工具与权限体系。' %></p>
+        <a class="button secondary" href="<%- url_for(base+'engine/') %>"><%= en ? 'Explore the framework' : '了解开发框架' %></a>
+      </div>
+      <div class="runtime-map" data-reveal><%- partial('_partial/family-map') %></div>
+    </div>
+  </section>
 
-  <section class="download-section" id="download"><div class="shell landing-section"><div class="download-heading"><div><p class="landing-label"><%= en ? 'START BUILDING' : '开始使用' %></p><h2><%= en ? 'Your workspace awaits.' : '现在，开始使用烛夜。' %></h2><p><%= en ? 'Choose the installer for your system. Available packages are taken from the latest published Desktop release.' : '选择适合你的系统的安装包。可下载的版本来自 Desktop 已发布的 GitHub Release。' %></p></div><div class="release-meta"><span><%= en ? 'DESKTOP RELEASE' : '桌面版发布' %></span><strong data-download-version></strong><time data-download-date></time><p data-download-status aria-live="polite"></p><a href="https://github.com/Asketisch/ZhuYe-Desktop/releases/latest"><%= en ? 'View GitHub Releases' : '查看 GitHub 发布页' %></a></div></div>
-  <div class="platform-grid"><% for (const [key, system, arch] of platforms) { %><article class="platform-card" data-download-platform="<%= key %>"><div><h3><%= system %></h3><span><%= arch %></span></div><div class="platform-assets" data-download-assets><a href="https://github.com/Asketisch/ZhuYe-Desktop/releases/latest"><%= en ? 'View releases' : '查看发布版本' %></a></div></article><% } %></div>
-  <p class="download-note"><%= en ? 'Installers are accelerated by gh-proxy.com. Direct GitHub links are also available. Select a platform manually if your device cannot be identified.' : '安装包通过 gh-proxy.com 加速，也可使用 GitHub 直链。设备无法识别时，请手动选择系统与架构。' %></p></div></section>
+  <section class="night-verse" aria-label="<%= en ? 'The origin of the name ZhuYe' : '「烛夜」出处' %>">
+    <div class="shell" data-reveal><%- partial('_partial/epigraph') %></div>
+  </section>
 
-  <section class="community-section shell landing-section" id="community"><div class="section-intro"><p class="landing-label"><%= en ? 'BUILT TOGETHER' : '与社区同行' %></p><h2><%= en ? 'Better, together.' : '一起，让好的想法继续生长。' %></h2><p><%= en ? 'ZhuYe grows through open source and the people who use and support it.' : '每一次使用、分享与支持，都是烛夜继续前进的动力。' %></p><a class="inline-link" href="<%- url_for(base+'sponsors/') %>"><%= en ? 'Explore sponsorship' : '了解赞助' %></a></div>
-  <% if (feedback.length) { %><div class="testimonial-viewport" role="region" tabindex="0" aria-label="<%= en ? 'Community feedback' : '用户反馈' %>"><div class="testimonial-track <%= feedback.length > 1 ? 'is-scrolling' : '' %>"><% for (const [index, item] of (feedback.length > 1 ? feedback.concat(feedback) : feedback).entries()) { %><figure class="testimonial-card" <%- index >= feedback.length ? 'aria-hidden="true"' : '' %>><blockquote>“<%= item.quote %>”</blockquote><figcaption><%= item.author %></figcaption></figure><% } %></div></div><% } else { %><div class="community-empty"><span aria-hidden="true">✳</span><p><%= en ? 'Community stories are coming soon.' : '期待听到你的使用故事。' %></p></div><% } %>
+  <section class="night-download" id="download" aria-labelledby="download-title">
+    <div class="shell">
+      <div class="night-download-head" data-reveal>
+        <div>
+          <p class="night-label"><%= en ? 'START BUILDING' : '开始使用' %></p>
+          <h2 id="download-title"><%= en ? 'Your workspace awaits.' : '现在，开始使用烛夜。' %></h2>
+          <p><%= en ? 'Choose the installer for your system. Available packages are taken from the latest published Desktop release.' : '选择适合你的系统的安装包。可下载的版本来自 Desktop 已发布的 GitHub Release。' %></p>
+        </div>
+        <div class="night-release">
+          <span><%= en ? 'DESKTOP RELEASE' : '桌面版发布' %></span>
+          <strong data-download-version></strong>
+          <time data-download-date></time>
+          <p data-download-status aria-live="polite"></p>
+          <a href="https://github.com/Asketisch/ZhuYe-Desktop/releases/latest"><%= en ? 'View GitHub Releases' : '查看 GitHub 发布页' %></a>
+        </div>
+      </div>
+
+      <div class="night-platforms">
+        <% for (const [key, system, arch] of platforms) { %>
+          <article class="night-platform" data-download-platform="<%= key %>" data-reveal>
+            <div class="night-platform-top"><h3><%= system %></h3><span><%= arch %></span></div>
+            <div class="night-platform-assets" data-download-assets><a href="https://github.com/Asketisch/ZhuYe-Desktop/releases/latest"><%= en ? 'View releases' : '查看发布版本' %></a></div>
+          </article>
+        <% } %>
+      </div>
+
+      <p class="night-caption"><%= en ? 'Installers are accelerated by gh-proxy.com. Direct GitHub links are also available. Select a platform manually if your device cannot be identified.' : '安装包通过 gh-proxy.com 加速，也可使用 GitHub 直链。设备无法识别时，请手动选择系统与架构。' %></p>
+    </div>
+  </section>
+
+  <section class="night-community shell" id="community" aria-labelledby="community-title">
+    <div class="night-section-head" data-reveal>
+      <p class="night-label"><%= en ? 'BUILT TOGETHER' : '与社区同行' %></p>
+      <h2 id="community-title"><%= en ? 'Better, together.' : '一起，让好的想法继续生长。' %></h2>
+      <p><%= en ? 'ZhuYe grows through open source and the people who use and support it.' : '每一次使用、分享与支持，都是烛夜继续前进的动力。' %></p>
+      <a class="inline-link" href="<%- url_for(base+'sponsors/') %>"><%= en ? 'Explore sponsorship' : '了解赞助' %></a>
+    </div>
+    <% if (feedback.length) { %>
+      <div class="testimonial-viewport" role="region" tabindex="0" aria-label="<%= en ? 'Community feedback' : '用户反馈' %>"><div class="testimonial-track <%= feedback.length > 1 ? 'is-scrolling' : '' %>"><% for (const [index, item] of (feedback.length > 1 ? feedback.concat(feedback) : feedback).entries()) { %><figure class="testimonial-card" <%- index >= feedback.length ? 'aria-hidden="true"' : '' %>><blockquote>“<%= item.quote %>”</blockquote><figcaption><%= item.author %></figcaption></figure><% } %></div></div>
+    <% } else { %>
+      <div class="community-empty"><span aria-hidden="true">✳</span><p><%= en ? 'Community stories are coming soon.' : '期待听到你的使用故事。' %></p></div>
+    <% } %>
   </section>
 </div>
 <script type="application/json" data-download-snapshot><%- JSON.stringify(site.data.downloads || {}).replace(/</g, '\\u003c') %></script>

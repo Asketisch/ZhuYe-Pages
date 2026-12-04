@@ -24,7 +24,7 @@ const devices = [
     <img class="family-map-chassis" src="<%- url_for('images/family-rig.webp') %>" width="<%= rig.width %>" height="<%= rig.height %>" alt="">
     <% for (const device of devices) {
       const plane = rig.screens[device.key];
-      const screenshot = url_for('assets/generated/' + device.key + '.jpg');
+      const screenshot = url_for('assets/hero/' + (device.key === 'desktop' && en ? 'desktop-en.webp' : device.key + '.webp'));
       const label = en ? 'View the full-size ' + device.name + ' screenshot' : '查看 ' + device.name + ' 界面原图';
     %>
       <a class="family-map-screen" href="<%- screenshot %>" aria-label="<%= label %>" title="<%= label %>"

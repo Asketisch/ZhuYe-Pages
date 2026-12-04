@@ -9,9 +9,47 @@ npm run build   # 生成 public/
 npm run test:leaderboards  # 校验榜单子路径和接口
 ```
 
-构建和预览前会同步项目图片。默认查找同级 `../ZhuYe-Family` 下的三个仓库；可通过 `ZHUYE_FAMILY_DIR` 指定其他路径。本地图片缺失时从对应公开仓库的 `main` 分支获取，下载失败会终止构建。图片和生成内容不需要手动复制。
+构建和预览前会同步项目图片。默认查找同级 `../ZhuYe-Family` 下的三个仓库；可通过 `ZHUYE_FAMILY_DIR` 指定其他路径。本地图片缺失时从对应公开仓库的 `main` 分支获取，下载失败会终止构建。
 
-首页和介绍页直接使用 `ZhuYe-CLI/res/main.jpg`（TUI）与 `ZhuYe-Desktop/res/main.jpg`（桌面主图）。替换对应项目的原图后，在官网运行 `npm run build` 即可同步更新。
+## 界面截图
+
+界面截图**随本仓库提交**，放在 `source/assets/hero/`，统一为 WebP（最长边约 1600，不使用 Git LFS，避免 Cloudflare Pages 缺 LFS 过滤器）：
+
+| 文件 | 来源 | 用途 |
+| --- | --- | --- |
+| `desktop-chat.webp` / `desktop-chat-en.webp` | `ZhuYe-Desktop/res/main-chat*.jpg` | 首页主视觉（含 3D 上下文晶格检视器） |
+| `desktop.webp` / `desktop-en.webp` | `ZhuYe-Desktop/res/main*.jpg` | Desktop 欢迎态，双入口与产品页 |
+| `cli.webp` | `ZhuYe-CLI/res/main.jpg` | CLI 终端界面 |
+
+首页能力章节的截图在 `source/assets/features/`，同样为 WebP。来源是 `ZhuYe-Desktop/res/`，入库前做过两处处理：`prompts.webp` 去掉了「stub/test」空态文案，`import.webp` 遮住了本地路径。
+
+| 文件 | 来源 | 用途 |
+| --- | --- | --- |
+| `models.webp` | `模型设置.jpg` | 模型与供应商 |
+| `prompts.webp` | `智能提示词.jpg` | 按模型匹配提示词 |
+| `usage.webp` | `使用统计.jpg` | 用量与模型占比 |
+| `safety.webp` | `安全护栏.jpg` | 沙箱、权限与缓存开关 |
+| `hooks.webp` | `Hooks.jpg` | Hooks 列表 |
+| `skills.webp` | `SKILL.jpg` | skills.sh 技能 |
+| `plugins.webp` | `插件支持.jpg` | 本地插件 |
+| `import.webp` | `导入会话.jpg` | 导入 Claude Code / Codex 会话 |
+
+主视觉那几张图没有发布到对应仓库的 `main` 分支（`main-chat*.jpg`、`main-en.jpg` 在远端返回 404），构建时拉取不到，因此改为直接提交到官网仓库。替换某张图时，把家族仓库里的新图转成同名 WebP 放进 `source/assets/hero/` 或 `source/assets/features/` 并提交即可。`tools/sync-assets.mjs` 会检查主视觉五张图和功能截图八张是否齐备，缺图会直接终止构建。
+
+只有 logo 仍在构建时同步（`ZhuYe/res/clear-logo.png` → `source/assets/generated/logo.png`），因为它已发布在 `main` 分支，可以随上游更新。
+
+云端构建不带家族目录，因此 `source/assets/hero/` 与 `source/assets/features/` 下的 WebP **必须提交到仓库**，否则线上会缺图。
+
+## 设计系统
+
+全站共用一层设计变量和共享组件，定义在 `themes/zhuye/source/css/style.css`：深色是烛火照亮的夜（`#0b0908` 底 + 余烬橙 `#ff8a3d`），浅色是被烛光映暖的纸（`#fbf7f1` 底 + `#d65c3c`）。标题用衬线（Iowan Old Style / Songti SC），正文与界面用无衬线；两种主题都由右上角的 ◐ 按钮切换。
+
+- `style.css` — 设计变量、导航、按钮、页脚、题记，产品页与首页共用
+- `website.css` — 首页专属样式
+- `product.css` — 产品页（Desktop / CLI / 开发框架）
+- `source/leaderboards/css/style.css` — 榜单页独立配色，变量与主站保持一致
+
+首页区块按「夜景主视觉 → 证明带 → 模型、成本、记忆、护栏、扩展 → 性能 → 导入会话 → 双入口 → 关系图 → 题记 → 下载 → 社区」推进。能力文案在 `source/_data/highlights.yml`，中英共用一套结构。区块标题一律左对齐贴齐内容栏，只有开发框架一节居中以配合关系图。滚动入场用 `data-reveal` 标记，脚本在 `themes/zhuye/source/js/site.js` 里用 IntersectionObserver 触发；样式只在 `html.js` 下隐藏元素，脚本没跑起来时内容照常显示，开启"减少动态效果"时自动关闭动画。
 
 ## Desktop 下载
 
@@ -36,7 +74,7 @@ npm run test:leaderboards  # 校验榜单子路径和接口
 
 数据由排行榜仓库的 Actions 每天北京时间 0 点采集并提交；页面加载时直接读取，不需要 Cloudflare Deploy Hook 或重建主站。首次上线请先发布排行榜仓库及数据，再部署本站。数据代理是第三方服务，仅用于公开数据，不应传递密钥。可通过 `npm run test:leaderboards` 验证计算和回退逻辑。
 
-在 `_config.yml` 的 `contact_email` 中填写联系邮箱并重新构建，即可在中英文页面的页脚显示邮箱链接；留空时不显示。
+在 `_config.yml` 的 `contact_email` 中填写联系邮箱并重新构建，即可在全站顶栏显示「商业合作」胶囊，并在页脚保留同一邮箱链接。留空时两处都不显示。窄屏时胶囊单独占顶栏第一行。
 
 ## Cloudflare Pages 部署
 
@@ -47,6 +85,6 @@ npm run test:leaderboards  # 校验榜单子路径和接口
 - 构建输出目录：`public`
 - 根目录：仓库根目录
 
-`.node-version` 固定构建使用的 Node.js 版本，`package-lock.json` 用于固定依赖；请将两者提交到仓库。云端构建没有本地项目时，会从三个公开仓库的 `main` 分支获取图片，因此需要构建环境能够访问 GitHub。图片仓库更新不会自动触发本网站重新构建；需手动重新部署或推送网站仓库的更新。
+`.node-version` 固定构建使用的 Node.js 版本，`package-lock.json` 用于固定依赖；请将两者提交到仓库。云端构建没有本地项目时，只有 logo 会从公开仓库的 `main` 分支获取，因此需要构建环境能够访问 GitHub；界面截图已随仓库提交，不依赖网络。上游图片仓库更新不会自动触发本网站重新构建；需手动重新部署或推送网站仓库的更新。
 
 首次部署后，将 `_config.yml` 中的 `url` 改为实际的 `https://…pages.dev` 或自定义域名，并重新部署。部署在域名根目录时保持 `root: /`。

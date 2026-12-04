@@ -19,7 +19,8 @@ test('feedback section has a clear empty state without invented endorsements', (
   assert.match(output, /期待听到你的使用故事/);
   assert.doesNotMatch(output, /testimonial-card/);
   assert.match(output, /class="family-map">runtime map/);
-  assert.deepEqual(partialCalls, ['_partial/family-map']);
+  // 首页依次渲染运行时关系图和「烛夜」题记。
+  assert.deepEqual(partialCalls, ['_partial/family-map', '_partial/epigraph']);
 });
 
 test('real feedback renders in a scrolling track and escapes supplied text', () => {

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= title %><%= en ? 'ZhuYe · One Harness, every model' : '烛夜 ZhuYe · 所有模型，一个 Harness' %></title>
-<meta name="description" content="<%= en ? 'An open-source AI agent harness, desktop app and developer framework.' : '免费、开源、跨平台的 AI Agent Harness、桌面应用与开发框架。' %>">
-<script>try { var t=localStorage.getItem('zhuye-theme'); if(t) document.documentElement.dataset.theme=t; } catch(e) {}</script>
+<meta name="description" content="<%= en ? 'An open-source AI harness. The native desktop app, terminal and framework share one runtime.' : '开源 AI Harness。原生桌面端、终端与开发框架共用同一套运行时。' %>">
+<script>try { var t=localStorage.getItem('zhuye-theme'); if(t) document.documentElement.dataset.theme=t; } catch(e) {} document.documentElement.classList.add('js');</script>
 <link rel="icon" href="<%- url_for('assets/generated/logo.png') %>">
 <link rel="stylesheet" href="<%- url_for('css/style.css') %>">
 <link rel="stylesheet" href="<%- url_for('css/website.css') %>">
@@ -24,6 +24,7 @@
     <a href="<%- url_for('leaderboards/') %>" data-leaderboard-language="<%= en ? 'en' : 'zh' %>"><%= en ? 'Leaderboard' : '模型榜单' %></a>
     <a href="<%- url_for(base+'sponsors/') %>"><%= en ? 'Sponsors' : '赞助' %></a>
   </nav>
+  <% if (config.contact_email) { %><a class="nav-contact" href="mailto:<%= config.contact_email %>"><span><%= en ? 'Partnerships' : '商业合作' %></span><strong><%= config.contact_email %></strong></a><% } %>
   <div class="nav-actions"><a class="lang" href="<%- url_for(other) %>" data-language="<%= en ? 'zh' : 'en' %>" lang="<%= en ? 'zh-CN' : 'en' %>"><%= en ? '中文' : 'EN' %></a><button class="theme-toggle" type="button" aria-label="<%= en ? 'Switch color theme' : '切换深浅主题' %>" title="<%= en ? 'Switch color theme' : '切换深浅主题' %>"><span aria-hidden="true">◐</span></button><a class="github" href="https://github.com/Asketisch/<%= repo %>" target="_blank" rel="noopener" aria-label="<%= en ? 'View ' + repo + ' on GitHub' : '前往 GitHub 查看 ' + repo %>"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.207 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-4.667-1.332-4.667-5.93 0-1.31.467-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.22 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.552 3.298-1.23 3.298-1.23.653 1.653.242 2.873.12 3.293.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.922.43.37.81 1.102.81 2.222 0 1.606-.015 2.9-.015 3.293 0 .32.216.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.373-12-12-12Z"/></svg><span class="github-repo">GitHub</span></a></div>
 </div></header>
 <main id="main"><%- body %></main>

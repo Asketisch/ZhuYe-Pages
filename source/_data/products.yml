@@ -90,41 +90,47 @@ desktop:
   en:
     name: ZhuYe Desktop
     label: Native desktop client
-    title: Pick up a task where you left off
-    intro: Organize conversations and return to ongoing work. The development version uses a native Rust and GPUI workspace.
-    example: Turn a spring outing notice into a checklist
-    prompt: Meet at the school gate at 8:30 on Saturday. Bring water and lunch. Submit the permission slip on Friday. Turn this into a checklist.
-    result: A checklist for the Friday permission slip, Saturday’s meeting time and place, and what to pack.
+    title: Every model, in one native window
+    intro: ZhuYe Desktop is the main way to use the harness. It is a native GPUI window on the same Rust runtime as the CLI, with models, prompts, permissions and session history together.
+    example: Continue a Claude Code or Codex session
+    prompt: Import the Codex session where I was editing the site, and keep going from the last turn.
+    result: The session returns to the sidebar with its workspace, model and history, ready to continue in Desktop.
     steps:
-      - ["Paste the notice", "Open a conversation and ask for a checklist grouped by deadline and what to bring."]
-      - ["Ask a follow-up", "Ask what needs to be done on Friday, or request a shorter list to share with the family."]
-      - ["Resume later", "Reopen the conversation from the sidebar and update the list if the meeting time changes."]
+      - ["Open import", "Scan local Claude Code and Codex sessions from the desktop app."]
+      - ["Choose what to bring", "Filter by source, workspace or model, then confirm before anything is written."]
+      - ["Continue the work", "Ask the next question in ZhuYe and review the result in the same session."]
     features:
-      - ["Organize by workspace", "Group conversations, pin important sessions, and return to them from the sidebar."]
-      - ["See what happened", "Review plans and tool approvals. Developers can inspect code diffs alongside their conversation."]
-      - ["A native desktop experience", "The GPUI development version supports Chinese input and includes an integrated terminal."]
+      - ["Models that follow the task", "Connect Anthropic, OpenAI, Ollama, Gemini and OpenAI-compatible gateways. A spent quota switches models instead of stopping the task."]
+      - ["Context, trimmed first", "Near the limit, ZhuYe prunes locally and summarizes only when it has to. Long tool output can be truncated or stored, and prompt-cache warming renews when the saving is worth it."]
+      - ["Memory in two pipelines", "A readable document and a running summary stay in step, and your preferences come along."]
+      - ["A check before it acts", "Permission approval, hooks across 15 events and 9 decisions, and a system sandbox."]
+      - ["Skills, MCP and plugins", "Install skills from skills.sh, connect MCP quickly, and hot-reload plugins built in any language as WASM."]
+      - ["Native, not a browser shell", "The harness is Rust. The desktop client is GPUI."]
     start: Open the desktop app
     startText: Check Releases for current packages. The source build below is for Apple silicon Macs. The build guide also covers Linux and Windows.
     link: Build and installation guide
     url: https://github.com/Asketisch/ZhuYe-Desktop/blob/main/README.en.md
-    imageAlt: Actual ZhuYe Desktop home screen showing workspaces, conversations, and the message composer
+    imageAlt: ZhuYe Desktop home screen with workspaces, sessions and the message composer
     imageCaption: Development interface preview; the current release may differ.
   zh:
     name: ZhuYe Desktop
     label: 原生桌面客户端
-    title: 上次的事，打开就能接着做
-    intro: 在桌面工作台里整理会话，随时回来继续手头的任务。开发版采用 Rust 与 GPUI 构建原生界面。
-    example: 把春游通知整理成清单
-    prompt: 周六 8:30 在校门口集合，自带水和午饭，周五交回执。帮我整理成清单。
-    result: 得到一份清单，列出周五要交的回执、周六集合的时间地点，以及要带的物品。
+    title: 所有模型，放进一个原生窗口
+    intro: ZhuYe Desktop 是使用这套 Harness 的主界面。它是 GPUI 原生窗口，和 CLI 共用 Rust 运行时，模型、提示词、权限和会话历史都在这里。
+    example: 接着做 Claude Code 或 Codex 里的会话
+    prompt: 导入我在 Codex 里改官网的会话，从最后一轮继续。
+    result: 会话回到侧栏，工作区、模型和已有轮次都还在，可以在桌面里接着改。
     steps:
-      - ["贴入通知", "新建会话，把通知发给烛夜，请它按截止时间和要带的物品整理。"]
-      - ["顺手追问", "追问周五要完成哪些事，或请它缩成一份能发给家人的短清单。"]
-      - ["回来继续", "在侧栏重新打开会话，集合时间有变时，请它更新原来的清单。"]
+      - ["打开导入", "在桌面端扫描本机的 Claude Code 与 Codex 会话。"]
+      - ["选中要接过来的记录", "按来源、工作区或模型筛选，确认后再写入。"]
+      - ["接着做", "在烛夜的会话里继续提问，并审阅这一轮的结果。"]
     features:
-      - ["按工作区整理", "在侧栏按工作区归类会话，置顶重要会话并随时恢复。"]
-      - ["看清任务进展", "在会话里审阅计划和工具审批，开发时也能查看代码差异。"]
-      - ["原生桌面体验", "GPUI 开发版原生窗口支持中文输入法，并集成终端。"]
+      - ["模型跟着任务走", "原生接入 Anthropic、OpenAI、Ollama、Gemini 和 OpenAI 兼容网关。额度用尽会自动换模型，任务不用停。"]
+      - ["上下文先收一收", "接近上限时先本地裁剪，必要时再生成摘要。大段工具输出会截断或落盘，提示词缓存按预期收益续热。"]
+      - ["记忆分成两条", "文档和总结并行更新，偏好跟着你走。"]
+      - ["执行前有一道边界", "权限审批、覆盖 15 类事件和 9 种决策的 Hooks，以及系统级沙箱。"]
+      - ["技能、MCP 与插件", "接入 skills.sh，快速接上 MCP。任意语言编译为 WASM 后可以热重载。"]
+      - ["原生窗口", "Harness 用 Rust 编写。桌面端是 GPUI，不再套一层浏览器。"]
     start: 打开桌面应用
     startText: 已发布安装包见发布页。下方是 Apple 芯片 Mac 的源码构建步骤，Linux 与 Windows 的步骤见构建指南。
     link: 构建与安装指南
