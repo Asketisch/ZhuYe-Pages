@@ -3,17 +3,19 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { JSDOM } = require('jsdom');
 
-async function loadLeaderboard() {
+async function loadLeaderboard(models = []) {
   const markup = readFileSync('source/leaderboards/index.html', 'utf8').replace(/^---[\s\S]*?---\n/, '');
+  const iconsScript = readFileSync('source/leaderboards/js/provider-icons.js', 'utf8');
   const script = readFileSync('source/leaderboards/js/app.js', 'utf8');
   const { window } = new JSDOM(markup, {
     url: 'https://example.test/leaderboards/',
     runScripts: 'outside-only'
   });
   window.LeaderboardData = {
-    fetchJson: async () => ({ sources: [], models: [] }),
+    fetchJson: async () => ({ sources: [], models }),
     url: (path) => new URL(path, window.location.href).href
   };
+  window.eval(iconsScript);
   window.eval(script);
   await new Promise((resolve) => window.document.addEventListener('DOMContentLoaded', resolve, { once: true }));
   await new Promise(setImmediate);
@@ -50,6 +52,23 @@ test('API drawer uses a native dialog, closes from its button or backdrop, and r
   modal.click();
   assert.equal(modal.open, false);
   assert.equal(document.activeElement, opener);
+  window.close();
+});
+
+test('model cells show the brand icon for known providers and plain text otherwise', async () => {
+  const window = await loadLeaderboard([
+    { canonical_id: 'claude', display_name: 'Claude Opus 5.5', provider: 'Anthropic', composite_rank: 1, composite_score: 90, pillars_covered: 4, scores: {}, ranks: {}, economics: {} },
+    { canonical_id: 'muse', display_name: 'Muse Wonder', provider: 'Meta', composite_rank: 2, composite_score: 80, pillars_covered: 3, scores: {}, ranks: {}, economics: {} },
+  ]);
+  const { document } = window;
+  const rows = [...document.querySelectorAll('#lb-tbody tr')];
+  assert.equal(rows.length, 2);
+  const icon = rows[0].querySelector('.lb-model .provider-chip img');
+  assert.ok(icon, 'known provider gets a brand icon');
+  assert.equal(icon.getAttribute('src'), '../assets/providers/claude-color.svg');
+  assert.equal(icon.getAttribute('alt'), '');
+  assert.equal(rows[1].querySelector('.lb-model .provider-chip'), null, 'unknown provider stays text-only');
+  assert.ok(rows[1].querySelector('.lb-model').textContent.includes('Muse Wonder'));
   window.close();
 });
 

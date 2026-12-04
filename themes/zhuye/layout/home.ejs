@@ -7,7 +7,8 @@ const platforms = [
   ['linux-arm64', 'Linux', 'ARM64'], ['linux-x64', 'Linux', 'x64'],
   ['windows-arm64', 'Windows', 'ARM64'], ['windows-x64', 'Windows', 'x64']
 ];
-const models = [['Claude', '✳'], ['GPT', '◎'], ['Gemini', '✦'], ['DeepSeek', '◒'], ['Qwen', '◈'], ['Kimi', '◐']];
+// 常见模型家族，图标镜像在 source/assets/providers/（见该目录的 LICENSE）。
+const models = [['Claude', 'claude-color'], ['GPT', 'openai'], ['Gemini', 'gemini-color'], ['DeepSeek', 'deepseek-color'], ['Qwen', 'qwen-color'], ['Kimi', 'kimi']];
 const heroShot = en ? 'desktop-chat-en.webp' : 'desktop-chat.webp';
 const langKey = en ? 'en' : 'zh';
 const highlights = Array.isArray(site.data.highlights && site.data.highlights.sections) ? site.data.highlights.sections : [];
@@ -83,8 +84,8 @@ const entries = [
           </ul>
           <div class="night-marquee" aria-hidden="true">
             <div class="night-marquee-row">
-              <% for (const pass of [0, 1]) { for (const [name, symbol] of models) { %>
-                <span class="night-marquee-item<%= pass ? ' is-clone' : '' %>"><i><%= symbol %></i><%= name %></span>
+              <% for (const pass of [0, 1]) { for (const [name, icon] of models) { %>
+                <span class="night-marquee-item<%= pass ? ' is-clone' : '' %>"><span class="provider-chip"><img src="<%- url_for('assets/providers/' + icon + '.svg') %>" width="24" height="24" alt="" decoding="async"></span><%= name %></span>
               <% } } %>
             </div>
           </div>

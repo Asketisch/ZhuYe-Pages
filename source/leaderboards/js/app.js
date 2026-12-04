@@ -170,6 +170,20 @@
     }
   }
 
+  // 模型名前面放品牌标；认不出品牌的模型只显示文字。
+  function modelCell(name, canonicalId, provider) {
+    var td = document.createElement("td");
+    td.className = "lb-model";
+    var icon = window.ProviderIcons.chip(document, provider, name);
+    if (icon) td.appendChild(icon);
+    var text = document.createElement("span");
+    text.innerHTML = "<strong></strong><br/><small style='color:var(--text-muted)'></small>";
+    text.querySelector("strong").textContent = name;
+    text.querySelector("small").textContent = canonicalId;
+    td.appendChild(text);
+    return td;
+  }
+
   function renderUnifiedView() {
     setCurrentEndpoint("/api/v1/unified_models.json");
     document.getElementById("source-banner").classList.add("hidden");
@@ -284,10 +298,7 @@
       tdRank.appendChild(spanRank);
       tr.appendChild(tdRank);
 
-      var tdModel = document.createElement("td");
-      tdModel.innerHTML = "<strong></strong><br/><small style='color:var(--text-muted)'></small>";
-      tdModel.querySelector("strong").textContent = m.display_name;
-      tdModel.querySelector("small").textContent = m.canonical_id;
+      var tdModel = modelCell(m.display_name, m.canonical_id, m.provider);
       tr.appendChild(tdModel);
 
       var tdProv = document.createElement("td");
@@ -472,10 +483,7 @@
         tdRank.appendChild(spanRank);
         tr.appendChild(tdRank);
 
-        var tdModel = document.createElement("td");
-        tdModel.innerHTML = "<strong></strong><br/><small style='color:var(--text-muted)'></small>";
-        tdModel.querySelector("strong").textContent = e.model_name;
-        tdModel.querySelector("small").textContent = e.canonical_id;
+        var tdModel = modelCell(e.model_name, e.canonical_id, e.provider);
         tr.appendChild(tdModel);
 
         var tdProv = document.createElement("td");

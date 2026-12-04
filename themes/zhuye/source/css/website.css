@@ -140,10 +140,21 @@
 .night-marquee-row.is-reverse { animation-name: night-marquee-right; }
 .night-marquee:hover .night-marquee-row { animation-play-state: paused; }
 .night-marquee-item { display: inline-flex; align-items: center; gap: .32em; font: 600 clamp(38px, 6.2vw, 92px)/1.05 var(--serif); letter-spacing: -.03em; white-space: nowrap; }
-.night-marquee-item i { color: var(--accent); font-size: .5em; font-style: normal; }
+/* 品牌标放在白色圆角底片上：单色的 OpenAI、Kimi 标识在深色主题下也看得见 */
+.night-marquee-item .provider-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: .72em;
+  height: .72em;
+  border-radius: .2em;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+.night-marquee-item .provider-chip img { width: 72%; height: 72%; }
 /* 第二行只描边，和第一行的实心形成对比 */
 .night-marquee-row.is-reverse .night-marquee-item { color: transparent; -webkit-text-stroke: 1px var(--muted); }
-.night-marquee-row.is-reverse .night-marquee-item i { color: var(--accent); -webkit-text-stroke: 0; }
 @keyframes night-marquee-left { to { transform: translateX(-50%); } }
 @keyframes night-marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 

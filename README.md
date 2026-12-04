@@ -40,6 +40,14 @@ npm run test:leaderboards  # 校验榜单子路径和接口
 
 云端构建不带家族目录，因此 `source/assets/hero/` 与 `source/assets/features/` 下的 WebP **必须提交到仓库**，否则线上会缺图。
 
+## 供应商图标
+
+`source/assets/providers/` 是 [ZhuYe-Desktop](https://github.com/Asketisch/ZhuYe-Desktop) 里供应商图标集的镜像（[lobehub/icons](https://github.com/lobehub/icons) 的 MIT 子集，许可与各商标归属见该目录的 `LICENSE`），随仓库提交，云端构建不依赖家族目录。本地有家族目录时，`npm run build` 会从 `ZhuYe-Desktop/archive/tauri/public/icons/providers/` 顺手更新；榜单映射用到的图标缺任何一个，构建会直接失败。
+
+- 首页跑马灯展示 6 个常见模型家族的图标，列表在 `themes/zhuye/layout/home.ejs`。
+- 榜单页在表格、综合能力 TOP 10、能力/成本图、最优选择线和套餐列表里显示品牌标；认不出品牌的模型（Meta、Amazon、IBM 等）沿用原来的字母徽标。
+- 映射规则在 `source/leaderboards/js/provider-icons.js`：先看模型名开头是不是产品标识（Claude、Gemini、Kimi、Grok），再按 `provider` 认公司。新增图标时把 SVG 放进 `source/assets/providers/`，并在规则里登记。
+
 ## 设计系统
 
 全站共用一层设计变量和共享组件，定义在 `themes/zhuye/source/css/style.css`：深色是烛火照亮的夜（`#0b0908` 底 + 余烬橙 `#ff8a3d`），浅色是被烛光映暖的纸（`#fbf7f1` 底 + `#d65c3c`）。标题用衬线（Iowan Old Style / Songti SC），正文与界面用无衬线；两种主题都由右上角的 ◐ 按钮切换。

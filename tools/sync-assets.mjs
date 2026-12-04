@@ -1,6 +1,10 @@
-import { access, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { access, copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const providerIcons = require('../source/leaderboards/js/provider-icons.js');
 
 // 只有 logo 在构建时同步：界面截图已经作为 source/assets/hero/ 随仓库提交，
 // 其中几张（主对话界面、英文版）还没有发布到对应仓库的 main 分支，拉不下来。
@@ -49,6 +53,33 @@ try {
 }
 const featureMissing = featureRequired.filter((name) => !featurePresent.has(name));
 if (featureMissing.length) {
-  throw new Error(`source/assets/features 缺少截图：${featureMissing.join('、')}。请从 ZhuYe-Desktop/res 处理后再提交。`);
+  throw new Error(`source/assets/features 缺少功能截图：${featureMissing.join('、')}。请从 ZhuYe-Desktop 处理后再提交。`);
 }
 console.log(`features: ${featureRequired.length} 张功能截图齐备`);
+
+// 供应商品牌图标镜像自 ZhuYe-Desktop（lobehub/icons 的 MIT 子集，许可见 source/assets/providers/LICENSE），
+// 随仓库提交，云端构建不依赖家族目录。本地有家族目录时顺手更新，榜单映射用到的图标缺任何一个都会让构建失败。
+const iconSource = resolve(family, 'ZhuYe-Desktop/archive/tauri/public/icons/providers');
+const iconTarget = resolve(root, 'source/assets/providers');
+await mkdir(iconTarget, { recursive: true });
+try {
+  const names = (await readdir(iconSource)).filter((name) => name.endsWith('.svg'));
+  let updated = 0;
+  for (const name of names) {
+    const content = await readFile(resolve(iconSource, name));
+    const dest = resolve(iconTarget, name);
+    const current = await readFile(dest).catch(() => null);
+    if (current && current.equals(content)) continue;
+    await writeFile(dest, content);
+    updated += 1;
+  }
+  console.log(`providers: ${names.length} 个品牌图标${updated ? `，自家族仓库更新 ${updated} 个` : '，与家族仓库一致'}`);
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+const iconFiles = new Set(await readdir(iconTarget));
+const iconMissing = [...new Set(providerIcons.keys())].filter((key) => !iconFiles.has(`${key}.svg`));
+if (iconMissing.length) {
+  throw new Error(`source/assets/providers 缺少榜单用到的图标：${iconMissing.map((key) => `${key}.svg`).join('、')}。请从 ZhuYe-Desktop 的 archive/tauri/public/icons/providers 同步。`);
+}
+console.log(`providers: 榜单映射用到的 ${new Set(providerIcons.keys()).size} 个图标齐备`);

@@ -27,7 +27,11 @@
     if (!items.length) { mount.appendChild(el('p','dashboard-empty',t('noRank'))); return; }
     items.forEach(function (m, i) {
       var row = el('div','top-row'); var rank = el('span','top-rank',String(i+1).padStart(2,'0'));
-      var name = el('div','top-name'); name.appendChild(el('strong','',m.display_name)); name.appendChild(el('small','',m.provider || '—'));
+      var name = el('div','top-name'); var icon = window.ProviderIcons.chip(document, m.provider, m.display_name);
+      var text = el('span','top-text');
+      text.appendChild(el('strong','',m.display_name)); text.appendChild(el('small','',m.provider || '—'));
+      if (icon) name.appendChild(icon);
+      name.appendChild(text);
       row.appendChild(rank); row.appendChild(name); row.appendChild(el('strong','top-score',m.composite_score.toFixed(1))); mount.appendChild(row);
     });
   }
@@ -104,10 +108,17 @@
         bindTip(c,p); svg.appendChild(c); return;
       }
       var style=providerStyle(p.m.provider);
+      var iconKey=window.ProviderIcons.keyFor(p.m.provider,p.m.display_name);
       var x=px(p.cost), y=py(p.score);
       var g=svgEl('g',{class:'chart-icon',tabindex:'0',role:'img','aria-label':tipText(p),transform:'translate('+x+' '+y+')'});
-      g.appendChild(svgEl('rect',{x:-7,y:-7,width:14,height:14,rx:3.5,fill:style.color}));
-      var letter=svgEl('text',{x:0,y:3,'text-anchor':'middle'}); letter.textContent=style.letter; g.appendChild(letter);
+      if (iconKey) {
+        // 品牌标放在白色圆角底片上，彩色与单色图标在深浅主题下都看得清。
+        g.appendChild(svgEl('rect',{x:-9,y:-9,width:18,height:18,rx:5,class:'chart-chip'}));
+        g.appendChild(svgEl('image',{href:window.ProviderIcons.url(iconKey),x:-6.5,y:-6.5,width:13,height:13}));
+      } else {
+        g.appendChild(svgEl('rect',{x:-7,y:-7,width:14,height:14,rx:3.5,fill:style.color}));
+        var letter=svgEl('text',{x:0,y:3,'text-anchor':'middle'}); letter.textContent=style.letter; g.appendChild(letter);
+      }
       var anchorStart=x<=width-150;
       var labelY=y+3;
       var side=anchorStart?1:-1;
@@ -119,7 +130,17 @@
       bindTip(g,p); svg.appendChild(g);
     });
     var xaxis=svgEl('text',{x:(left+width-right)/2,y:height-4,'text-anchor':'middle',class:'chart-axis'}); xaxis.textContent=t('cost'); svg.appendChild(xaxis); mount.appendChild(svg);
-    pts.filter(function(p){return p.frontier;}).forEach(function(p){var item=el('div','frontier-item'), name=el('div','frontier-name'), style=providerStyle(p.m.provider), e=p.m.economics||{}; var badge=el('span','frontier-badge',style.letter); badge.style.background=style.color; name.appendChild(badge);name.appendChild(el('strong','',p.m.display_name));name.appendChild(el('small','',t('source')+': '+(e.input_price_source||'—')+' / '+(e.output_price_source||'—')));item.appendChild(name);item.appendChild(el('span','',p.score.toFixed(1)+' · $'+p.cost.toFixed(3)));frontierList.appendChild(item);});
+    pts.filter(function(p){return p.frontier;}).forEach(function(p){
+      var item=el('div','frontier-item'), name=el('div','frontier-name'), style=providerStyle(p.m.provider), e=p.m.economics||{};
+      var badge=window.ProviderIcons.chip(document,p.m.provider,p.m.display_name);
+      if (!badge) { badge=el('span','frontier-badge',style.letter); badge.style.background=style.color; }
+      var text=el('span','frontier-text');
+      text.appendChild(el('strong','',p.m.display_name));
+      text.appendChild(el('small','',t('source')+': '+(e.input_price_source||'—')+' / '+(e.output_price_source||'—')));
+      name.appendChild(badge); name.appendChild(text);
+      item.appendChild(name); item.appendChild(el('span','',p.score.toFixed(1)+' · $'+p.cost.toFixed(3)));
+      frontierList.appendChild(item);
+    });
   }
   function typeOfPlan(name) {
     if (/\bapi\b/i.test(name)) return 'api';
@@ -133,7 +154,23 @@
     var records=data.plans.filter(function(p){var m=p.metrics||{},name=m.best_plan||''; return name && m.billing !== 'metered' && typeOfPlan(name)===data.kind && (tier==='all'||tier===tierOf(m.plan_monthly_usd));});
     if (!records.length) { mount.appendChild(el('p','dashboard-empty',t('unavailable'))); return; }
     records.sort(function(a,b) {var x=(a.metrics||{}).plan_monthly_usd, y=(b.metrics||{}).plan_monthly_usd; return (validNumber(x)?x:Infinity)-(validNumber(y)?y:Infinity);});
-    records.forEach(function(p){var m=p.metrics||{},row=el('div','plan-row'),main=el('div','plan-main'); main.appendChild(el('strong','',m.best_plan)); var match=ranked().find(function(model){return model.canonical_id===p.canonical_id;}); main.appendChild(el('span','',p.model_name+(match?' · '+t('score')+' '+match.composite_score.toFixed(1):''))); var info=el('div','plan-info'); info.appendChild(el('strong','',validNumber(m.plan_monthly_usd)?'$'+m.plan_monthly_usd.toFixed(2)+' '+t('perMonth'):t('unknown'))); if (validNumber(m.original_price) && m.original_currency) info.appendChild(el('small','',t('original')+': '+m.original_currency+' '+m.original_price)); if(m.data_date) info.appendChild(el('small','',t('sample')+': '+m.data_date)); if(validNumber(m.estimated_monthly_tokens)) info.appendChild(el('small','',t('estimatedTokens')+': '+Math.round(m.estimated_monthly_tokens).toLocaleString())); info.appendChild(el('small','',t('limit'))); if(m.price_source) { var details=el('details','plan-source'); details.appendChild(el('summary','',t('sourceDetails'))); details.appendChild(el('small','',((lang==='en' && m.price_source_en)||m.price_source))); info.appendChild(details); } row.appendChild(main);row.appendChild(info);mount.appendChild(row);});
+    records.forEach(function(p){
+      var m=p.metrics||{},row=el('div','plan-row'),main=el('div','plan-main'),text=el('div','plan-text');
+      var icon=window.ProviderIcons.chip(document,p.provider,p.model_name);
+      if (icon) main.appendChild(icon);
+      text.appendChild(el('strong','',m.best_plan));
+      var match=ranked().find(function(model){return model.canonical_id===p.canonical_id;});
+      text.appendChild(el('span','',p.model_name+(match?' · '+t('score')+' '+match.composite_score.toFixed(1):'')));
+      main.appendChild(text);
+      var info=el('div','plan-info');
+      info.appendChild(el('strong','',validNumber(m.plan_monthly_usd)?'$'+m.plan_monthly_usd.toFixed(2)+' '+t('perMonth'):t('unknown')));
+      if (validNumber(m.original_price) && m.original_currency) info.appendChild(el('small','',t('original')+': '+m.original_currency+' '+m.original_price));
+      if(m.data_date) info.appendChild(el('small','',t('sample')+': '+m.data_date));
+      if(validNumber(m.estimated_monthly_tokens)) info.appendChild(el('small','',t('estimatedTokens')+': '+Math.round(m.estimated_monthly_tokens).toLocaleString()));
+      info.appendChild(el('small','',t('limit')));
+      if(m.price_source) { var details=el('details','plan-source'); details.appendChild(el('summary','',t('sourceDetails'))); details.appendChild(el('small','',((lang==='en' && m.price_source_en)||m.price_source))); info.appendChild(details); }
+      row.appendChild(main);row.appendChild(info);mount.appendChild(row);
+    });
   }
   function showStale() {
     var stale=data.sources.filter(function(s){return s.status==='stale'||s.status==='error'||s.status==='empty';});

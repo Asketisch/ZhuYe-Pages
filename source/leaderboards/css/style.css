@@ -573,7 +573,7 @@ body {
 .top-rank { color:var(--text-muted); font: .75rem ui-monospace,monospace; }.top-name { min-width:0; }.top-name strong,.top-name small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }.top-name strong { font-size:.8rem; }.top-name small { color:var(--text-muted); font-size:.68rem; }.top-score { font:600 .9rem ui-monospace,monospace; color:var(--accent); }.see-all { display:flex; justify-content:center; text-align:center; }
 .plans-controls { display:flex; gap:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; }.plans-controls label { display:flex; align-items:center; gap:10px; color:var(--text-muted); font-size:.75rem; }.plans-controls select { width:auto; }
 .segmented { display:flex; gap:4px; padding:4px; background:var(--surface-muted); }.segmented button { background:transparent; border:0; color:var(--text-muted); cursor:pointer; padding:9px 16px; }.segmented button.active { background: var(--accent-soft); color: var(--accent); }
-.plan-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; margin-top:18px; }.plan-row { display:flex; justify-content:space-between; gap:14px; padding:14px 0; border-bottom:1px solid var(--border); }.plan-main,.plan-info { min-width:0; }.plan-main strong,.plan-main span,.plan-info strong,.plan-info small { display:block; overflow-wrap:anywhere; }.plan-main strong,.plan-info strong { font-size:.82rem; }.plan-main span,.plan-info small { color:var(--text-muted); font-size:.72rem; margin-top:3px; }.plan-info { text-align:right; }.dashboard-empty { color:var(--text-muted); padding:28px 0; font-size:.85rem; }
+.plan-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; margin-top:18px; }.plan-row { display:flex; justify-content:space-between; gap:14px; padding:14px 0; border-bottom:1px solid var(--border); }.plan-main,.plan-info { min-width:0; }.plan-text strong,.plan-text span,.plan-info strong,.plan-info small { display:block; overflow-wrap:anywhere; }.plan-text strong,.plan-info strong { font-size:.82rem; }.plan-text span,.plan-info small { color:var(--text-muted); font-size:.72rem; margin-top:3px; }.plan-info { text-align:right; }.dashboard-empty { color:var(--text-muted); padding:28px 0; font-size:.85rem; }
 .matrix-heading { padding-top:64px; }.view-tabs { border-top:1px solid var(--border); padding-top:16px; }.tab-btn { border-radius:4px; }.lb-table th { font-family:ui-monospace,monospace; }.footer { text-align:left; border-top:1px solid var(--border); padding-top:28px; }
 @media(max-width:850px) { .container { padding-left:20px; padding-right:20px; }.status-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }.insights-grid { grid-template-columns:1fr; }.top-card { min-width:0; }.plan-results { grid-template-columns:1fr; } }
 @media(max-width:480px) { .brand-subtitle { display:none; }.topbar-inner { gap:10px; }.chart-card,.top-card,.plans-card { padding:16px; }.chart-legend { display:none; }.ratio-control { flex-wrap:wrap; }.ratio-control input { flex:1; }.cost-chart { min-height:200px; }.status-strip { grid-template-columns:1fr 1fr; }.kpi-card { padding:14px; }.kpi-value { font-size:1.2rem; }.kpi-mono { font-size:.72rem; }.kpi-endpoint-card { grid-column:span 2; } }
@@ -607,3 +607,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .topbar-actions { flex-wrap: wrap; }
   .home-link { font-size: .75rem; }
 }
+
+/* 品牌图标：白色圆角底片。彩色与单色标识都放在白底上，深色主题下纯黑的
+   OpenAI、StepFun 标识才看得见；认不出品牌的模型沿用字母徽标。 */
+.provider-chip { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; background: #fff; border: 1px solid var(--border); }
+.provider-chip img { display: block; width: 15px; height: 15px; }
+.lb-model { display: flex; align-items: center; gap: 10px; }
+.lb-model .provider-chip { width: 22px; height: 22px; border-radius: 7px; }
+.lb-model .provider-chip img { width: 16px; height: 16px; }
+.top-name { display: flex; align-items: center; gap: 10px; }
+.top-text { min-width: 0; }
+.frontier-name { display: flex; align-items: flex-start; gap: 8px; }
+.frontier-text { min-width: 0; }
+.plan-main { display: flex; align-items: flex-start; gap: 10px; }
+.chart-icon rect.chart-chip { fill: #fff; stroke: var(--border); }
