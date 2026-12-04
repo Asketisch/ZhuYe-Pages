@@ -1,0 +1,319 @@
+# Desktop 多项目截图预览（gallery）数据。
+#
+# 维护方式（详见 README「Desktop 多项目截图预览」）：
+#   1. 把原图放进家族目录的 preview/（默认），或用 sourceRepo + sourcePath 指向某个仓库内的文件；
+#   2. 在对应项目的 shots 里追加一条记录，id 在全文件内唯一；
+#   3. 运行 npm run gallery 生成 source/assets/gallery/*.webp，并提交生成结果。
+#
+# 生成结果已提交到仓库，云端构建不依赖本地家族目录；缺少任何一张生成图时 tests/gallery.test.cjs 会失败。
+defaults:
+  sourceDir: preview
+  full:
+    width: 1512
+    quality: 82
+  thumb:
+    width: 480
+    quality: 72
+
+projects:
+  - id: family
+    name:
+      zh: 烛夜家族
+      en: ZhuYe Family
+    path: ~/ZhuYe-Family
+    branch: develop
+    build:
+      zh: 开发版
+      en: Dev build
+    summary:
+      zh: 引擎与协议开发的工作区。侧栏同时挂着三个项目，会话、计划、子代理、任务中心、用量与插件市场都在同一个窗口里。
+      en: The workspace where the engine and protocol are developed. Three projects sit side by side in the sidebar, and sessions, plans, subagents, the task center, usage and the plugin market share one window.
+    shots:
+      - id: welcome
+        source: 05-欢迎态.png
+        theme: dark
+        featured: true
+        view: { zh: 工作区, en: Workspace }
+        title: { zh: 欢迎态与工作区, en: Welcome state and workspaces }
+        caption:
+          zh: 打开就看到当前工作区、分支与规模，输入框里可以直接提问。
+          en: The current workspace, branch and size are there when you open the app, with the composer ready for a question.
+      - id: subagent-log
+        source: 01-右栏子代理记录.png
+        theme: dark
+        featured: true
+        view: { zh: 子代理, en: Subagents }
+        title: { zh: 右栏 · 子代理记录, en: Side panel · subagent log }
+        caption:
+          zh: 会话右侧逐条记录每个子代理的思考、工具调用与耗时，并显示上下文占用。
+          en: The right panel logs each subagent's reasoning, tool calls and elapsed time, with context usage.
+      - id: plan-view
+        source: 07-计划视图.png
+        theme: dark
+        featured: true
+        view: { zh: 计划, en: Plans }
+        title: { zh: 计划视图, en: Plan view }
+        caption:
+          zh: 把任务拆成步骤，确认之后再执行，执行到哪一步一目了然。
+          en: The task is broken into steps you approve before they run, and progress is visible step by step.
+      - id: session
+        source: 04-会话区.png
+        theme: dark
+        view: { zh: 会话, en: Session }
+        title: { zh: 会话区, en: Session view }
+        caption:
+          zh: 消息、计划卡片与工具调用在同一条时间线上，读代码与跑命令都在会话里。
+          en: Messages, plan cards and tool calls share one timeline, so reading code and running commands stay in the session.
+      - id: question
+        source: 12-提问会话.png
+        theme: dark
+        view: { zh: 会话, en: Session }
+        title: { zh: 提问会话, en: Question session }
+        caption:
+          zh: 需要确认时，Agent 给出选项，直接在会话里回复即可。
+          en: When something needs confirming, the agent offers options you can answer inside the session.
+      - id: plan-approval
+        source: 11-待批准计划会话.png
+        theme: dark
+        view: { zh: 计划, en: Plans }
+        title: { zh: 待批准的计划, en: Plan awaiting approval }
+        caption:
+          zh: 计划先停在待批准状态，批准并执行或调整计划由你决定。
+          en: A plan waits for approval, and you decide whether to run it or adjust it.
+      - id: subagent-lanes
+        source: 06-子代理泳道.png
+        theme: dark
+        view: { zh: 子代理, en: Subagents }
+        title: { zh: 子代理泳道, en: Subagent lanes }
+        caption:
+          zh: 每个子代理一条泳道，进度、状态与耗时并排展示。
+          en: One lane per subagent, with progress, status and elapsed time side by side.
+      - id: concurrency
+        source: 20-并发调度侧栏.png
+        theme: dark
+        featured: true
+        view: { zh: 调度, en: Scheduling }
+        title: { zh: 并发调度侧栏, en: Concurrent scheduling sidebar }
+        caption:
+          zh: 侧栏显示正在运行的会话与排队中的任务，各自的耗时实时更新。
+          en: The sidebar shows running sessions and queued tasks, each with live elapsed time.
+      - id: task-center-pending
+        source: 21-任务中心待处理.png
+        theme: dark
+        featured: true
+        view: { zh: 任务中心, en: Task center }
+        title: { zh: 任务中心 · 待处理, en: Task center · pending }
+        caption:
+          zh: 待批准的计划和待回复的提问集中在一处，处理完可以直接跳回会话。
+          en: Plans awaiting approval and questions awaiting an answer are collected in one place, with a jump back to the session.
+      - id: task-center-done
+        source: 22-任务中心已完成.png
+        theme: dark
+        view: { zh: 任务中心, en: Task center }
+        title: { zh: 任务中心 · 已完成, en: Task center · completed }
+        caption:
+          zh: 后台任务完成后的结果回到这里，方便回看。
+          en: Results from finished background tasks land here for review.
+      - id: background-notice
+        source: 24-后台完成通知.png
+        theme: dark
+        view: { zh: 通知, en: Notifications }
+        title: { zh: 后台完成通知, en: Background completion notice }
+        caption:
+          zh: 后台任务完成时，右上角出现提醒角标。
+          en: A badge appears in the top bar when a background task finishes.
+      - id: system-notice
+        source: 32-系统通知.png
+        theme: dark
+        view: { zh: 通知, en: Notifications }
+        title: { zh: 系统通知, en: System notification }
+        caption:
+          zh: 完成提醒以通知卡片弹出，可以直接打开对应会话。
+          en: Completion notices pop up as a card that opens the related session.
+      - id: crash-recovery
+        source: 33-崩溃恢复.png
+        theme: dark
+        view: { zh: 恢复, en: Recovery }
+        title: { zh: 崩溃恢复, en: Crash recovery }
+        caption:
+          zh: 上次异常退出后，启动时提示恢复现场。
+          en: After an unexpected exit, the app offers to restore where you were.
+      - id: usage
+        source: 30-用量面板.png
+        theme: dark
+        featured: true
+        view: { zh: 用量, en: Usage }
+        title: { zh: 用量面板, en: Usage panel }
+        caption:
+          zh: 本次会话的 token 构成、估算成本、压缩历史与工具调用统计。
+          en: Token breakdown, estimated cost, compaction history and tool call stats for the session.
+      - id: event-stream
+        source: 31-事件流.png
+        theme: dark
+        view: { zh: 事件, en: Events }
+        title: { zh: 事件流, en: Event stream }
+        caption:
+          zh: 这一轮会话里的操作与事件按时间排列，便于排查。
+          en: Operations and events of the current turn in order, useful when debugging.
+      - id: files
+        source: 03-右栏文件.png
+        theme: dark
+        view: { zh: 文件, en: Files }
+        title: { zh: 右栏 · 文件, en: Side panel · files }
+        caption:
+          zh: 在右栏直接查看工作区文件内容。
+          en: Read workspace files without leaving the session.
+      - id: plugins
+        source: 08-插件市场.png
+        theme: dark
+        featured: true
+        view: { zh: 插件, en: Plugins }
+        title: { zh: 插件与 MCP 市场, en: Plugin and MCP market }
+        caption:
+          zh: 已安装与可用的插件、每个插件需要的权限，一屏看清。
+          en: Installed and available plugins, with the permissions each one needs.
+      - id: settings
+        source: 09-设置面板.png
+        theme: dark
+        view: { zh: 设置, en: Settings }
+        title: { zh: 设置面板, en: Settings }
+        caption:
+          zh: 外观、语言、通知、快捷键与关于都在这里。
+          en: Appearance, language, notifications, shortcuts and about live here.
+      - id: shortcuts
+        source: 34-快捷键分组.png
+        theme: dark
+        view: { zh: 设置, en: Settings }
+        title: { zh: 快捷键分组, en: Grouped shortcuts }
+        caption:
+          zh: 快捷键按功能分组列出，查找与记忆都更直接。
+          en: Shortcuts are listed by function, so they are easy to find and remember.
+      - id: todo-marks
+        source: 10-左栏待办标记.png
+        theme: dark
+        view: { zh: 会话, en: Session }
+        title: { zh: 左栏待办标记, en: Sidebar todo markers }
+        caption:
+          zh: 左栏会话列表标出还有待处理事项的会话。
+          en: The session list marks the conversations that still have something pending.
+      - id: pending-only
+        source: 14-仅看待处理.png
+        theme: dark
+        view: { zh: 会话, en: Session }
+        title: { zh: 仅看待处理, en: Pending only }
+        caption:
+          zh: 打开过滤，左栏只留下还有待办的会话。
+          en: Turn on the filter and the sidebar keeps only sessions with pending items.
+      - id: detached-window
+        source: 35-会话独立窗口.png
+        theme: dark
+        view: { zh: 窗口, en: Windows }
+        title: { zh: 会话独立窗口, en: Detached session window }
+        caption:
+          zh: 会话可以拆到独立窗口，和主窗口并排使用。
+          en: A session can be detached into its own window next to the main one.
+      - id: drop-zone
+        source: 36-拖拽落区.png
+        theme: dark
+        view: { zh: 附件, en: Attachments }
+        title: { zh: 拖拽落区, en: Drop zone }
+        caption:
+          zh: 把文件拖进会话，落到提示区域即可添加。
+          en: Drag files into the session and drop them on the highlighted area.
+      - id: attachment-chip
+        source: 37-附件chip.png
+        theme: dark
+        view: { zh: 附件, en: Attachments }
+        title: { zh: 附件标签, en: Attachment chips }
+        caption:
+          zh: 输入框里的附件以标签形式呈现，发送前一眼确认。
+          en: Attachments appear as chips in the composer, so you can check them before sending.
+      - id: welcome-light
+        source: 13-亮色待办标记.png
+        theme: light
+        view: { zh: 工作区, en: Workspace }
+        title: { zh: 亮色 · 欢迎态与待办标记, en: Light · welcome state and todo markers }
+        caption:
+          zh: 亮色主题下的欢迎态，左栏同样带待办标记。
+          en: The welcome state in the light theme, with the same todo markers in the sidebar.
+      - id: subagent-log-light
+        source: 02-亮色子代理记录.png
+        theme: light
+        view: { zh: 子代理, en: Subagents }
+        title: { zh: 亮色 · 子代理记录, en: Light · subagent log }
+        caption:
+          zh: 子代理面板的亮色主题。
+          en: The subagent panel in the light theme.
+      - id: question-light
+        source: 13-亮色提问会话.png
+        theme: light
+        view: { zh: 会话, en: Session }
+        title: { zh: 亮色 · 提问会话, en: Light · question session }
+        caption:
+          zh: 提问会话的亮色主题。
+          en: The question session in the light theme.
+      - id: task-center-light
+        source: 23-亮色任务中心.png
+        theme: light
+        view: { zh: 任务中心, en: Task center }
+        title: { zh: 亮色 · 任务中心, en: Light · task center }
+        caption:
+          zh: 任务中心的亮色主题。
+          en: The task center in the light theme.
+      - id: usage-light
+        source: 38-亮色用量面板.png
+        theme: light
+        featured: true
+        view: { zh: 用量, en: Usage }
+        title: { zh: 亮色 · 用量面板, en: Light · usage panel }
+        caption:
+          zh: 用量面板的亮色主题，数字与图表在浅色下同样清晰。
+          en: The usage panel in the light theme, with the same readable numbers and charts.
+      - id: system-notice-light
+        source: 39-亮色系统通知.png
+        theme: light
+        view: { zh: 通知, en: Notifications }
+        title: { zh: 亮色 · 系统通知, en: Light · system notification }
+        caption:
+          zh: 系统通知的亮色主题。
+          en: The system notification in the light theme.
+      - id: detached-window-light
+        source: 40-亮色独立窗口.png
+        theme: light
+        view: { zh: 窗口, en: Windows }
+        title: { zh: 亮色 · 会话独立窗口, en: Light · detached session window }
+        caption:
+          zh: 独立窗口的亮色主题。
+          en: The detached window in the light theme.
+      - id: crash-recovery-light
+        source: 41-亮色崩溃恢复.png
+        theme: light
+        view: { zh: 恢复, en: Recovery }
+        title: { zh: 亮色 · 崩溃恢复, en: Light · crash recovery }
+        caption:
+          zh: 崩溃恢复提示的亮色主题。
+          en: The crash recovery prompt in the light theme.
+
+  - id: pages
+    name:
+      zh: ZhuYe-Pages
+      en: ZhuYe-Pages
+    path: ~/ZhuYe-Pages
+    branch: main
+    build:
+      zh: 发布版
+      en: Release build
+    summary:
+      zh: 已发布版本里的另一个工作区：工作区、模型与权限都在输入框里，选好就能开始。
+      en: "Another workspace in the released build: workspace, model and permissions sit in the composer, ready when you are."
+    shots:
+      - id: released-home
+        sourceRepo: ZhuYe-Desktop
+        sourcePath: res/main.jpg
+        theme: dark
+        featured: true
+        view: { zh: 工作区, en: Workspace }
+        title: { zh: 发布版首页, en: Released home }
+        caption:
+          zh: 已发布版本的首页：会话、自动化、插件与工作区列表。
+          en: "The home screen of the released build: sessions, automations, plugins and the workspace list."
