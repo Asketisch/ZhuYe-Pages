@@ -26,14 +26,7 @@ const flow = en ? ['Your app', 'ZhuYe runtime', 'Model and tools'] : ['你的应
         </div>
       </div>
       <% if (engine) { %>
-        <figure class="product-runtime-flow">
-          <figcaption><%= en ? 'One turn in an embedded agent' : '嵌入式 Agent 如何处理一轮请求' %></figcaption>
-          <ol aria-label="<%= en ? 'Request path' : '请求路径' %>">
-            <li><strong><%= flow[0] %></strong><span><%= en ? 'Conversation and context' : '会话与上下文' %></span></li>
-            <li><strong><%= flow[1] %></strong><span><%= en ? 'State, permissions and hooks' : '状态、权限与钩子' %></span></li>
-            <li><strong><%= flow[2] %></strong><span><%= en ? 'Model calls and registered functions' : '模型调用与已注册函数' %></span></li>
-          </ol>
-        </figure>
+        <%- partial('_partial/family-map') %>
       <% } else { %>
         <figure class="product-capture">
           <div class="screen">
@@ -45,6 +38,19 @@ const flow = en ? ['Your app', 'ZhuYe runtime', 'Model and tools'] : ['你的应
     </div>
     <%- partial('_partial/epigraph') %>
   </section>
+
+  <% if (engine) { %>
+    <section class="engine-runtime shell">
+      <figure class="product-runtime-flow">
+        <figcaption><%= en ? 'One turn in an embedded agent' : '嵌入式 Agent 如何处理一轮请求' %></figcaption>
+        <ol aria-label="<%= en ? 'Request path' : '请求路径' %>">
+          <li><strong><%= flow[0] %></strong><span><%= en ? 'Conversation and context' : '会话与上下文' %></span></li>
+          <li><strong><%= flow[1] %></strong><span><%= en ? 'State, permissions and hooks' : '状态、权限与钩子' %></span></li>
+          <li><strong><%= flow[2] %></strong><span><%= en ? 'Model calls and registered functions' : '模型调用与已注册函数' %></span></li>
+        </ol>
+      </figure>
+    </section>
+  <% } %>
 
   <section class="shell product-example" id="example" aria-labelledby="product-example-title">
     <div class="product-story">

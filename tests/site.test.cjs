@@ -38,3 +38,21 @@ test('desktop download actions lead to the corresponding language homepage', () 
     assert.ok(output.includes(`href="${expected}"`), `${lang} should link to ${expected}`);
   }
 });
+
+test('engine page renders the original runtime connection map', () => {
+  const ejs = require('ejs');
+  const template = fs.readFileSync(require.resolve('../themes/zhuye/layout/product.ejs'), 'utf8');
+  const product = { steps: [], features: [], name: 'ZhuYe', label: '', title: '', intro: '', example: '', prompt: '', result: '', start: '', startText: '', url: '#', link: '' };
+  const partialCalls = [];
+  const output = ejs.render(template, {
+    page: { lang: 'zh-CN', product: 'engine' },
+    site: { data: { products: { engine: { zh: product } }, product_examples: { python: '', typescript: '', rust: '' } } },
+    url_for: (path) => '/' + path,
+    partial: (name) => { partialCalls.push(name); return '<figure class="family-map">runtime map</figure>'; },
+  });
+  assert.deepEqual(partialCalls, ['_partial/family-map', '_partial/epigraph']);
+  const mapIndex = output.indexOf('<figure class="family-map">runtime map</figure>');
+  const flowIndex = output.indexOf('<figure class="product-runtime-flow">');
+  assert.ok(mapIndex > -1);
+  assert.ok(flowIndex > mapIndex);
+});

@@ -46,7 +46,15 @@ const platforms = [
     </div><p class="safety-note"><%= en ? 'Protections depend on product version, platform and configuration. Prompt scanning is available in the framework and supported clients.' : '保护范围取决于产品版本、平台与配置。提示注入检测适用于框架及已接入的客户端。' %></p>
   </div></section>
 
-  <section class="framework-section shell landing-section" id="projects"><div id="framework"><p class="landing-label"><%= en ? 'BUILD WITH ZHUYE' : '为创造者而建' %></p><h2><%= en ? 'A desktop app. A framework for more.' : '从桌面出发，不止于桌面。' %></h2><p><%= en ? 'Bring ZhuYe into your own product. Use the runtime and SDKs to connect conversations, models and tools in the way you need.' : '将烛夜带进你自己的产品。借助运行时与 SDK，按你的方式连接会话、模型和工具。' %></p><a class="button secondary" href="<%- url_for(base+'engine/') %>"><%= en ? 'Explore the framework' : '了解开发框架' %></a></div><div class="framework-visual" aria-label="<%= en ? 'From your application through ZhuYe to models and tools' : '从你的应用，经由烛夜连接模型与工具' %>"><div><small><%= en ? 'YOUR APPLICATION' : '你的应用' %></small><strong><%= en ? 'Your idea' : '你的创意' %></strong></div><span aria-hidden="true">↓</span><div class="framework-core"><small>ONE HARNESS</small><strong>ZhuYe</strong><p><%= en ? 'Sessions · permissions · tools' : '会话 · 权限 · 工具' %></p></div><span aria-hidden="true">↓</span><div><small><%= en ? 'CONNECTED TO' : '连接' %></small><strong><%= en ? 'Models & tools' : '模型与工具' %></strong></div></div></section>
+  <section class="framework-section shell landing-section" id="projects">
+    <div id="framework">
+      <p class="landing-label"><%= en ? 'BUILD WITH ZHUYE' : '为创造者而建' %></p>
+      <h2><%= en ? 'One runtime, two clear entry points.' : '一个运行时，两个清晰入口。' %></h2>
+      <p><%= en ? 'Desktop and CLI share the ZhuYe runtime. Use the SDKs or embed Rust to bring the same harness into your own product.' : 'Desktop 与 CLI 共用 ZhuYe 运行时。通过 SDK 接入，或直接嵌入 Rust，把同一个 Harness 带进你的产品。' %></p>
+      <a class="button secondary" href="<%- url_for(base+'engine/') %>"><%= en ? 'Explore the framework' : '了解开发框架' %></a>
+    </div>
+    <div class="runtime-map"><%- partial('_partial/family-map') %></div>
+  </section>
 
   <section class="performance-band"><div class="shell performance-inner"><div><p class="landing-label"><%= en ? 'BUILT WITH RUST' : 'RUST 构建' %></p><h2><%= en ? 'Performance starts at the foundation.' : '轻快高效，从底层开始。' %></h2><p><%= en ? 'From the runtime and CLI to the native Desktop development version, ZhuYe is built with Rust for a cohesive, capable foundation.' : '从运行时、CLI 到原生桌面开发版，烛夜以 Rust 构建，为流畅可靠的体验打下坚实基础。' %></p></div><div class="rust-mark" aria-hidden="true">Rust<span>runtime · cli · desktop</span></div></div></section>
 

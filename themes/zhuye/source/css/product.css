@@ -98,6 +98,16 @@
   box-shadow: var(--shadow);
 }
 
+.engine-runtime {
+  display: grid;
+  justify-items: center;
+  padding-bottom: clamp(56px, 7vw, 94px);
+}
+
+.engine-runtime .product-runtime-flow {
+  width: min(880px, 100%);
+}
+
 .product-runtime-flow figcaption {
   margin-bottom: 1.1rem;
   color: var(--amber);
