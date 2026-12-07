@@ -56,3 +56,28 @@ test('engine page renders the original runtime connection map', () => {
   assert.ok(mapIndex > -1);
   assert.ok(flowIndex > mapIndex);
 });
+
+test('bug report link points to the issues page of the current repository', () => {
+  const ejs = require('ejs');
+  const template = fs.readFileSync(require.resolve('../themes/zhuye/layout/layout.ejs'), 'utf8');
+  const render = (page) => ejs.render(template, {
+    page, site: {}, config: {}, body: '', url_for: (path) => '/' + path,
+  });
+  const repos = [
+    [{ lang: 'zh-CN' }, 'ZhuYe'],
+    [{ lang: 'zh-CN', section: 'sponsors' }, 'ZhuYe'],
+    [{ lang: 'zh-CN', product: 'engine' }, 'ZhuYe'],
+    [{ lang: 'zh-CN', product: 'cli' }, 'ZhuYe-CLI'],
+    [{ lang: 'zh-CN', product: 'desktop' }, 'ZhuYe-Desktop'],
+  ];
+  for (const [page, repo] of repos) {
+    const output = render(page);
+    assert.ok(
+      output.includes(`href="https://github.com/Asketisch/${repo}/issues"`),
+      `${repo} should link its bug report to its own issues page`,
+    );
+  }
+  // 顶栏按站点语言给出中英文文案，页脚也提供同一个入口。
+  assert.match(render({ lang: 'zh-CN' }), /报告 Bug/);
+  assert.match(render({ lang: 'en' }), /Report a bug/);
+});
