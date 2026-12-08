@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="404 · 页面未找到 · 烛夜 ZhuYe"
+  description="请求的页面不存在，请返回烛夜首页或探索模型榜单。"
+  lang="zh"
+  routePath="/404/"
+  zhPath="/"
+  enPath="/en/"
+  noindex={true}
+>
+  <section class="shell not-found">
+    <p class="night-label">404 · PAGE NOT FOUND</p>
+    <h1>未找到该页面</h1>
+    <p>你要访问的地址可能已迁移，或暂不存在。你可以返回首页继续浏览 ZhuYe Desktop、CLI、开发框架与模型榜单。</p>
+    <div class="actions">
+      <a class="button primary" href="/">返回中文首页</a>
+      <a class="button secondary" href="/en/">English Home</a>
+      <a class="button secondary" href="/leaderboards/">模型榜单</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(72px, 12vw, 150px);
+    max-width: 720px;
+  }
+  .night-label { margin: 0 0 12px; color: var(--amber); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; }
+  .not-found h1 {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+  }
+  .not-found p { color: var(--muted); font-size: 17px; }
+</style>

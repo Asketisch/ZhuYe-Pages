@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CodePanel from '../CodePanel.astro';
+import Epigraph from '../Epigraph.astro';
+import FamilyMap from '../FamilyMap.astro';
+import LightboxImage from '../LightboxImage.astro';
+import {
+  getAssetImage,
+  getHighlights,
+  getProductExamples,
+  getProducts,
+  type Lang,
+  type ProductKey,
+} from '../../lib/site-data';
+import '../../styles/product.css';
+
+export interface Props {
+  lang: Lang;
+  product: ProductKey;
+}
+
+const { lang, product: productKey } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const engine = productKey === 'engine';
+const desktop = productKey === 'desktop';
+const cli = productKey === 'cli';
+
+const products = getProducts();
+const product = products[productKey][lang];
+const examples = getProductExamples();
+const highlights = getHighlights();
+
+const repository = desktop ? 'ZhuYe-Desktop' : cli ? 'ZhuYe-CLI' : 'ZhuYe';
+const routePath = `${base}${productKey}/`;
+const zhPath = `/${productKey}/`;
+const enPath = `/en/${productKey}/`;
+
+const flow = en
+  ? ['Your app', 'ZhuYe runtime', 'Models & registered tools']
+  : ['你的应用', '烛夜运行时', '模型与已注册函数'];
+
+const gallery = desktop
+  ? highlights.flatMap((section) => {
+      const text = section[lang];
+      return (section.images || []).map((image) => ({
+        id: section.id,
+        kicker: text.kicker || section.id,
+        image,
+      }));
+    })
+  : [];
+
+const screenshot = desktop
+  ? getAssetImage(en ? 'hero/desktop-en.webp' : 'hero/desktop.webp')
+  : cli
+    ? getAssetImage('hero/cli.webp')
+    : null;
+
+const titlePrefix: Record<ProductKey, string> = {
+  engine: 'ZhuYe Framework · ',
+  cli: 'ZhuYe CLI · ',
+  desktop: 'ZhuYe Desktop · ',
+};
+const pageTitle = `${titlePrefix[productKey]}${en ? 'ZhuYe · Every model, one harness' : '烛夜 ZhuYe · 所有模型，一个 Harness'}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: product.name,
+  description: product.intro,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: engine ? 'macOS, Linux, Windows (Rust / Python / Node.js)' : 'macOS, Linux, Windows',
+  license: 'https://opensource.org/licenses/Apache-2.0',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  url: `https://zhuye.info${routePath}`,
+};
+---
+<BaseLayout
+  title={pageTitle}
+  description={product.intro}
+  lang={lang}
+  routePath={routePath}
+  zhPath={zhPath}
+  enPath={enPath}
+  product={productKey}
+  jsonLd={jsonLd}
+>
+  <div class={`product-detail product-detail--${productKey}`}>
+    <section class="shell product-intro">
+      <nav class="breadcrumbs" aria-label={en ? 'Breadcrumbs' : '面包屑导航'}>
+        <a href={base}>{en ? 'Home' : '首页'}</a>
+        <span aria-hidden="true">/</span>{product.name}
+      </nav>
+
+      <div class="product-intro-content">
+        <div class="product-intro-copy">
+          <p class="product-label">{product.name} · {product.label}</p>
+          <h1>{product.title}</h1>
+          <p class="product-lead">{product.intro}</p>
+          <div class="actions">
+            <a
+              class="button primary"
+              href={desktop ? `${base}#download` : engine ? '#sdk' : `${base}?product=cli#download`}
+            >
+              {desktop
+                ? (en ? 'Download Desktop' : '下载 Desktop')
+                : engine
+                  ? (en ? 'Explore the SDKs' : '查看 SDK 与示例')
+                  : (en ? 'Download CLI' : '下载预编译 CLI')}
+            </a>
+            <a class="button secondary" href="#example">{en ? 'See an example' : '查看使用示例'}</a>
+          </div>
+        </div>
+
+        {engine ? (
+          <FamilyMap lang={lang} />
+        ) : screenshot && (
+          <figure class="product-capture">
+            <div class="screen">
+              <LightboxImage
+                src={screenshot}
+                sizes="(max-width: 780px) 94vw, 680px"
+                widths={[640, 1024, 1600]}
+                loading="eager"
+                fetchpriority="high"
+                zoomLabel={en ? 'Zoom screenshot' : '放大查看'}
+                alt={product.imageAlt || product.name}
+              />
+            </div>
+            <figcaption>{product.imageCaption}</figcaption>
+          </figure>
+        )}
+      </div>
+
+      <Epigraph />
+    </section>
+
+    {gallery.length > 0 && (
+      <section class="shell product-gallery" aria-labelledby="product-gallery-title">
+        <h2 id="product-gallery-title">{en ? 'Inside the desktop app' : '桌面里的这些界面'}</h2>
+        <p class="product-gallery-lead">{en ? 'Click any screenshot to inspect full resolution, or jump to the home breakdown.' : '点击截图可放大查看原图，也可回到首页对应章节。'}</p>
+        <div class="product-shot-row">
+          {gallery.map((shot) => (
+            <figure>
+              <LightboxImage
+                src={getAssetImage(`features/${shot.image.file}`)}
+                sizes="(max-width: 780px) 60vw, 320px"
+                widths={[480, 960, 1440]}
+                zoomLabel={en ? 'Zoom screenshot' : '放大截图'}
+                alt={shot.image.alt[lang]}
+              />
+              <figcaption>
+                <a href={`${base}#${shot.id}`}>{shot.kicker} →</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {engine && (
+      <section class="engine-runtime shell">
+        <figure class="product-runtime-flow">
+          <figcaption>{en ? 'One turn in an embedded agent' : '嵌入式 Agent 如何处理一轮请求'}</figcaption>
+          <ol aria-label={en ? 'Request path' : '请求路径'}>
+            <li><strong>{flow[0]}</strong><span>{en ? 'Conversation and context' : '会话与上下文'}</span></li>
+            <li><strong>{flow[1]}</strong><span>{en ? 'State, permissions and hooks' : '状态、权限与钩子'}</span></li>
+            <li><strong>{flow[2]}</strong><span>{en ? 'Model calls and registered functions' : '模型调用与已注册函数'}</span></li>
+          </ol>
+        </figure>
+      </section>
+    )}
+
+    <section class="shell product-example" id="example" aria-labelledby="product-example-title">
+      <div class="product-story">
+        <p class="product-label">{en ? 'Illustrative example' : '示例场景'}</p>
+        <h2 id="product-example-title">{product.example}</h2>
+        <figure class="product-prompt">
+          <figcaption>{en ? 'What you ask' : '你可以这样问'}</figcaption>
+          <blockquote>{product.prompt}</blockquote>
+        </figure>
+        <p class="product-result">{product.result}</p>
+      </div>
+      <ol class="product-steps">
+        {product.steps.map(([title, body]) => (
+          <li><h3>{title}</h3><p>{body}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="shell product-capabilities" aria-labelledby="product-capabilities-title">
+      <h2 id="product-capabilities-title">{en ? 'Capabilities & Architecture' : '核心能力与技术细节'}</h2>
+      <div class="product-feature-grid">
+        {product.features.map(([title, body]) => (
+          <article><h3>{title}</h3><p>{body}</p></article>
+        ))}
+      </div>
+    </section>
+
+    {product.docs && product.docs.length > 0 && (
+      <section class="shell product-docs" aria-labelledby="product-docs-title">
+        <h2 id="product-docs-title">{en ? 'Repository Documentation' : '深入文档导航'}</h2>
+        <div class="product-docs-grid">
+          {product.docs.map(([docTitle, docUrl]) => (
+            <a class="product-doc-pill" href={docUrl} target="_blank" rel="noopener noreferrer">
+              <span>{docTitle}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="product-start" id="get-started" aria-labelledby="product-start-title">
+      <div class="shell product-start-inner">
+        <div class="product-start-copy">
+          <h2 id="product-start-title">{product.start}</h2>
+          <p>{product.startText}</p>
+          <div class="product-start-links">
+            {desktop && <a class="text-link" href={`${base}#download`}>{en ? 'Choose a Desktop download' : '选择 Desktop 下载版本'}</a>}
+            {cli && <a class="text-link" href={`${base}?product=cli#download`}>{en ? 'Download CLI binaries' : '选择 CLI 预编译包'}</a>}
+            <a class="text-link" href={product.url} target="_blank" rel="noopener noreferrer">{product.link} <span aria-hidden="true">↗</span></a>
+            {!engine && (
+              <a class="text-link" href={`https://github.com/Asketisch/${repository}/releases`} target="_blank" rel="noopener noreferrer">
+                {en ? 'View all releases' : '查看全部发布版本'} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        {engine ? (
+          <div class="product-sdk" id="sdk">
+            <h3>{en ? 'Look up a reading note (Python / TypeScript) or run offline' : '宿主工具示例与 1 分钟离线体验'}</h3>
+            <p>{en ? 'Both SDK examples register a host-language tool and drive a persistent session, or test locally with ZHUYE_MODEL=mock.' : 'Python 与 TypeScript 示例均将宿主函数注册为模型工具；下方还提供 1 分钟零联网 mock 体验与 Rust 原生嵌入代码。'}</p>
+            <div class="product-sdk-grid">
+              <CodePanel
+                code={examples.python}
+                lang="python"
+                title="Python SDK"
+                installCmd="pip install zhuye"
+                copyLabel={en ? 'Copy' : '复制'}
+                copiedLabel={en ? 'Copied' : '已复制'}
+              />
+              <CodePanel
+                code={examples.typescript}
+                lang="typescript"
+                title="TypeScript SDK"
+                installCmd="npm install zhuye"
+                copyLabel={en ? 'Copy' : '复制'}
+                copiedLabel={en ? 'Copied' : '已复制'}
+              />
+            </div>
+
+            <details class="product-rust">
+              <summary>{en ? '1-minute offline mock & Rust in-process embedding' : '1 分钟离线 mock 体验与 Rust 进程内嵌入'}</summary>
+              <div class="product-sdk-grid">
+                <CodePanel
+                  code={examples.mock_cli}
+                  lang="bash"
+                  title={en ? 'Offline mock run' : '零费用离线体验'}
+                  copyLabel={en ? 'Copy' : '复制'}
+                  copiedLabel={en ? 'Copied' : '已复制'}
+                />
+                <CodePanel
+                  code={examples.rust}
+                  lang="rust"
+                  title="Rust Crate"
+                  copyLabel={en ? 'Copy' : '复制'}
+                  copiedLabel={en ? 'Copied' : '已复制'}
+                />
+              </div>
+            </details>
+          </div>
+        ) : cli ? (
+          <div class="product-code-stack">
+            <CodePanel
+              code={examples.cli_prebuilt}
+              lang="bash"
+              title={en ? 'Prebuilt archive · macOS / Linux' : '安装预编译分发包 · macOS / Linux'}
+              copyLabel={en ? 'Copy' : '复制'}
+              copiedLabel={en ? 'Copied' : '已复制'}
+            />
+            <CodePanel
+              code={examples.cli}
+              lang="bash"
+              title={en ? 'Build from source · Rust 1.89+' : '从源码构建 · Rust 1.89+'}
+              copyLabel={en ? 'Copy' : '复制'}
+              copiedLabel={en ? 'Copied' : '已复制'}
+            />
+          </div>
+        ) : (
+          <div class="product-code-stack">
+            <CodePanel
+              code={examples.desktop_xattr}
+              lang="bash"
+              title={en ? 'macOS Gatekeeper first-launch fix' : 'macOS 首次打开解除隔离'}
+              copyLabel={en ? 'Copy' : '复制'}
+              copiedLabel={en ? 'Copied' : '已复制'}
+            />
+            <CodePanel
+              code={examples.desktop}
+              lang="bash"
+              title={en ? 'Build from source · Cross-platform' : '从源码构建 · 跨平台'}
+              copyLabel={en ? 'Copy' : '复制'}
+              copiedLabel={en ? 'Copied' : '已复制'}
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

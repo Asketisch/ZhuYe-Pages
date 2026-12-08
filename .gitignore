@@ -1,7 +1,11 @@
 node_modules/
-public/
-db.json
+dist/
+.astro/
+.wrangler/
 .DS_Store
-source/assets/generated/
+tools/.cache/
+src/assets/brand/
+public/favicon-32.png
+public/apple-touch-icon.png
 .agents/
 .zhuye/

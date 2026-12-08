@@ -1,0 +1,175 @@
+engine:
+  en:
+    name: ZhuYe
+    label: Rust AI Agent Runtime
+    title: Give your product a full agent runtime
+    intro: Embed ZhuYe directly in Rust, drive single turns via headless CLI, or connect Python and TypeScript services over a frozen JSONL protocol—all backed by one engine.
+    example: Find a passage in a reading app
+    prompt: What did I write about the lighthouse in my reading notes?
+    result: The app invokes your registered host-language tool, retrieves the matching note, and answers inside the same multi-turn session.
+    steps:
+      - ["Register host tools", "Expose Python, TypeScript or Rust functions with JSON Schema parameters—business logic stays in your process."]
+      - ["Ask in plain language", "ZhuYe streams incremental events and dispatches tool_execution_request callbacks when the model invokes your tool."]
+      - ["Persist & resume", "Full JSONL session logs let users resume or fork any thread across restarts, with frozen Protocol v0 compatibility."]
+    features:
+      - ["One engine, three modes", "Embed in-process in Rust (Zhuye::builder), run headless turns (zhuye exec), or spawn persistent SDK workers (pip / npm install zhuye)."]
+      - ["Offline mock in 60 seconds", "Test the full loop with ZHUYE_MODEL=mock using zero network calls and zero API spend before connecting live providers."]
+      - ["Routing, memory & safety", "Built-in model-routing, smart-switch quota failover, scoped Markdown/SQLite memory, 15-event hooks and Seatbelt/Landlock sandboxes."]
+    start: Choose how to integrate
+    startText: Install the Python (stdlib-only) or TypeScript (zero runtime deps) SDK with bundled binaries, or embed the zhuye crate directly in Rust.
+    link: Read the SDK integration guide
+    url: https://github.com/Asketisch/ZhuYe/blob/main/docs/sdk.en.md
+    docs:
+      - ["SDK Guide", "https://github.com/Asketisch/ZhuYe/blob/main/docs/sdk.en.md"]
+      - ["Plugin Guide & WASM", "https://github.com/Asketisch/ZhuYe/blob/main/docs/plugins.en.md"]
+      - ["Tools & Hooks", "https://github.com/Asketisch/ZhuYe/blob/main/docs/tools-and-hooks.en.md"]
+      - ["Protocol v0 Spec", "https://github.com/Asketisch/ZhuYe/blob/main/sdks/PROTOCOL.md"]
+      - ["Architecture", "https://github.com/Asketisch/ZhuYe/blob/main/docs/architecture.en.md"]
+  zh:
+    name: ZhuYe
+    label: Rust AI Agent 运行时框架
+    title: 让你的产品拥有完整的 Agent 运行时
+    intro: 支持 Rust 进程内直连嵌入、命令行单轮自动化（zhuye exec），以及通过冻结协议接入 Python / TypeScript SDK——一套核心底盘驱动所有能力。
+    example: 在阅读软件里查询本地笔记
+    prompt: 我在阅读笔记里是怎么写那座灯塔的？
+    result: 阅读软件通过宿主语言注册的查询工具检索本地笔记，并在同一会话中完成多轮追问。
+    steps:
+      - ["注册宿主工具", "将 Python、TypeScript 或 Rust 函数声明为 JSON Schema 工具，业务逻辑完全留在你的进程内。"]
+      - ["自然提问与流式执行", "引擎增量输出事件并在需要时回调 tool_execution_request，支持超时控制与错误透传。"]
+      - ["断点续跑与稳定协议", "全程 JSONL 落盘支持随时恢复或派生分支；对外遵循冻结的 Protocol v0（只增不改），SDK 自动兼容新事件。"]
+    features:
+      - ["一套引擎，三种用法", "Rust 原生嵌入（Zhuye::builder）、Headless 单轮（zhuye exec）与 Python / TypeScript 常驻会话（内置二进制开箱即用）。"]
+      - ["1 分钟离线体验", "使用 ZHUYE_MODEL=mock 零联网、零成本跑通全链路工具调用与流式输出，再切入真实模型。"]
+      - ["内置路由、记忆与护栏", "开箱即带智能切模与配额容灾、分层记忆、15 类 Hooks、系统级沙箱及输出密钥脱敏。"]
+    start: 选择接入方式
+    startText: Python（零第三方依赖）与 TypeScript（纯 ESM）SDK 均已内置二进制；Rust 项目可直接嵌入 zhuye crate。
+    link: 阅读 SDK 接入指南
+    url: https://github.com/Asketisch/ZhuYe/blob/main/docs/sdk.md
+    docs:
+      - ["SDK 接入指南", "https://github.com/Asketisch/ZhuYe/blob/main/docs/sdk.md"]
+      - ["插件与 WASM 沙箱", "https://github.com/Asketisch/ZhuYe/blob/main/docs/plugins.md"]
+      - ["内置工具与 Hooks", "https://github.com/Asketisch/ZhuYe/blob/main/docs/tools-and-hooks.md"]
+      - ["Protocol v0 规范", "https://github.com/Asketisch/ZhuYe/blob/main/sdks/PROTOCOL.md"]
+      - ["系统架构详解", "https://github.com/Asketisch/ZhuYe/blob/main/docs/architecture.md"]
+
+cli:
+  en:
+    name: ZhuYe CLI
+    label: Ratatui Terminal Client
+    title: Plan, test, review and automate in your terminal
+    intro: A fast Ratatui TUI and 23 headless subcommand groups sharing the ZhuYe engine—built for engineers who live in the terminal and CI pipelines.
+    example: Fix a signup form that accepts a blank name
+    prompt: The signup form accepts a name made up of spaces. Find the cause and propose a fix with tests.
+    result: Draft a plan first, add a regression test, run your test suite, review the diff inline, and resume from any terminal.
+    steps:
+      - ["/plan", "Inspect validation and propose a clear fix plan before touching a single file."]
+      - ["Run tests & /loop", "Add a regression test, run the test suite or monitor a check with /loop <secs> <cmd>."]
+      - ["/review & /side", "Review the full diff or ask quick side-channel questions (/side) without polluting context."]
+      - ["zhuye-cli -c & 23 subcommands", "Continue the latest session, branch with /fork, or script headless tasks via exec, serve, pipeline and security audit."]
+    features:
+      - ["23 headless command groups", "Run exec, serve, session (ls/show/fork/export), traces, preference, task/team, pipeline, discussion, plugin and security audit."]
+      - ["Rich TUI slash workflows", "Use /plan, /goal, /loop, /fork, /compact, /review, /memories, /vim and --full-auto directly inside the terminal."]
+      - ["Shared ~/.zhuye/ state", "Sessions, model groups, MCP servers and user preferences sync seamlessly between CLI and Desktop."]
+    start: Download prebuilt or build from source
+    startText: Grab prebuilt tar.gz/zip binaries for macOS, Linux and Windows from GitHub Releases, or compile locally with Rust 1.89+.
+    link: Slash commands & configuration guide
+    url: https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/slash-commands.en.md
+    imageAlt: ZhuYe CLI terminal interface
+    imageCaption: ZhuYe CLI running in the terminal
+    docs:
+      - ["Slash Commands Reference", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/slash-commands.en.md"]
+      - ["Configuration Guide", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/configuration.en.md"]
+      - ["CLI Architecture", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/architecture.en.md"]
+      - ["CHANGELOG", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/CHANGELOG.md"]
+  zh:
+    name: ZhuYe CLI
+    label: Ratatui 终端客户端
+    title: 在终端里规划、测试、审阅与自动化
+    intro: 基于 Ratatui 打造的高响应终端 TUI 与 23 组 Headless 子命令，共用同一套 ZhuYe 引擎，兼顾交互改代码与 CI/脚本自动化。
+    example: 修复报名表接受全空格名字的问题
+    prompt: 报名表接受全是空格的名字。找出原因，并给出带测试的修复方案。
+    result: 先拟定方案审批后改码、补全回归测试，再在终端内审阅 Diff，随时断点接力或分叉探索。
+    steps:
+      - ["/plan 先出方案", "进入 Plan 模式分析校验缺陷，确认方案后再修改代码，不盲改文件。"]
+      - ["运行测试与 /loop 轮询", "补上回归测试并跑通命令，长任务可用 /goal 或 /loop 定时追踪状态。"]
+      - ["/review 与 /side 旁路提问", "终端内审阅变更 Diff，临时疑问走 /side 旁路对话，不污染主上下文。"]
+      - ["zhuye-cli -c 与 23 组子命令", "随时用 -c 恢复最近会话、/fork 分叉，或以 exec / serve / pipeline / security audit 无头调用。"]
+    features:
+      - ["全量对齐 23 组子命令", "覆盖 exec、serve、session（列表/导出/fork）、traces、preference、task/team、pipeline、discussion、plugin 与安全审计。"]
+      - ["高效 TUI 斜杠工作流", "内置 /plan、/goal、/loop、/fork、/compact、/review、/vim 与 --full-auto 托管模式，支持终端主题与键位自定义。"]
+      - ["与桌面端无缝互通", "共用 ~/.zhuye/ 会话目录、模型组凭证池、MCP 与记忆配置，终端与桌面随时无缝切换。"]
+    start: 获取预编译安装包或从源码构建
+    startText: 已提供 macOS、Linux、Windows 跨平台预编译分发包，也支持基于 Rust 1.89+ 本地编译构建。
+    link: 斜杠命令与配置参考
+    url: https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/slash-commands.md
+    imageAlt: ZhuYe CLI 实机终端界面
+    imageCaption: 运行于终端内的 ZhuYe CLI
+    docs:
+      - ["Slash 命令全量参考", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/slash-commands.md"]
+      - ["配置与模型组指南", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/configuration.md"]
+      - ["CLI 架构详解", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/docs/architecture.md"]
+      - ["更新日志 CHANGELOG", "https://github.com/Asketisch/ZhuYe-CLI/blob/main/CHANGELOG.md"]
+
+desktop:
+  en:
+    name: ZhuYe Desktop
+    label: Pure Rust + GPUI Native Client
+    title: Every model, inside one 120Hz native window
+    intro: Built with pure Rust and GPUI—no WebView, no Electron. An in-process host connects straight to AgentThread for 120Hz streaming, GPU terminal, CDP browser canvas and 3D context inspection.
+    example: Continue a Claude Code or Codex session
+    prompt: Import the Codex session where I was editing the site, and keep going from the last turn.
+    result: The session returns to your sidebar with full workspace context, model selection and turn history, ready to review diffs or warm prompt cache.
+    steps:
+      - ["Scan local sessions", "Discover Claude Code, Codex and ZhuYe JSONL sessions right from the desktop app."]
+      - ["Filter & dry-run", "Filter by source, workspace or model, and preview before writing anything to disk."]
+      - ["Continue in GPUI workbench", "Pick up the conversation with Unified/Split diff review, GPU terminal and live context lattice."]
+    features:
+      - ["120Hz GPUI & in-process host", "GpuiPlatformSink batches UI updates at 120 Hz with 0 ms control-flow passthrough—zero daemon and zero JSON-IPC serialization overhead."]
+      - ["Integrated engineering workbench", "Native VTE + portable-pty GPU terminal, single-slot CDP browser canvas, virtualized Unified/Split code diffs, and streaming Markdown with Mermaid & LaTeX."]
+      - ["3D context lattice & usage", "Inspect exact token distribution across system prompts, tools, skills and conversation history while tracking model usage and cache hits."]
+      - ["Quota-aware model groups", "Auto-rotate credentials on 401/429/5xx and switch across model groups automatically when quotas run out."]
+      - ["Three-layer safety & approvals", "Inline/modal approvals for tools, hooks and plans, multi-question prompts, 15-event hooks and Seatbelt/Landlock sandboxing."]
+      - ["Native OS integration", "Frameless merged title bar, Dock badge, close-to-tray, global hotkeys and warm-graphite light/dark/monochrome themes."]
+    start: Install Desktop
+    startText: "Download native installers for macOS, Linux and Windows, or build from source. On macOS, release DMGs are ad-hoc signed, so run xattr -cr /Applications/ZhuYe.app on first launch."
+    link: Build & user guide
+    url: https://github.com/Asketisch/ZhuYe-Desktop/blob/main/README.en.md
+    imageAlt: ZhuYe Desktop home screen with workspaces, sessions and composer
+    imageCaption: Development interface preview; releases may differ slightly.
+    docs:
+      - ["User Guide", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/user-guide.md"]
+      - ["Desktop Architecture", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/architecture.en.md"]
+      - ["Protocol Bridge", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/protocol-bridge.en.md"]
+      - ["Free Model Practice", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/free-model-practice.md"]
+      - ["Changelog", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/changelog.md"]
+  zh:
+    name: ZhuYe Desktop
+    label: 纯 Rust + GPUI 原生桌面客户端
+    title: 所有模型，放进一个 120Hz 原生窗口
+    intro: 100% Rust + GPUI 打造——告别 WebView 与 JS 运行时开销。进程内纯 Rust 宿主机直连 Agent 核心，带来 120Hz 流式渲染、GPU 栅格终端、内置 CDP 浏览器画布与 3D 上下文晶格检视。
+    example: 接着做 Claude Code 或 Codex 里的会话
+    prompt: 导入我在 Codex 里改官网的会话，从最后一轮继续。
+    result: 会话完整还原到侧边栏，工作区、模型与工具历史都在，可直接接着改代码并审阅 Diff。
+    steps:
+      - ["扫描本机历史会话", "在桌面端一键扫描本机的 Claude Code、Codex 与烛夜 JSONL 会话。"]
+      - ["筛选与预演导入", "按来源、工作区或模型精确筛选，支持仅预演模式与思考过程保留开关。"]
+      - ["在原生工作台续跑", "直接在 GPUI 窗口内继续对话，配合虚拟化代码 Diff、内置终端与上下文晶格继续推进。"]
+    features:
+      - ["120Hz GPUI 与进程内直连", "GpuiPlatformSink 实现 120Hz 批交付与控制流 0ms 直通，28 个领域宿主模块进程内直连核心，零 JSON-IPC 序列化损耗。"]
+      - ["全功能原生工作台", "内置 VTE + portable-pty GPU 终端（支持 CJK 宽字符与鼠标）、单槽 CDP 浏览器画布、Unified/Split 代码 Diff 审阅与流式 Mermaid/LaTeX 渲染。"]
+      - ["3D 上下文晶格与用量洞察", "立体检视系统提示词、工具、技能与会话内容占比，实时查看 Prompt Cache 命中率与各模型用量。"]
+      - ["模型组与额度自动切换", "同组多凭据遇 401/429/5xx 自动轮转，额度耗尽自动跨模型组接力并 toast 提醒，支持主流官方配额查询 API。"]
+      - ["审批、问答与三层安全", "工具/钩子/计划内联审批、多选自定义问答面板、15 类 Hooks 与系统级沙箱全面守护执行安全。"]
+      - ["原生系统集成", "合并无边框标题栏、macOS Dock 徽标、关闭到系统托盘、全局热键，内置暖石墨深浅双色与 Monochrome 模式。"]
+    start: 下载或构建桌面客户端
+    startText: "提供 macOS（arm64 / x86_64）、Linux（deb / AppImage）与 Windows（exe / msi）原生安装包。macOS 首次打开如遇「已损坏」提示，在终端执行 xattr -cr /Applications/ZhuYe.app 即可正常使用。"
+    link: 构建与使用指南
+    url: https://github.com/Asketisch/ZhuYe-Desktop/blob/main/README.md
+    imageAlt: ZhuYe Desktop 实机首页，展示工作区、会话和消息输入框
+    imageCaption: 开发版界面预览，与已发布版本可能存在细节差异。
+    docs:
+      - ["终端用户手册", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/user-guide.md"]
+      - ["桌面端架构文档", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/architecture.md"]
+      - ["协议桥接规范", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/protocol-bridge.md"]
+      - ["免费模型实战指南", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/free-model-practice.md"]
+      - ["版本更新日志", "https://github.com/Asketisch/ZhuYe-Desktop/blob/main/docs/changelog.md"]

@@ -1,26 +1,28 @@
 {
   "name": "zhuye-pages",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "assets": "node tools/sync-assets.mjs",
-    "build": "npm run assets && hexo clean && hexo generate",
-    "test:leaderboards": "node --test tests/*.test.cjs",
-    "clean": "hexo clean",
-    "server": "npm run build && hexo server"
+    "dev": "npm run assets && astro dev",
+    "build": "npm run assets && astro build",
+    "preview": "astro preview",
+    "check": "npm run assets && astro check",
+    "test": "node --test tests/*.test.mjs",
+    "test:leaderboards": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "hexo": "^7.3.0",
-    "hexo-generator-index": "^4.0.0",
-    "hexo-renderer-ejs": "^2.0.0",
-    "hexo-renderer-marked": "^7.0.0",
-    "hexo-server": "^3.0.0"
-  },
-  "hexo": {
-    "version": "7.3.0"
+    "@astrojs/sitemap": "~3.6.0",
+    "astro": "^5.18.2",
+    "js-yaml": "^4.1.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "ejs": "^3.1.10",
-    "jsdom": "^25.0.1"
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@types/js-yaml": "^4.0.9",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.9.3"
   }
 }

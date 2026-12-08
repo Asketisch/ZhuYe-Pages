@@ -1,0 +1,120 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import { getAssetImage, getFamilyRig, type Lang } from '../lib/site-data';
+import '../styles/family-map.css';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const rig = getFamilyRig();
+const chassisImg = getAssetImage('images/family-rig.webp');
+const logoMark = getAssetImage('brand/logo-mark.webp');
+
+const devices = [
+  {
+    key: 'cli' as const,
+    name: 'ZhuYe CLI',
+    shot: getAssetImage('hero/cli.webp'),
+    role: en ? 'For developers editing code in the terminal' : '程序员在终端里改代码',
+  },
+  {
+    key: 'desktop' as const,
+    name: 'ZhuYe Desktop',
+    shot: getAssetImage(en ? 'hero/desktop-en.webp' : 'hero/desktop.webp'),
+    role: en ? 'For everyday and deep engineering tasks in a native window' : '在原生桌面窗口里完成日常与深度工程',
+  },
+];
+
+const screenFull = await Promise.all(
+  devices.map(async (device) => {
+    const full = await getImage({ src: device.shot, format: 'webp', width: 1600 });
+    return { ...device, fullSrc: full.src };
+  }),
+);
+---
+<figure class="family-map" aria-labelledby="family-map-title" aria-describedby="family-map-description">
+  <figcaption id="family-map-title" class="family-map-sr">
+    {en ? 'How the ZhuYe projects connect' : '烛夜项目关系图'}
+  </figcaption>
+  <p id="family-map-description" class="family-map-sr">
+    {en
+      ? 'ZhuYe CLI and ZhuYe Desktop share the ZhuYe runtime. To use the runtime in your own app, connect through the Python or TypeScript SDK or embed it in Rust.'
+      : 'ZhuYe CLI 和 ZhuYe Desktop 共用 ZhuYe 运行时。你的应用可以通过 Python 或 TypeScript SDK 接入，也可以在 Rust 中嵌入运行时。'}
+  </p>
+
+  <div class="family-map-devices">
+    {devices.map((device) => (
+      <div class={`family-map-${device.key}`}>
+        <a href={`${base}${device.key}/`} aria-describedby={`family-map-${device.key}-description`}>
+          {device.name}
+        </a>
+        <span class="family-map-role" id={`family-map-${device.key}-description`}>{device.role}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="family-map-stage">
+    <Picture
+      class="family-map-chassis"
+      src={chassisImg}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, 1024, 1500]}
+      sizes="(max-width: 900px) 95vw, 840px"
+      alt=""
+      loading="lazy"
+    />
+    {screenFull.map((device) => {
+      const plane = rig.screens[device.key];
+      const label = en ? `View the full-size ${device.name} screenshot` : `查看 ${device.name} 界面原图`;
+      const style = [
+        `left:${(100 * plane.x) / rig.width}%`,
+        `top:${(100 * plane.y) / rig.height}%`,
+        `width:${(100 * plane.width) / rig.width}%`,
+        `height:${(100 * plane.height) / rig.height}%`,
+        `transform:matrix(${plane.matrix.join(',')},0,0)`,
+      ].join(';');
+      return (
+        <a
+          class="family-map-screen"
+          href={device.fullSrc}
+          data-zoom-src={device.fullSrc}
+          data-zoom-alt={label}
+          aria-label={label}
+          title={label}
+          style={style}
+        >
+          <Picture
+            src={device.shot}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[480, 720]}
+            sizes="(max-width: 900px) 40vw, 320px"
+            alt=""
+            loading="lazy"
+          />
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="family-map-runtime">
+    <Picture src={logoMark} formats={['webp']} fallbackFormat="webp" width={64} height={64} alt="" loading="lazy" />
+    <a href={`${base}engine/`} aria-describedby="family-map-runtime-description">ZhuYe</a>
+    <span class="family-map-role" id="family-map-runtime-description">
+      {en ? 'Framework for developers building agents' : '供开发者构建 Agent 的运行时框架'}
+    </span>
+  </div>
+
+  <div class="family-map-integration" aria-hidden="true">
+    <div class="family-map-branches">
+      <span>Python / TypeScript SDK</span>
+      <span>{en ? 'Embed in Rust' : 'Rust 嵌入'}</span>
+    </div>
+    <strong>{en ? 'Your own app' : '你的应用'}</strong>
+  </div>
+</figure>

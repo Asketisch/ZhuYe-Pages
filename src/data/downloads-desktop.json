@@ -1,0 +1,46 @@
+{
+  "tag_name": "v0.0.9",
+  "html_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/tag/v0.0.9",
+  "published_at": "2026-12-04T15:11:34Z",
+  "checked_at": "2026-12-08T06:00:00Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "ZhuYe_0.0.9_arm64.dmg",
+      "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.9/ZhuYe_0.0.9_arm64.dmg",
+      "size": 44702210,
+      "state": "uploaded"
+    },
+    {
+      "name": "ZhuYe_0.0.9_x86_64.dmg",
+      "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.9/ZhuYe_0.0.9_x86_64.dmg",
+      "size": 49466786,
+      "state": "uploaded"
+    },
+    {
+      "name": "ZhuYe_0.0.9_x86_64.AppImage",
+      "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.9/ZhuYe_0.0.9_x86_64.AppImage",
+      "size": 45672952,
+      "state": "uploaded"
+    },
+    {
+      "name": "zhuye-desktop_0.0.9_amd64.deb",
+      "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.9/zhuye-desktop_0.0.9_amd64.deb",
+      "size": 36674090,
+      "state": "uploaded"
+    },
+    {
+      "name": "ZhuYe_0.0.9_x64_en-US.msi",
+      "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.9/ZhuYe_0.0.9_x64_en-US.msi",
+      "size": 43343872,
+      "state": "uploaded"
+    },
+    {
+      "name": "ZhuYe_0.0.9_x64.exe",
+      "browser_download_url": "https://github.com/Asketisch/ZhuYe-Desktop/releases/download/v0.0.9/ZhuYe_0.0.9_x64.exe",
+      "size": 161449984,
+      "state": "uploaded"
+    }
+  ]
+}

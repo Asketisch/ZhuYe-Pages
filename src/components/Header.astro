@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import { getAssetImage, type Lang, type ProductKey } from '../lib/site-data';
+
+export interface Props {
+  lang: Lang;
+  routePath: string;
+  switchLangPath: string;
+  product?: ProductKey;
+  section?: 'home' | 'sponsors' | 'leaderboards';
+}
+
+const { lang, routePath, switchLangPath, product, section } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const repo = product === 'desktop' ? 'ZhuYe-Desktop' : product === 'cli' ? 'ZhuYe-CLI' : 'ZhuYe';
+const logoMark = getAssetImage('brand/logo-mark.webp');
+
+const navItems = [
+  { href: `${base}desktop/`, label: 'Desktop' },
+  { href: `${base}engine/`, label: en ? 'Framework' : '开发框架' },
+  { href: `${base}cli/`, label: 'CLI' },
+  {
+    href: en ? '/en/leaderboards/' : '/leaderboards/',
+    label: en ? 'Leaderboard' : '模型榜单',
+    extraAttr: { 'data-leaderboard-language': en ? 'en' : 'zh' },
+  },
+  { href: `${base}sponsors/`, label: en ? 'Sponsors' : '赞助与合作' },
+];
+---
+<header class="header">
+  <div class="nav-wrap">
+    <a class="brand" href={base}>
+      <Image src={logoMark} width={32} height={32} format="webp" alt="" loading="eager" />
+      <span>烛夜 <small>ZHUYE</small></span>
+    </a>
+
+    <nav aria-label={en ? 'Main navigation' : '主导航'}>
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={routePath === item.href ? 'page' : undefined}
+          {...(item.extraAttr || {})}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        class="lang"
+        href={switchLangPath}
+        data-language={en ? 'zh' : 'en'}
+        lang={en ? 'zh-CN' : 'en'}
+      >
+        {en ? '中文' : 'EN'}
+      </a>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label={en ? 'Switch color theme' : '切换深浅主题'}
+        title={en ? 'Switch color theme' : '切换深浅主题'}
+      >
+        <span aria-hidden="true">◐</span>
+      </button>
+      <a
+        class="report-bug"
+        href={`https://github.com/Asketisch/${repo}/issues`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={en ? `Report a bug on ${repo}` : `前往 ${repo} 提交 Bug`}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 6.5 7 5M15.5 6.5 17 5" />
+          <path d="M7 10H4.6M17 10h2.4M7.2 14H4.6M16.8 14h2.6M8.6 17.2 7 18.6M15.4 17.2l1.6 1.4" />
+          <circle cx="12" cy="11.4" r="5" />
+          <path d="M12 6.4v10" />
+        </svg>
+        <span class="report-bug-label">{en ? 'Report a bug' : '报告 Bug'}</span>
+      </a>
+      <a
+        class="github"
+        href={`https://github.com/Asketisch/${repo}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={en ? `View ${repo} on GitHub` : `前往 GitHub 查看 ${repo}`}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.207 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-4.667-1.332-4.667-5.93 0-1.31.467-2.38 1.235-3.22-.123-.303-.535-1.523.117-3.22 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.552 3.298-1.23 3.298-1.23.653 1.653.242 2.873.12 3.293.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.625-5.48 5.922.43.37.81 1.102.81 2.222 0 1.606-.015 2.9-.015 3.293 0 .32.216.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.373-12-12-12Z" />
+        </svg>
+        <span class="github-repo">{section === 'leaderboards' ? 'GitHub' : repo}</span>
+      </a>
+    </div>
+  </div>
+</header>

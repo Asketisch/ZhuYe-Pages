@@ -1,0 +1,187 @@
+sections:
+  - id: models
+    layout: feature
+    images:
+      - file: models.webp
+        alt:
+          zh: 烛夜 Desktop 的模型组与供应商设置
+          en: ZhuYe Desktop model groups and provider settings
+      - file: prompts.webp
+        alt:
+          zh: 按模型智能匹配提示词，并列出厂商预设
+          en: Prompt matching for the current model, with provider presets
+    zh:
+      kicker: 模型支持与智能路由
+      title: 你在用的模型，这里都能接。
+      lead: 原生接入 Anthropic、OpenAI、Ollama、Google AI（Gemini）及 OpenAI 兼容网关，通过统一模型组管理多条凭据。
+      points:
+        - 按当前模型自动匹配提示词预设，也可手动指定配置文件。
+        - 默认启用智能路由（model-routing）与配额感知切换（smart-switch），遇 429 或额度耗尽自动切池续跑。
+        - 桌面端内置免费模型与供应商发现，支持主流官方用量 API 实时追踪。
+      caption: 上面是模型组与供应商预设，下面是按模型自动匹配提示词。
+      marquee: 这些是常见的模型家族，具体可用范围以接入的供应商为准。
+    en:
+      kicker: MODELS & ROUTING
+      title: The models you already use can plug in here.
+      lead: Native support for Anthropic, OpenAI, Ollama, Google AI (Gemini) and OpenAI-compatible gateways through unified model groups.
+      points:
+        - Prompts match the active model automatically, or you can override by profile.
+        - Smart complexity routing (model-routing) and quota polling (smart-switch) swap exhausted credentials without dropping the task.
+        - Track live usage via official quota endpoints or local token accounting.
+      caption: Model group settings above, and model-matched prompts below.
+      marquee: Common model families. Availability follows the providers you connect.
+
+  - id: cost
+    layout: feature
+    images:
+      - file: usage.webp
+        alt:
+          zh: 烛夜 Desktop 用量面板，显示累计 token、调用次数和模型占比
+          en: ZhuYe Desktop usage panel with tokens, call counts and model share
+    zh:
+      kicker: 上下文与成本控制
+      title: 上下文变长，花费仍然可控。
+      lead: 调用模型之前，先把上下文收干净，并全程可视化每一轮 token 去向。
+      points:
+        - 接近上下文上限时优先在本地裁剪，必要时再触发模型摘要压缩。
+        - 超长工具输出自动截断或落盘，按需分页读取，避免撑爆窗口。
+        - 提示词缓存（Prompt Cache）可按预期收益自动保温续热，配合 3D 上下文晶格检视器实时审阅构成。
+      caption: 用量面板直观展示累计 token、调用次数、活跃趋势与各模型占比。
+    en:
+      kicker: CONTEXT & COST
+      title: Long sessions stay fast and affordable.
+      lead: ZhuYe tidies the context before spending another model call and makes every token traceable.
+      points:
+        - Near the context limit, it prunes locally first and summarizes only when necessary.
+        - Oversized tool outputs are truncated or offloaded to disk for on-demand inspection.
+        - Expected-savings prompt-cache warming works alongside the 3D context lattice inspector.
+      caption: The usage panel visualizes cumulative tokens, call counts, trends and model share.
+
+  - id: memory
+    layout: lanes
+    zh:
+      kicker: 长期记忆与偏好审批
+      title: 记得住，也收得拢。
+      lead: 按项目、用户与 Agent 隔离存放记忆，学到的偏好必须经过你确认才会注入。
+      lanes:
+        - [分层 Markdown 记忆, "项目记忆放在工作区 .zhuye/agent-memory/ 可随仓库共享，用户记忆跨项目复用；支持按当前提问按需召回（上限 8,000 字符）与可选 SQLite FTS5 检索。"]
+        - [人工确认门与文档总结, "文档与运行总结并行更新，Agent 观察到的用户偏好默认处于待定状态，需经偏好面板或 preference accept 确认后才生效。"]
+    en:
+      kicker: MEMORY & PREFERENCES
+      title: Kept in order, and under your approval.
+      lead: Scoped per project, user and agent, with an explicit human gate before learned preferences take effect.
+      lanes:
+        - [Scoped Markdown Memory, "Project memories stay in .zhuye/agent-memory/ while user memories follow you across repos, with on-demand recall up to 8,000 chars and optional SQLite FTS5 indexing."]
+        - [Preference Approval Gate, "Readable documents and rolling summaries update together. Learned preferences remain pending until you explicitly accept them."]
+
+  - id: orchestration
+    layout: lanes
+    zh:
+      kicker: 多 Agent 编排
+      title: 不止一个助手在独自对话。
+      lead: 从并发子代理到自治目标模式，复杂工程任务可拆解、旁路协作并安全收口。
+      lanes:
+        - [子代理与旁路通道, "支持同步与异步子代理协作，也可开启互不干扰的并发侧通道（/side）与多角色讨论（discussion），各自继承父级权限与沙箱边界。"]
+        - [团队任务、DAG 与 Goal 模式, "内置团队任务板（task team）、DAG 流水线（pipeline）与长任务 Goal 驱动，具备无进度熔断与验证门禁，防止盲目空转烧钱。"]
+    en:
+      kicker: MULTI-AGENT ORCHESTRATION
+      title: Built for coordinated work, not just single-turn chat.
+      lead: Break down complex engineering work across concurrent agents with deterministic stop conditions.
+      lanes:
+        - [Sub-agents & Side Channels, "Launch sync or async sub-agents, run isolated side-channel questions (/side), or convene multi-role discussions under shared safety boundaries."]
+        - [Teams, Pipelines & Goal Mode, "Coordinate team tasks, DAG pipelines and autonomous goal loops with no-progress circuit breakers and verification gates."]
+
+  - id: security
+    layout: feature
+    images:
+      - file: safety.webp
+        alt:
+          zh: 烛夜 Desktop 安全设置，包含系统沙箱、提示注入防护与权限规则
+          en: ZhuYe Desktop safety settings with system sandbox, injection guard and permission rules
+      - file: hooks.webp
+        alt:
+          zh: 烛夜 Desktop 的 Hooks 列表，显示拦截与改写规则
+          en: ZhuYe Desktop hooks list showing intercept and rewrite rules
+    zh:
+      kicker: 三层安全护栏
+      title: 从读入到执行，都有边界。
+      lead: 放手让 Agent 读写文件与跑命令的同时，每一步关键动作都经过明确边界。
+      points:
+        - 权限审批：按允许、询问或拒绝规则放行工具与命令。
+        - Hooks 拦截改写：覆盖 15 类生命周期事件与 9 种控制决策，支持脚本或 WASM 组件执行。
+        - 系统级沙箱：macOS Seatbelt 与 Linux Landlock 隔离本机命令，配合防提示注入与输出密钥脱敏。
+      caption: 保护能力随具体平台与配置生效，关键调用写入 JSONL 审计轨迹。
+    en:
+      kicker: THREE-LAYER GUARDRAILS
+      title: Clear boundaries from prompt to execution.
+      lead: Let agents inspect code and run commands while enforcing deterministic limits at every step.
+      points:
+        - Permission rules allow, prompt for approval or deny tools and shell patterns.
+        - Lifecycle hooks intercept or rewrite execution across 15 event types and 9 decision modes.
+        - OS-level sandboxing via macOS Seatbelt and Linux Landlock, paired with injection guards and secret sanitization.
+      caption: Protection follows your platform and config, with full JSONL audit traces.
+
+  - id: extensions
+    layout: feature
+    images:
+      - file: skills.webp
+        alt:
+          zh: 烛夜 Desktop 技能与插件管理，支持搜索 skills.sh
+          en: ZhuYe Desktop skills and plugins manager with skills.sh support
+      - file: plugins.webp
+        alt:
+          zh: 烛夜 Desktop 插件列表，显示本地及内置插件启用状态
+          en: ZhuYe Desktop plugin list showing enabled local and built-in plugins
+    zh:
+      kicker: 可组合插件与生态
+      title: 能力可以继续长出来。
+      lead: 单个插件即可打包命令、子代理、技能、Hooks、MCP 与 WASM 工具并支持热重载。
+      points:
+        - 兼容并可直接搜索安装 skills.sh 技能，以及标准 MCP（stdio / HTTP）工具服务。
+        - 内置受控浏览器（CDP）、桌面操作、常驻 Shell 会话池、本地知识库（KMS）与 Git 工作流插件按需启用。
+        - 任意语言实现 zhuye:plugin WIT 接口编译为 WASM，即可在沙箱中安全热重载运行。
+      caption: 技能兼容 skills.sh，插件与运行时配置支持热更新。
+    en:
+      kicker: COMPOSABLE EXTENSIONS
+      title: Grow the harness without forking the core.
+      lead: Bundle slash commands, sub-agents, skills, hooks, MCP servers and WASM tools in one hot-reloadable plugin.
+      points:
+        - Install skills from skills.sh and attach stdio or streamable-HTTP MCP servers in seconds.
+        - Mount official plugins on demand, including controlled browser (CDP), computer-use, persistent shell pools and local KMS.
+        - Compile tools in any language to WebAssembly against the zhuye:plugin WIT contract for sandboxed hot reload.
+      caption: Works with skills.sh, MCP and hot-reloadable local or marketplace plugins.
+
+  - id: performance
+    layout: rust
+    zh:
+      kicker: 纯 RUST 原生性能
+      title: 轻快高效，从底层开始。
+      lead: Harness 运行时、CLI 与桌面端全部使用 Rust 编写。桌面端基于 GPUI（120Hz 批交付与控制流 0ms 直通），通过进程内宿主直连 Agent 核心——零 WebView，零 JSON-IPC 序列化损耗。
+    en:
+      kicker: PURE RUST PERFORMANCE
+      title: Fast at the core, native at the glass.
+      lead: The runtime, CLI and desktop client are 100% Rust. Desktop runs natively on GPUI at 120 Hz with 0 ms control-flow passthrough and an in-process host—no WebView, no Electron, no JSON-IPC overhead.
+
+  - id: import
+    layout: feature
+    images:
+      - file: import.webp
+        alt:
+          zh: 导入外部 Agent 会话窗口，支持筛选来源、工作区和模型
+          en: Import external agent sessions dialog with source, workspace and model filters
+    zh:
+      kicker: 无缝迁移与回放
+      title: 原来的会话，可以接着用。
+      lead: 支持一键导入本地 Claude Code 与 Codex 历史会话，与 JSONL 全树回放及分支派生无缝衔接。
+      points:
+        - 导入前可按来源、工作区与模型筛选，并支持预演预览避免误覆盖。
+        - 与 CLI 共用 ~/.zhuye/ 会话、模型与 MCP 配置，终端与桌面随时接力。
+      caption: 从原有工作流切换过来时，上下文、工具记录与工作区上下文都会保留。
+    en:
+      kicker: SEAMLESS MIGRATION
+      title: Pick up the sessions you already started.
+      lead: Import local Claude Code and Codex session histories in one step with full JSONL tree replay and branching.
+      points:
+        - Filter by source, workspace or model with dry-run preview before writing to disk.
+        - Shares ~/.zhuye/ sessions, model groups and MCP config seamlessly with ZhuYe CLI.
+      caption: Keep your workspace context and turn history when switching to ZhuYe.

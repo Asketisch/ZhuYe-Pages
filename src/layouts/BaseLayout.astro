@@ -1,0 +1,77 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import SeoHead from '../components/SeoHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang, ProductKey } from '../lib/site-data';
+
+export interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  routePath: string;
+  zhPath: string;
+  enPath: string;
+  product?: ProductKey;
+  section?: 'home' | 'sponsors' | 'leaderboards';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const { title, description, lang, routePath, zhPath, enPath, product, section, noindex, jsonLd } = Astro.props;
+const en = lang === 'en';
+const switchLangPath = en ? zhPath : enPath;
+---
+<!doctype html>
+<html lang={en ? 'en' : 'zh-CN'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead
+      title={title}
+      description={description}
+      lang={lang}
+      routePath={routePath}
+      zhPath={zhPath}
+      enPath={enPath}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('zhuye-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{en ? 'Skip to content' : '跳至正文'}</a>
+    <Header
+      lang={lang}
+      routePath={routePath}
+      switchLangPath={switchLangPath}
+      product={product}
+      section={section}
+    />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <dialog id="zoom-lightbox" class="lightbox-dialog" aria-labelledby="zoom-lightbox-caption">
+      <div class="lightbox-head">
+        <p id="zoom-lightbox-caption" class="lightbox-caption"></p>
+        <button id="zoom-lightbox-close" type="button" class="lightbox-close" aria-label={en ? 'Close preview' : '关闭预览'}>✕</button>
+      </div>
+      <img id="zoom-lightbox-img" class="lightbox-img" src="" alt="" />
+    </dialog>
+
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

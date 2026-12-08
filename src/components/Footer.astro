@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { getAssetImage, SITE_CONFIG, type Lang } from '../lib/site-data';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const logoMark = getAssetImage('brand/logo-mark.webp');
+---
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a class="brand footer-brand" href={base}>
+        <Image src={logoMark} width={32} height={32} format="webp" alt="" loading="lazy" />
+        <span>烛夜 <small>ZHUYE</small></span>
+      </a>
+      <p>{en ? 'One harness, three surfaces, Apache-2.0 open source.' : '一个 Harness，三端协同，Apache-2.0 开源。'}</p>
+      {SITE_CONFIG.contactEmail && (
+        <p class="footer-contact">
+          {en ? 'Partnerships & Contact: ' : '商业合作与联系：'}
+          <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>
+        </p>
+      )}
+    </div>
+
+    <div class="footer-links">
+      <a href={`${base}desktop/`}>Desktop</a>
+      <a href={`${base}cli/`}>CLI</a>
+      <a href={`${base}engine/`}>{en ? 'Framework' : '开发框架'}</a>
+      <a href={en ? '/en/leaderboards/' : '/leaderboards/'}>{en ? 'Leaderboard' : '模型榜单'}</a>
+      <a href={`${base}sponsors/`}>{en ? 'Sponsors' : '赞助与合作'}</a>
+      <a href="https://github.com/Asketisch/ZhuYe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/Asketisch/ZhuYe/issues" target="_blank" rel="noopener noreferrer">{en ? 'Report a bug' : '报告 Bug'}</a>
+    </div>
+
+    <span class="license">OPEN SOURCE · APACHE-2.0</span>
+  </div>
+</footer>

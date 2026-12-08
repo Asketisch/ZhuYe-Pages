@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG, type Lang } from '../../lib/site-data';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const routePath = en ? '/en/sponsors/' : '/sponsors/';
+const title = `${en ? 'Sponsors · ' : '赞助与合作 · '}${en ? 'ZhuYe · Every model, one harness' : '烛夜 ZhuYe · 所有模型，一个 Harness'}`;
+const description = en
+  ? 'Support the open-source development of ZhuYe, ZhuYe CLI, and ZhuYe Desktop under Apache-2.0.'
+  : '支持烛夜（ZhuYe）开源 AI Agent 运行时、CLI 与 GPUI 桌面端的开发、跨平台 CI 构建与长期维护。';
+---
+<BaseLayout
+  title={title}
+  description={description}
+  lang={lang}
+  routePath={routePath}
+  zhPath="/sponsors/"
+  enPath="/en/sponsors/"
+  section="sponsors"
+>
+  <div class="shell sponsorship">
+    <header class="sponsorship-intro">
+      <p class="night-label">{en ? 'OPEN SOURCE SUSTAINABILITY' : '开源共建与商业支持'}</p>
+      <h1>{en ? 'Sponsors & Partnerships' : '赞助与合作'}</h1>
+      <p>
+        {en
+          ? 'Support the development and maintenance of ZhuYe, an open-source Rust AI agent runtime and its terminal and desktop clients.'
+          : '支持烛夜开源 Rust AI Agent 运行时及终端、桌面客户端的跨平台构建、评测与长期维护。'}
+      </p>
+    </header>
+
+    <div class="sponsorship-grid">
+      <section class="sponsorship-card" aria-labelledby="sponsors-heading">
+        <h2 id="sponsors-heading">{en ? 'How sponsorships help' : '赞助支持方向'}</h2>
+        <ul class="sponsor-points">
+          <li>{en ? 'Cross-platform CI runners & code-signing certificates (macOS notarization / Windows Authenticode)' : '跨平台 CI 构建与代码签名公证（彻底解决 macOS Gatekeeper 与 Windows SmartScreen 拦截）'}</li>
+          <li>{en ? 'Model evaluation credits & daily open leaderboard data verification' : '真实模型评测额度与开源模型榜单日常自动化校验'}</li>
+          <li>{en ? 'Plugin ecosystem & SDK bindings maintenance' : '插件生态、WASM 沙箱与 Python / TypeScript SDK 维护'}</li>
+        </ul>
+      </section>
+
+      <section class="sponsorship-card sponsorship-contact" aria-labelledby="sponsorship-contact-heading">
+        <h2 id="sponsorship-contact-heading">{en ? 'Get in touch' : '联系合作'}</h2>
+        <p>
+          {en
+            ? 'Email us to discuss project sponsorship, enterprise integration support, or compute credit partnerships.'
+            : '欢迎通过邮件沟通项目赞助、企业级集成支持、模型算力合作或其他共建方式。'}
+        </p>
+        <p class="sponsor-email"><code>{SITE_CONFIG.contactEmail}</code></p>
+        <div class="actions">
+          <a class="button primary" href={`mailto:${SITE_CONFIG.contactEmail}`}>{en ? 'Email us' : '发送邮件'}</a>
+          <a class="button secondary" href="https://github.com/Asketisch/ZhuYe" target="_blank" rel="noopener noreferrer">
+            {en ? 'View on GitHub' : '查看 GitHub 仓库'}
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .sponsorship { padding-block: clamp(48px, 7vw, 96px); }
+  .sponsorship-intro { max-width: 720px; margin-bottom: clamp(28px, 4.5vw, 52px); }
+  .night-label { margin: 0 0 12px; color: var(--amber); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; }
+  .sponsorship h1, .sponsorship h2 {
+    margin: 0;
+    font-family: var(--serif);
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .sponsorship h1 { font-size: clamp(2.5rem, 5.2vw, 4.2rem); }
+  .sponsorship h2 { font-size: clamp(1.38rem, 2.4vw, 1.8rem); }
+  .sponsorship p { color: var(--muted); margin: 14px 0 0; }
+  .sponsorship-intro p { font-size: clamp(1rem, 1.6vw, 1.18rem); }
+  .sponsorship-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 18px;
+  }
+  .sponsorship-card {
+    padding: clamp(22px, 3.8vw, 40px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .sponsorship-contact { background: var(--soft); }
+  .sponsor-points {
+    margin: 18px 0 0;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 15px;
+    display: grid;
+    gap: 10px;
+  }
+  .sponsor-email { font-size: 15px; color: var(--ink); }
+  .sponsor-email code {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+</style>
