@@ -1,0 +1,14 @@
+---
+import ModelDetailPage from '../../../components/pages/ModelDetailPage.astro';
+import { getLeaderboardSnapshot } from '../../../lib/site-data';
+
+export function getStaticPaths() {
+  return getLeaderboardSnapshot()
+    .models.filter((model) => model.composite_rank != null)
+    .map((model) => ({ params: { slug: model.slug } }));
+}
+
+const slug = Astro.params.slug as string;
+---
+
+<ModelDetailPage lang="zh" slug={slug} />

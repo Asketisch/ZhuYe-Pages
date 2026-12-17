@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Epigraph from '../Epigraph.astro';
 import FamilyMap from '../FamilyMap.astro';
@@ -9,9 +9,18 @@ import {
   getCliSnapshot,
   getDesktopSnapshot,
   getHighlights,
+  getSeo,
   getTestimonials,
+  SITE_CONFIG,
   type Lang,
 } from '../../lib/site-data';
+import {
+  absoluteUrl,
+  organizationSchema,
+  softwareApplicationSchema,
+  webPageSchema,
+  websiteSchema,
+} from '../../lib/seo';
 import '../../styles/home.css';
 
 export interface Props {
@@ -26,11 +35,15 @@ const highlights = getHighlights();
 const testimonials = getTestimonials();
 const desktopSnapshot = getDesktopSnapshot();
 const cliSnapshot = getCliSnapshot();
+const seo = getSeo('home', lang);
 
 const phoenixBg = getAssetImage('brand/logo-phoenix.webp');
 const heroShot = getAssetImage(en ? 'hero/desktop-chat-en.webp' : 'hero/desktop-chat.webp');
 const desktopShot = getAssetImage(en ? 'hero/desktop-en.webp' : 'hero/desktop.webp');
 const cliShot = getAssetImage('hero/cli.webp');
+
+const desktopScreenshot = await getImage({ src: desktopShot, format: 'webp', width: 1200 });
+const cliScreenshot = await getImage({ src: cliShot, format: 'webp', width: 1200 });
 
 const platforms: Array<[string, string, string]> = [
   ['macos-arm64', 'macOS', 'Apple Silicon'],
@@ -109,42 +122,94 @@ const trio = [
   },
 ];
 
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: '烛夜 ZhuYe',
-    url: 'https://zhuye.info',
-    sameAs: ['https://github.com/Asketisch/ZhuYe'],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'ZhuYe Desktop',
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'macOS, Linux, Windows',
-    softwareVersion: String(desktopSnapshot.tag_name || 'v0.0.9'),
-    license: 'https://opensource.org/licenses/Apache-2.0',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    url: en ? 'https://zhuye.info/en/' : 'https://zhuye.info/',
-  },
-];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema(lang),
+    websiteSchema(lang),
+    webPageSchema({
+      name: seo.title,
+      description: seo.description,
+      path: base,
+      lang,
+    }),
+    softwareApplicationSchema({
+      name: 'ZhuYe Desktop',
+      alternateName: '烛夜 Desktop',
+      description: en
+        ? 'Pure-Rust GPUI desktop client for AI agents with a GPU terminal, CDP browser canvas and 3D context lattice.'
+        : '纯 Rust GPUI 打造的 AI Agent 桌面客户端，内置 GPU 终端、CDP 浏览器画布与 3D 上下文晶格。',
+      path: `${base}desktop/`,
+      softwareVersion: String(desktopSnapshot.tag_name || 'v0.0.9'),
+      releaseDate: String(desktopSnapshot.published_at || '').slice(0, 10) || undefined,
+      downloadUrl: `${SITE_CONFIG.repos.desktop}/releases/latest`,
+      softwareHelp: `${SITE_CONFIG.repos.desktop}#readme`,
+      codeRepository: SITE_CONFIG.repos.desktop,
+      screenshot: absoluteUrl(desktopScreenshot.src),
+      featureList: [
+        en ? 'GPU terminal and CDP browser canvas' : 'GPU 终端与 CDP 浏览器画布',
+        en ? '3D context lattice inspector' : '3D 上下文晶格检视器',
+        en ? 'Quota-aware model group failover' : '模型组额度感知切换',
+        en ? 'Claude Code and Codex session import' : 'Claude Code / Codex 会话导入',
+      ],
+    }),
+    softwareApplicationSchema({
+      name: 'ZhuYe CLI',
+      alternateName: '烛夜 CLI',
+      description: en
+        ? 'Ratatui terminal AI agent client with an interactive TUI and 23 headless subcommand groups.'
+        : 'Ratatui 打造的终端 AI Agent 客户端，交互式 TUI 加 23 组无头子命令。',
+      path: `${base}cli/`,
+      softwareVersion: String(cliSnapshot.tag_name || 'v0.1.4'),
+      releaseDate: String(cliSnapshot.published_at || '').slice(0, 10) || undefined,
+      downloadUrl: `${SITE_CONFIG.repos.cli}/releases/latest`,
+      softwareHelp: `${SITE_CONFIG.repos.cli}#readme`,
+      codeRepository: SITE_CONFIG.repos.cli,
+      screenshot: absoluteUrl(cliScreenshot.src),
+      featureList: [
+        en ? '/plan, /goal, /loop, /fork, /review slash commands' : '/plan、/goal、/loop、/fork、/review 斜杠命令',
+        en ? '23 headless subcommand groups' : '23 组无头子命令',
+        en ? 'Shared ~/.zhuye configuration' : '共享 ~/.zhuye 配置',
+      ],
+    }),
+    softwareApplicationSchema({
+      name: 'ZhuYe Framework',
+      alternateName: '烛夜开发框架',
+      description: en
+        ? 'Embeddable Rust AI agent runtime with Python and TypeScript SDKs over a frozen Protocol v0 JSONL contract.'
+        : '可嵌入的 Rust AI Agent 运行时，提供 Python 与 TypeScript SDK，对外遵循冻结的 Protocol v0 JSONL 契约。',
+      path: `${base}engine/`,
+      softwareHelp: `${SITE_CONFIG.repos.engine}/blob/main/docs/sdk.md`,
+      codeRepository: SITE_CONFIG.repos.engine,
+      operatingSystem: 'macOS, Linux, Windows (Rust / Python / Node.js)',
+      featureList: [
+        en ? 'In-process Rust embedding' : 'Rust 进程内嵌入',
+        en ? 'Python and TypeScript SDKs' : 'Python 与 TypeScript SDK',
+        en ? 'Frozen Protocol v0 JSONL stream' : '冻结的 Protocol v0 JSONL 流',
+        en ? 'Host tool registration and hooks' : '宿主工具注册与 Hooks',
+      ],
+    }),
+  ],
+};
 
-const title = en ? 'ZhuYe · Every model, one harness' : '烛夜 ZhuYe · 所有模型，一个 Harness';
-const description = en
-  ? 'Open-source Rust AI harness. Pure-Rust 120Hz GPUI desktop, Ratatui CLI, and embeddable SDK runtime with smart routing, sandboxes and WASM plugins.'
-  : '开源 Rust AI Harness。纯 Rust 120Hz GPUI 原生桌面端、Ratatui 终端客户端与可嵌入开发框架共用同一套运行时。';
 let featureSide = 0;
 ---
 <BaseLayout
-  title={title}
-  description={description}
+  title={seo.title}
+  description={seo.description}
   lang={lang}
   routePath={base}
   zhPath="/"
   enPath="/en/"
   section="home"
   jsonLd={jsonLd}
+  keywords={seo.keywords}
+  ogExtra={{
+    'product:price:amount': '0',
+    'product:price:currency': 'USD',
+    'product:availability': 'in stock',
+    'product:brand': 'ZhuYe',
+  }}
 >
   <div data-downloads>
     <section class="night-hero">
@@ -158,7 +223,8 @@ let featureSide = 0;
         sizes="(max-width: 900px) 56vw, 620px"
         alt=""
         aria-hidden="true"
-        loading="eager"
+        loading="lazy"
+        fetchpriority="low"
         decoding="async"
       />
 
@@ -381,6 +447,56 @@ let featureSide = 0;
           <a class="button secondary" href={`${base}engine/`}>{en ? 'Explore the framework' : '了解开发框架'}</a>
         </div>
         <div class="runtime-map" data-reveal><FamilyMap lang={lang} /></div>
+      </div>
+    </section>
+
+    <section class="night-explore shell" aria-labelledby="explore-title">
+      <div class="night-section-head" data-reveal>
+        <p class="night-label">{en ? 'OPEN DATA & GUIDES' : '开放数据与指南'}</p>
+        <h2 id="explore-title">{en ? 'Pick a model with evidence, not hype.' : '用可核验的数据，而不是广告词来选模型。'}</h2>
+        <p>
+          {en
+            ? 'The leaderboard aggregates public benchmarks into one composite score, and every number is republished as an open JSON API you can query yourself.'
+            : '榜单把公开评测聚合成一条综合分，每个数字都以开放 JSON 接口原样再发布，你可以自己查证。'}
+        </p>
+      </div>
+      <div class="explore-grid">
+        <a class="explore-card" href={`${base}leaderboards/`} data-reveal>
+          <h3>{en ? 'LLM leaderboard' : '大模型排行榜'}</h3>
+          <p>
+            {en
+              ? 'Composite capability, per-benchmark ranks and API prices for every officially ranked model.'
+              : '正式排位模型的综合能力、分项名次与 API 单价。'}
+          </p>
+          <span class="text-link">{en ? 'Open the leaderboard →' : '打开排行榜 →'}</span>
+        </a>
+        <a class="explore-card" href={`${base}pricing/`} data-reveal>
+          <h3>{en ? 'LLM API price comparison' : '大模型 API 价格对比'}</h3>
+          <p>
+            {en
+              ? 'Input and output unit prices per million tokens, plus the cheapest subscription-derived rate.'
+              : '每百万 token 的输入与输出单价，外加可查到的最低订阅折算价。'}
+          </p>
+          <span class="text-link">{en ? 'Compare prices →' : '对比价格 →'}</span>
+        </a>
+        <a class="explore-card" href={`${base}alternatives/claude-code/`} data-reveal>
+          <h3>{en ? 'Claude Code alternative' : 'Claude Code 替代方案'}</h3>
+          <p>
+            {en
+              ? 'What an open-source Rust agent runtime changes about sessions, quota failover and CI automation.'
+              : '开源 Rust Agent 运行时在会话、额度容灾与 CI 自动化上带来的差别。'}
+          </p>
+          <span class="text-link">{en ? 'See the comparison →' : '查看对比 →'}</span>
+        </a>
+        <a class="explore-card" href={`${base}faq/`} data-reveal>
+          <h3>{en ? 'Integration FAQ' : '接入常见问题'}</h3>
+          <p>
+            {en
+              ? 'How to embed the runtime, how the composite score is computed, and what the published prices mean.'
+              : '如何接入运行时、综合分怎么算、公开价格代表什么。'}
+          </p>
+          <span class="text-link">{en ? 'Read the FAQ →' : '查看问答 →'}</span>
+        </a>
       </div>
     </section>
 

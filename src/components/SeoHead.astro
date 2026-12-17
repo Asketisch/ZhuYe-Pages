@@ -1,5 +1,11 @@
 ---
 import { SITE_CONFIG, type Lang } from '../lib/site-data';
+import {
+  BING_VERIFICATION,
+  GOOGLE_VERIFICATION,
+  ogLocale,
+  normalizeJsonLd,
+} from '../lib/seo';
 
 export interface Props {
   title: string;
@@ -10,19 +16,65 @@ export interface Props {
   enPath: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  keywords?: string[];
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: string;
+  ogExtra?: Record<string, string>;
+  author?: string;
 }
 
-const { title, description, lang, routePath, zhPath, enPath, noindex = false, jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  lang,
+  routePath,
+  zhPath,
+  enPath,
+  noindex = false,
+  jsonLd,
+  keywords = [],
+  ogImage,
+  ogImageAlt,
+  ogType = 'website',
+  ogExtra = {},
+  author = SITE_CONFIG.name,
+} = Astro.props;
+
 const baseUrl = SITE_CONFIG.siteUrl;
 const canonicalUrl = new URL(routePath, baseUrl).href;
 const zhUrl = new URL(zhPath, baseUrl).href;
 const enUrl = new URL(enPath, baseUrl).href;
-const ogImageUrl = new URL(lang === 'en' ? '/og/en.png' : '/og/zh.png', baseUrl).href;
-const ogLocale = lang === 'en' ? 'en_US' : 'zh_CN';
+const ogImageUrl = ogImage
+  ? new URL(ogImage, baseUrl).href
+  : new URL(lang === 'en' ? '/og/en.png' : '/og/zh.png', baseUrl).href;
+const ogImageAltText =
+  ogImageAlt ||
+  (lang === 'en'
+    ? 'ZhuYe — every model, one harness. Open-source Rust AI agent desktop, CLI and SDK.'
+    : '烛夜 ZhuYe —— 所有模型，一个 Harness。开源 Rust AI Agent 桌面端、CLI 与 SDK。');
+const ogLoc = ogLocale(lang);
+const graph = normalizeJsonLd(jsonLd);
+const keywordContent = keywords.join(', ');
 ---
+
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{keywordContent && <meta name="keywords" content={keywordContent} />}
+<meta name="author" content={author} />
+<meta name="theme-color" content={SITE_CONFIG.themeColor} />
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : (
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+)}
+{GOOGLE_VERIFICATION && (
+  <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />
+)}
+{BING_VERIFICATION && <meta name="msvalidate.01" content={BING_VERIFICATION} />}
 {!noindex && (
   <>
     <link rel="canonical" href={canonicalUrl} />
@@ -31,19 +83,29 @@ const ogLocale = lang === 'en' ? 'en_US' : 'zh_CN';
     <link rel="alternate" hreflang="x-default" href={zhUrl} />
   </>
 )}
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE_CONFIG.name} />
-<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale" content={ogLoc} />
+<meta property="og:locale:alternate" content={ogLoc === 'zh_CN' ? 'en_US' : 'zh_CN'} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:secure_url" content={ogImageUrl} />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAltText} />
+{Object.entries(ogExtra).map(([property, content]) => (
+  <meta property={property} content={content} />
+))}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
-{jsonLd && (
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+<meta name="twitter:image:alt" content={ogImageAltText} />
+<link rel="manifest" href="/manifest.json" />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+{graph && (
+  <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
 )}

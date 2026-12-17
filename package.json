@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "assets": "node tools/sync-assets.mjs",
+    "data": "node tools/sync-leaderboards.mjs",
     "dev": "npm run assets && astro dev",
-    "build": "npm run assets && astro build",
+    "build": "npm run assets && npm run data && astro build && node tools/indexnow.mjs",
     "preview": "astro preview",
     "check": "npm run assets && astro check",
     "test": "node --test tests/*.test.mjs",

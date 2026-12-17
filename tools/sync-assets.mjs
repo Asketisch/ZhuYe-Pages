@@ -44,9 +44,10 @@ if (hasLogoSource) {
   // Derive compact browser icons & WebP mark so the 1.4MB raw PNG is never shipped to visitors.
   await sharp(logoDest).resize(32, 32, { fit: 'contain' }).png({ compressionLevel: 9, palette: true }).toFile(resolve(publicDir, 'favicon-32.png'));
   await sharp(logoDest).resize(180, 180, { fit: 'contain' }).png({ compressionLevel: 9 }).toFile(resolve(publicDir, 'apple-touch-icon.png'));
+  await sharp(logoDest).resize(512, 512, { fit: 'contain' }).png({ compressionLevel: 9 }).toFile(resolve(publicDir, 'icon-512.png'));
   await sharp(logoDest).resize(128, 128, { fit: 'contain' }).webp({ quality: 88 }).toFile(resolve(brandDir, 'logo-mark.webp'));
   await sharp(logoDest).resize(660, 660, { fit: 'contain' }).webp({ quality: 82 }).toFile(resolve(brandDir, 'logo-phoenix.webp'));
-  console.log('icons: generated favicon-32.png, apple-touch-icon.png, logo-mark.webp, logo-phoenix.webp');
+  console.log('icons: generated favicon-32.png, apple-touch-icon.png, icon-512.png, logo-mark.webp, logo-phoenix.webp');
 }
 
 // 2. Verify committed screenshots exist

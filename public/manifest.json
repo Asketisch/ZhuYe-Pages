@@ -1,0 +1,55 @@
+{
+  "name": "烛夜 ZhuYe · 开源 Rust AI Agent 运行时",
+  "short_name": "烛夜 ZhuYe",
+  "description": "Open-source Rust AI agent runtime: a native GPUI desktop app, a Ratatui terminal client, and Python/TypeScript SDKs on one engine.",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0908",
+  "theme_color": "#0b0908",
+  "categories": ["developer", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "模型榜单",
+      "short_name": "榜单",
+      "url": "/leaderboards/",
+      "description": "大模型综合能力与 API 价格对比"
+    },
+    {
+      "name": "价格对比",
+      "short_name": "价格",
+      "url": "/pricing/",
+      "description": "每百万 token 的输入与输出单价"
+    },
+    {
+      "name": "下载",
+      "short_name": "下载",
+      "url": "/#download",
+      "description": "下载 Desktop 与 CLI"
+    }
+  ]
+}

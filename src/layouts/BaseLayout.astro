@@ -17,9 +17,32 @@ export interface Props {
   section?: 'home' | 'sponsors' | 'leaderboards';
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  keywords?: string[];
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: string;
+  ogExtra?: Record<string, string>;
+  author?: string;
 }
 
-const { title, description, lang, routePath, zhPath, enPath, product, section, noindex, jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  lang,
+  routePath,
+  zhPath,
+  enPath,
+  product,
+  section,
+  noindex,
+  jsonLd,
+  keywords,
+  ogImage,
+  ogImageAlt,
+  ogType,
+  ogExtra,
+  author,
+} = Astro.props;
 const en = lang === 'en';
 const switchLangPath = en ? zhPath : enPath;
 ---
@@ -37,6 +60,12 @@ const switchLangPath = en ? zhPath : enPath;
       enPath={enPath}
       noindex={noindex}
       jsonLd={jsonLd}
+      keywords={keywords}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      ogType={ogType}
+      ogExtra={ogExtra}
+      author={author}
     />
     <script is:inline>
       try {
@@ -47,6 +76,7 @@ const switchLangPath = en ? zhPath : enPath;
     </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="烛夜 ZhuYe" />
   </head>
   <body>
     <a class="skip" href="#main">{en ? 'Skip to content' : '跳至正文'}</a>
@@ -67,7 +97,12 @@ const switchLangPath = en ? zhPath : enPath;
         <p id="zoom-lightbox-caption" class="lightbox-caption"></p>
         <button id="zoom-lightbox-close" type="button" class="lightbox-close" aria-label={en ? 'Close preview' : '关闭预览'}>✕</button>
       </div>
-      <img id="zoom-lightbox-img" class="lightbox-img" src="" alt="" />
+      <img
+        id="zoom-lightbox-img"
+        class="lightbox-img"
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        alt=""
+      />
     </dialog>
 
     <script>

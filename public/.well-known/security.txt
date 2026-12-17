@@ -1,0 +1,5 @@
+Contact: https://zhuye.info/sponsors/
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: zh-CN, en
+Canonical: https://zhuye.info/
+Policy: https://zhuye.info/sponsors/

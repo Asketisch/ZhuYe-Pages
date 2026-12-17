@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLeaderboardSnapshot, getSeo, SITE_CONFIG, type Lang } from '../../lib/site-data';
+import { cost as computeCost, frontier as computeFrontier } from '../../lib/leaderboard-math';
+import { keyFor as providerIconKey, url as providerIconUrl } from '../../lib/provider-icons';
+import {
+  breadcrumbSchema,
+  datasetSchema,
+  faqSchema,
+  itemListSchema,
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+} from '../../lib/seo';
+import '../../styles/leaderboards.css';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const routePath = en ? '/en/pricing/' : '/pricing/';
+const seo = getSeo('pricing', lang);
+const snapshot = getLeaderboardSnapshot();
+
+const INPUT_SHARE = 0.75;
+
+const priced = snapshot.models
+  .filter(
+    (model) =>
+      typeof model.economics.input_usd_1m === 'number' &&
+      typeof model.economics.output_usd_1m === 'number',
+  )
+  .map((model) => ({
+    model,
+    blended: computeCost(
+      model.economics.input_usd_1m as number,
+      model.economics.output_usd_1m as number,
+      INPUT_SHARE,
+    ),
+  }))
+  .sort((a, b) => a.blended - b.blended || (b.model.composite_score ?? 0) - (a.model.composite_score ?? 0));
+
+const rankedPriced = priced.filter(
+  (entry) => entry.model.composite_rank != null && typeof entry.model.composite_score === 'number',
+);
+const frontierEntries = computeFrontier(
+  rankedPriced.map((entry) => ({
+    cost: entry.blended,
+    score: entry.model.composite_score as number,
+    model: entry.model,
+  })),
+);
+
+const generatedDate = snapshot.generated_at.slice(0, 10);
+/** 价格统一保留 6 位有效小数并去掉浮点噪声，避免出现 $0.12275000000000001 这种值。 */
+const money = (value: number): string => `$${Number(value.toFixed(6))}`;
+const scoreText = (value: number | undefined | null): string =>
+  typeof value === 'number' && Number.isFinite(value) ? value.toFixed(2) : '—';
+const icon = (provider: string, name: string): string | null => {
+  const key = providerIconKey(provider, name);
+  return key ? providerIconUrl(key) : null;
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema(lang),
+    websiteSchema(lang),
+    webPageSchema({ name: seo.title, description: seo.description, path: routePath, lang }),
+    breadcrumbSchema([
+      { name: en ? 'Home' : '首页', path: base },
+      { name: en ? 'Pricing' : '价格对比', path: routePath },
+    ]),
+    datasetSchema({
+      name: en ? 'ZhuYe LLM API pricing dataset' : '烛夜大模型 API 价格数据集',
+      description: seo.description,
+      generatedAt: snapshot.generated_at,
+      contentUrl: `${SITE_CONFIG.siteUrl}/api/leaderboards/api/v1/unified_models.json`,
+      keywords: seo.keywords,
+    }),
+    itemListSchema(
+      priced
+        .filter((entry) => entry.model.composite_rank != null)
+        .slice(0, 50)
+        .map((entry) => entry.model),
+      base,
+    ),
+    ...(seo.faq?.length ? [faqSchema(seo.faq)] : []),
+  ],
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  lang={lang}
+  routePath={routePath}
+  zhPath="/pricing/"
+  enPath="/en/pricing/"
+  section="leaderboards"
+  jsonLd={jsonLd}
+  keywords={seo.keywords}
+>
+  <div class="pricing-page">
+    <nav class="breadcrumbs" aria-label={en ? 'Breadcrumbs' : '面包屑导航'}>
+      <a href={base}>{en ? 'Home' : '首页'}</a>
+      <span aria-hidden="true">/</span>
+      <span>{en ? 'Pricing' : '价格对比'}</span>
+    </nav>
+
+    <header class="pricing-hero">
+      <p class="night-label">{en ? 'UNIT PRICES' : '公开单价'}</p>
+      <h1>
+        {en
+          ? 'What each model actually costs per million tokens.'
+          : '每个模型，每百万 token 到底要花多少钱。'}
+      </h1>
+      <p class="pricing-lead">
+        {en
+          ? `Published input and output prices for ${priced.length} models, plus the cheapest subscription-derived rate and the capability score behind each one. Snapshot taken ${generatedDate}; every figure is copied from the upstream pricing source without estimation.`
+          : `${priced.length} 个模型的公开输入 / 输出单价，附上可查到的最低订阅折算价与对应的能力分。快照采集于 ${generatedDate}，所有数值均照抄上游价格来源，不做估算。`}
+      </p>
+      <div class="model-actions">
+        <a class="button primary" href={`${base}leaderboards/`}>
+          {en ? 'Full leaderboard' : '查看完整排行榜'}
+        </a>
+        <a class="button secondary" href={`${base}`}>
+          {en ? 'Run them all in one runtime' : '用一个运行时跑通全部'}
+        </a>
+      </div>
+    </header>
+
+    <section class="pricing-section" aria-labelledby="pricing-frontier-title">
+      <h2 id="pricing-frontier-title">{en ? 'Best value at each price point' : '各价位段的最优选择'}</h2>
+      <p>
+        {en
+          ? 'A model is on the frontier when nothing cheaper scores the same or better. These are the picks for a given budget.'
+          : '当没有更便宜的模型能拿到同等或更高的分数时，该模型就在性价比前沿上。以下是各预算段的最优解。'}
+      </p>
+      <div class="frontier-cards">
+        {frontierEntries.map((entry) => (
+          <a class="frontier-card" href={`${base}leaderboards/models/${entry.model.slug}/`}>
+            <span class="frontier-rank">
+              {en ? 'Rank' : '排名'} #{entry.model.composite_rank}
+            </span>
+            <strong>{entry.model.display_name}</strong>
+            <span class="frontier-price">{money(entry.cost)} / 1M</span>
+            <span class="frontier-score">{scoreText(entry.score)} / 100</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="pricing-section" aria-labelledby="pricing-table-title">
+      <h2 id="pricing-table-title">{en ? 'Full price table' : '完整价格表'}</h2>
+      <p>
+        {en
+          ? 'Blended cost weights input at 75% and output at 25%, matching the default ratio on the leaderboard chart. The subscription column shows the cheapest plan-derived rate published for the model.'
+          : '混合成本按输入 75%、输出 25% 加权，与排行榜图表的默认比例一致。订阅列给出该模型已公开的最便宜套餐折算价。'}
+      </p>
+      <div class="table-scroll">
+        <table class="lb-table pricing-table">
+          <caption class="sr-only">
+            {en
+              ? `LLM API pricing table, ${priced.length} models, updated ${generatedDate}.`
+              : `大模型 API 价格表，${priced.length} 个模型，数据更新于 ${generatedDate}。`}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{en ? 'Model' : '模型'}</th>
+              <th scope="col">{en ? 'Provider' : '厂商'}</th>
+              <th scope="col">{en ? 'Input / 1M' : '输入 / 百万'}</th>
+              <th scope="col">{en ? 'Output / 1M' : '输出 / 百万'}</th>
+              <th scope="col">{en ? 'Blended / 1M' : '混合 / 百万'}</th>
+              <th scope="col">{en ? 'Subscription / 1M' : '订阅折算 / 百万'}</th>
+              <th scope="col">{en ? 'Score' : '综合分'}</th>
+              <th scope="col">{en ? 'Rank' : '排名'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {priced.map((entry) => {
+              const { model } = entry;
+              const iconUrl = icon(model.provider, model.display_name);
+              return (
+                <tr id={`price-${model.slug}`}>
+                  <td class="lb-model">
+                    {iconUrl && (
+                      <span class="provider-chip">
+                        <img src={iconUrl} width="16" height="16" alt="" loading="lazy" decoding="async" />
+                      </span>
+                    )}
+                    <span>
+                      {model.composite_rank != null ? (
+                        <a class="model-link" href={`${base}leaderboards/models/${model.slug}/`}>
+                          {model.display_name}
+                        </a>
+                      ) : (
+                        <strong>{model.display_name}</strong>
+                      )}
+                    </span>
+                  </td>
+                  <td><span class="provider-tag">{model.provider || '—'}</span></td>
+                  <td>{money(model.economics.input_usd_1m as number)}</td>
+                  <td>{money(model.economics.output_usd_1m as number)}</td>
+                  <td>{money(entry.blended)}</td>
+                  <td>
+                    {typeof model.economics.best_sub_usd_1m === 'number'
+                      ? money(model.economics.best_sub_usd_1m)
+                      : '—'}
+                  </td>
+                  <td class="score-strong">{scoreText(model.composite_score)}</td>
+                  <td>{model.composite_rank != null ? `#${model.composite_rank}` : '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {seo.faq && seo.faq.length > 0 && (
+      <section class="pricing-section" aria-labelledby="pricing-faq-title">
+        <h2 id="pricing-faq-title">{en ? 'Pricing questions' : '关于价格'}</h2>
+        <div class="faq-list">
+          {seo.faq.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="pricing-section" aria-labelledby="pricing-cta-title">
+      <h2 id="pricing-cta-title">{en ? 'Switch models without switching tools' : '换模型，不换工具'}</h2>
+      <p>
+        {en
+          ? 'ZhuYe keeps one model group per provider with several credentials. When a key hits its quota limit, the runtime rotates to the next one and the task keeps running — so the price table above becomes a routing decision rather than a rewrite.'
+          : '烛夜按厂商维护模型组，每组可以放多把凭据。当某把 Key 触及额度上限时，运行时会自动切到下一把，任务继续跑——上表的价格就变成了路由决策，而不是一次重写。'}
+      </p>
+      <div class="model-actions">
+        <a class="button primary" href={`${base}desktop/`}>{en ? 'Desktop client' : '桌面客户端'}</a>
+        <a class="button secondary" href={`${base}cli/`}>{en ? 'Terminal client' : '终端客户端'}</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .pricing-page { padding-block: clamp(28px, 4vw, 56px) clamp(48px, 6vw, 88px); }
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .breadcrumbs a { color: var(--amber); text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .pricing-hero { max-width: 860px; }
+  .pricing-hero h1 {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    line-height: 1.14;
+  }
+  .pricing-lead { margin: 0 0 20px; color: var(--text-muted); font-size: 1.02rem; line-height: 1.7; }
+  .model-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pricing-section { margin-top: clamp(32px, 4vw, 56px); }
+  .pricing-section h2 { margin: 0 0 10px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+  .pricing-section > p { margin: 0 0 18px; color: var(--text-muted); line-height: 1.7; }
+  .frontier-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .frontier-card {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    color: inherit;
+  }
+  .frontier-card:hover { border-color: var(--amber); }
+  .frontier-rank { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.06em; }
+  .frontier-card strong { color: var(--text); }
+  .frontier-price { font-family: var(--mono); color: var(--amber); font-weight: 700; }
+  .frontier-score { font-size: 0.8rem; color: var(--text-muted); }
+  .pricing-table { font-size: 0.88rem; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 14px 18px;
+  }
+  .faq-item summary { cursor: pointer; font-weight: 600; }
+  .faq-item p { margin: 10px 0 0; color: var(--text-muted); line-height: 1.7; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

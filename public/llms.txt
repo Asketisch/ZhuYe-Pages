@@ -1,0 +1,42 @@
+# 烛夜 ZhuYe
+
+> 烛夜（ZhuYe）是一套开源的 Rust AI Agent 运行时：120Hz GPUI 原生桌面端、Ratatui 终端客户端与 Python / TypeScript / Rust SDK 共用同一个引擎，支持多模型智能路由、额度耗尽自动切换、系统级沙箱与 WASM 插件。站点同时提供一份基于公开评测聚合的大模型排行榜与 API 价格对比，所有数据以开放 JSON 接口发布，可核验、可复现。
+
+ZhuYe is an open-source Rust AI agent runtime. One engine drives a native 120Hz GPUI desktop app, a Ratatui terminal client and Python / TypeScript / Rust SDKs, with smart model routing, quota-aware credential failover, system-level sandboxes and WASM plugins. The site also publishes a multi-source LLM leaderboard and an API price comparison built from public benchmark data, republished as open JSON endpoints.
+
+## 产品 / Products
+
+- [烛夜 ZhuYe 首页](https://zhuye.info/): 所有模型，一个 Harness — AI Agent 运行时的总览与下载入口。
+- [ZhuYe Desktop](https://zhuye.info/desktop/): 纯 Rust GPUI 桌面客户端，含 GPU 终端、CDP 浏览器画布与 3D 上下文晶格。
+- [ZhuYe CLI](https://zhuye.info/cli/): Ratatui 终端客户端，提供 23 组无头子命令与斜杠命令工作流。
+- [ZhuYe Framework](https://zhuye.info/engine/): 可嵌入的 Agent 运行时，支持 Rust 进程内直连、Python / TypeScript SDK 与命令行单轮调用，基于冻结的 Protocol v0 JSONL 契约。
+- [ZhuYe Desktop (EN)](https://zhuye.info/en/desktop/): English documentation for the desktop client.
+- [ZhuYe CLI (EN)](https://zhuye.info/en/cli/): English documentation for the terminal client.
+- [ZhuYe Framework (EN)](https://zhuye.info/en/engine/): English documentation for the embeddable runtime.
+
+## 数据 / Data
+
+- [大模型排行榜](https://zhuye.info/leaderboards/): 多源评测聚合的自研综合能力榜、API 成本前沿与订阅套餐对比。
+- [大模型 API 价格对比](https://zhuye.info/pricing/): 每百万 token 的输入 / 输出单价与性价比前沿。
+- [LLM Leaderboard (EN)](https://zhuye.info/en/leaderboards/): English leaderboard with per-model detail pages.
+- [LLM API Pricing (EN)](https://zhuye.info/en/pricing/): English price comparison table.
+- [开放 JSON 接口 · manifest](https://zhuye.info/api/leaderboards/api/v1/manifest.json): 采集子榜清单与同步状态。
+- [开放 JSON 接口 · unified models](https://zhuye.info/api/leaderboards/api/v1/unified_models.json): 去重后的统一模型数据，含综合分、分项名次与价格。
+- [开放 JSON 接口 · external sources](https://zhuye.info/api/leaderboards/api/v1/external_sources.json): 不可再分发的外部榜单及其协议说明。
+
+## 指南 / Guides
+
+- [Claude Code 替代方案](https://zhuye.info/alternatives/claude-code/): 烛夜与 Claude Code 的能力对比、迁移路径与常见问题。
+- [常见问题](https://zhuye.info/faq/): 接入方式、综合分算法、价格含义与开源协议。
+- [赞助与联系](https://zhuye.info/sponsors/): 开源共建、CI 与签名公证成本赞助、商务合作邮箱。
+
+## 代码 / Source
+
+- [GitHub · ZhuYe](https://github.com/Asketisch/ZhuYe): 引擎核心、SDK 与插件（Apache-2.0）。
+- [GitHub · ZhuYe-CLI](https://github.com/Asketisch/ZhuYe-CLI): 终端客户端与无头子命令（Apache-2.0）。
+- [GitHub · ZhuYe-Desktop](https://github.com/Asketisch/ZhuYe-Desktop): GPUI 桌面客户端（Apache-2.0）。
+
+## Optional
+
+- [Sitemap](https://zhuye.info/sitemap-index.xml): 站点全部可索引页面。
+- [安全策略](https://zhuye.info/.well-known/security.txt): 漏洞报告渠道。

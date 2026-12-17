@@ -1,6 +1,8 @@
 import { fetchJson, url as apiDataUrl } from '../lib/leaderboard-data';
 import { cost as computeCost, frontier as computeFrontier, tier as computeTier } from '../lib/leaderboard-math';
 import { chip as providerChip, keyFor as providerIconKey, url as providerIconUrl } from '../lib/provider-icons';
+import { PRIMARY_SUMMARY_COLS } from '../lib/leaderboard-columns';
+import { slugifyModel } from '../lib/model-slug';
 
 interface ModelRecord {
   canonical_id: string;
@@ -71,15 +73,6 @@ interface SourceEntry {
   votes?: number | null;
   metrics?: Record<string, unknown>;
 }
-
-const PRIMARY_SUMMARY_COLS = [
-  { id: 'arena_text', zh: 'Arena 文本', en: 'Arena Text' },
-  { id: 'arena_coding', zh: 'Arena 编程', en: 'Arena Code' },
-  { id: 'livebench', zh: 'LiveBench 2.0', en: 'LiveBench' },
-  { id: 'llm2014_logic', zh: 'LLM2014 逻辑', en: 'LLM2014 Logic' },
-  { id: 'llm2014_code', zh: 'LLM2014 编程', en: 'LLM2014 Code' },
-  { id: 'rank_hle', zh: 'HLE 终极考试', en: 'HLE Exam' },
-] as const;
 
 const COPY = {
   zh: {
@@ -234,6 +227,29 @@ function svgEl<K extends keyof SVGElementTagNameMap>(
     node.appendChild(tip);
   }
   return node;
+}
+
+/**
+ * 哪些模型有独立的详情页（只有正式排位的模型才会生成页面）。
+ * 页面在构建期把这份 slug 列表内联进 HTML，客户端据此决定是否给模型名加链接，
+ * 避免指向不存在页面的死链。
+ */
+let cachedDetailSlugs: Set<string> | null = null;
+function detailPageSlugs(): Set<string> {
+  if (cachedDetailSlugs) return cachedDetailSlugs;
+  cachedDetailSlugs = new Set<string>();
+  const payload = document.querySelector('script[data-ranked-slugs]');
+  if (payload?.textContent) {
+    try {
+      const parsed = JSON.parse(payload.textContent);
+      if (Array.isArray(parsed)) {
+        for (const slug of parsed) cachedDetailSlugs.add(String(slug));
+      }
+    } catch {
+      // 解析失败时不加任何链接，退回纯文本模型名。
+    }
+  }
+  return cachedDetailSlugs;
 }
 
 function initLeaderboards(): void {
@@ -648,12 +664,25 @@ function initLeaderboards(): void {
     }
   }
 
-  function modelCell(name: string, canonicalId: string, provider: string): HTMLTableCellElement {
+  function modelCell(
+    name: string,
+    canonicalId: string,
+    provider: string,
+    withDetailLink = false,
+  ): HTMLTableCellElement {
     const td = el('td', 'lb-model');
     const icon = providerChip(document, provider, name);
     if (icon) td.appendChild(icon);
     const text = el('span');
-    text.appendChild(el('strong', '', name));
+    const slug = slugifyModel(canonicalId);
+    if (withDetailLink && detailPageSlugs().has(slug)) {
+      // 模型名链接到详情页：这是站点内部权重从榜单流向长尾落地页的主要通道。
+      const link = el('a', 'model-link', name);
+      link.setAttribute('href', `${lang === 'en' ? '/en' : ''}/leaderboards/models/${slug}/`);
+      text.appendChild(link);
+    } else {
+      text.appendChild(el('strong', '', name));
+    }
     text.appendChild(document.createElement('br'));
     const small = el('small', '', canonicalId);
     small.style.color = 'var(--text-muted)';
@@ -771,10 +800,12 @@ function initLeaderboards(): void {
 
     filtered.forEach((m) => {
       const tr = el('tr');
+      // 与服务端静态渲染保持同一套行 id，页内锚点在实时数据替换后依然有效。
+      tr.id = `model-${slugifyModel(m.canonical_id)}`;
       const tdRank = el('td');
       tdRank.appendChild(el('span', 'rank-pill', m.composite_rank != null ? `#${m.composite_rank}` : t('unrankedTag')));
       tr.appendChild(tdRank);
-      tr.appendChild(modelCell(m.display_name, m.canonical_id, m.provider || ''));
+      tr.appendChild(modelCell(m.display_name, m.canonical_id, m.provider || '', true));
 
       const tdProv = el('td');
       tdProv.appendChild(el('span', 'provider-tag', m.provider || '—'));

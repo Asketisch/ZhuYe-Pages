@@ -559,6 +559,8 @@
 .lb-model { display: flex; align-items: center; gap: 10px; }
 .lb-model .provider-chip { width: 22px; height: 22px; border-radius: 7px; }
 .lb-model .provider-chip img { width: 16px; height: 16px; }
+.model-link { color: var(--text); font-weight: 600; text-decoration: none; }
+.model-link:hover { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
 .chart-icon rect.chart-chip { fill: #fff; stroke: var(--border); }
 
 .hidden { display: none !important; }

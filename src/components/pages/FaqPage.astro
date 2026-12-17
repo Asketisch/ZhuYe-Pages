@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllFaq, getSeo, type Lang } from '../../lib/site-data';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+} from '../../lib/seo';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const routePath = en ? '/en/faq/' : '/faq/';
+const seo = getSeo('faq', lang);
+const faq = getAllFaq(lang);
+
+const groups: Array<{ title: string; anchor: string; items: typeof faq }> = [
+  {
+    title: en ? 'Integrating the runtime' : '接入运行时',
+    anchor: 'engine',
+    items: faq.filter((item) =>
+      /SDK|Rust|Python|TypeScript|Protocol|mock|宿主|接入|协议|语言/i.test(`${item.q}${item.a}`),
+    ),
+  },
+  {
+    title: en ? 'Leaderboard data' : '榜单数据',
+    anchor: 'leaderboards',
+    items: faq.filter((item) =>
+      /leaderboard|Arena|LiveBench|LLM2014|composite|score|榜单|评测|综合分|同步/i.test(`${item.q}${item.a}`),
+    ),
+  },
+  {
+    title: en ? 'Pricing' : '价格',
+    anchor: 'pricing',
+    items: faq.filter((item) =>
+      /price|pricing|cost|token|价格|成本|单价|订阅/i.test(`${item.q}${item.a}`),
+    ),
+  },
+  {
+    title: en ? 'Alternatives and licensing' : '替代方案与协议',
+    anchor: 'alternatives',
+    items: faq.filter((item) =>
+      /Claude Code|API key|Apache|license|开源|协议|凭据/i.test(`${item.q}${item.a}`),
+    ),
+  },
+];
+
+const assigned = new Set(groups.flatMap((group) => group.items.map((item) => item.q)));
+const rest = faq.filter((item) => !assigned.has(item.q));
+if (rest.length) {
+  groups.push({ title: en ? 'More questions' : '更多问题', anchor: 'more', items: rest });
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema(lang),
+    websiteSchema(lang),
+    webPageSchema({ name: seo.title, description: seo.description, path: routePath, lang }),
+    breadcrumbSchema([
+      { name: en ? 'Home' : '首页', path: base },
+      { name: en ? 'FAQ' : '常见问题', path: routePath },
+    ]),
+    faqSchema(faq),
+  ],
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  lang={lang}
+  routePath={routePath}
+  zhPath="/faq/"
+  enPath="/en/faq/"
+  jsonLd={jsonLd}
+  keywords={seo.keywords}
+>
+  <div class="faq-page">
+    <nav class="breadcrumbs" aria-label={en ? 'Breadcrumbs' : '面包屑导航'}>
+      <a href={base}>{en ? 'Home' : '首页'}</a>
+      <span aria-hidden="true">/</span>
+      <span>{en ? 'FAQ' : '常见问题'}</span>
+    </nav>
+
+    <header class="faq-hero">
+      <p class="night-label">{en ? 'FAQ' : '常见问题'}</p>
+      <h1>{en ? 'Questions about the ZhuYe AI agent runtime' : '关于烛夜 AI Agent 运行时的问题'}</h1>
+      <p class="faq-lead">
+        {en
+          ? 'How to embed the runtime, how the leaderboard scores are computed, what the published prices mean, and what the Apache-2.0 licence covers.'
+          : '如何接入运行时、榜单分数怎么算、公开价格代表什么，以及 Apache-2.0 协议覆盖哪些内容。'}
+      </p>
+      <nav class="faq-toc" aria-label={en ? 'FAQ sections' : '问题分类'}>
+        {groups
+          .filter((group) => group.items.length > 0)
+          .map((group) => (
+            <a href={`#faq-${group.anchor}`}>{group.title}</a>
+          ))}
+      </nav>
+    </header>
+
+    {groups
+      .filter((group) => group.items.length > 0)
+      .map((group) => (
+        <section class="faq-group" id={`faq-${group.anchor}`} aria-labelledby={`faq-${group.anchor}-title`}>
+          <h2 id={`faq-${group.anchor}-title`}>{group.title}</h2>
+          <div class="faq-list">
+            {group.items.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+
+    <section class="faq-cta" aria-labelledby="faq-cta-title">
+      <h2 id="faq-cta-title">{en ? 'Still looking for something?' : '还没找到答案？'}</h2>
+      <p>
+        {en
+          ? 'The full documentation lives in the GitHub repositories, and issues and discussions are open to everyone.'
+          : '完整文档都在 GitHub 仓库里，Issue 与讨论区对所有人开放。'}
+      </p>
+      <div class="faq-actions">
+        <a class="button primary" href={`${base}engine/`}>{en ? 'SDK guide' : 'SDK 接入指南'}</a>
+        <a
+          class="button secondary"
+          href="https://github.com/Asketisch/ZhuYe/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {en ? 'Ask on GitHub' : '去 GitHub 提问'}
+        </a>
+        <a class="button secondary" href={`${base}sponsors/`}>
+          {en ? 'Sponsorship' : '赞助与联系'}
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .faq-page { padding-block: clamp(28px, 4vw, 56px) clamp(48px, 6vw, 88px); }
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .breadcrumbs a { color: var(--amber); text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .faq-hero { max-width: 820px; }
+  .faq-hero h1 {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.4vw, 3.1rem);
+    line-height: 1.15;
+  }
+  .faq-lead { margin: 0 0 20px; color: var(--text-muted); font-size: 1.02rem; line-height: 1.7; }
+  .faq-toc { display: flex; flex-wrap: wrap; gap: 10px; }
+  .faq-toc a {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .faq-toc a:hover { border-color: var(--amber); color: var(--amber); }
+  .faq-group { margin-top: clamp(30px, 4vw, 48px); }
+  .faq-group h2 { margin: 0 0 14px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 14px 18px;
+  }
+  .faq-item summary { cursor: pointer; font-weight: 600; }
+  .faq-item p { margin: 10px 0 0; color: var(--text-muted); line-height: 1.75; }
+  .faq-cta { margin-top: clamp(36px, 5vw, 60px); }
+  .faq-cta h2 { margin: 0 0 10px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+  .faq-cta p { margin: 0 0 18px; color: var(--text-muted); }
+  .faq-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

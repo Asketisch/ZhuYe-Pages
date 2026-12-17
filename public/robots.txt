@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# 排行榜与版本接口是对外开放的 JSON 数据，允许抓取；
+# 这些接口没有 HTML 页面价值，抓取预算可以忽略。
+Disallow: /api/releases/
+
 Sitemap: https://zhuye.info/sitemap-index.xml

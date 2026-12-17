@@ -1,0 +1,255 @@
+# 烛夜官网 SEO 唯一数据源
+#
+# 站点主题聚焦（keyword spine）：
+#   zh → AI Agent 运行时 / 开源 AI Agent 框架 / Claude Code 替代 / 大模型排行榜
+#   en → AI agent runtime / open-source AI agent harness / Claude Code alternative / LLM leaderboard
+#
+# 规则：
+#   - title：zh ≤ 40 字符，en ≤ 65 字符；关键词前置，品牌后置
+#   - description：zh 40–160 字符，en 60–165 字符；一个自然嵌入主关键词
+#   - keywords：只写主关键词与长尾变体，不堆砌（Google 已忽略该标签，仅照顾百度）
+#   - faq：必须与页面上可见的 Q&A 区块一一对应，否则 FAQPage schema 会被判无效
+
+home:
+  zh:
+    title: "烛夜 ZhuYe · 开源 Rust AI Agent 运行时与开发框架"
+    description: "烛夜（ZhuYe）是开源 Rust AI Agent 运行时：120Hz GPUI 原生桌面端、Ratatui 终端 CLI 与 Python / TypeScript SDK 共用同一套引擎，支持多模型智能路由、额度容灾、系统级沙箱与 WASM 插件。"
+    keywords:
+      - AI Agent 运行时
+      - 开源 AI Agent 框架
+      - Claude Code 替代
+      - Rust AI 框架
+      - 多模型 AI Agent
+      - AI 编程助手
+  en:
+    title: "ZhuYe · Open-Source Rust AI Agent Harness (Desktop, CLI & SDK)"
+    description: "Open-source Rust AI agent runtime: 120Hz GPUI desktop, Ratatui terminal and Python/TypeScript SDKs on one engine, with smart model routing and quota failover."
+    keywords:
+      - AI agent runtime
+      - open source AI agent
+      - Claude Code alternative
+      - Rust AI harness
+      - multi-model AI agent
+      - AI coding agent
+
+desktop:
+  zh:
+    title: "ZhuYe Desktop · 开源 AI Agent 桌面客户端"
+    description: "烛夜 Desktop 是纯 Rust GPUI 打造的 AI Agent 桌面客户端：内置 GPU 终端、CDP 浏览器画布与 3D 上下文晶格，支持 Claude Code / Codex 会话导入、多模型额度自动切换，macOS / Windows / Linux 跨平台。"
+    keywords:
+      - AI Agent 桌面客户端
+      - Claude Code 桌面版
+      - GPUI AI 应用
+      - AI 编程桌面工具
+      - Rust 桌面 AI 应用
+  en:
+    title: "ZhuYe Desktop · Open-Source AI Agent Desktop App"
+    description: "Pure-Rust GPUI AI agent desktop app with a GPU terminal, CDP browser canvas, 3D context lattice, Claude Code and Codex import, and quota-aware failover."
+    keywords:
+      - AI agent desktop app
+      - Claude Code desktop alternative
+      - GPUI AI client
+      - AI coding desktop tool
+      - Rust desktop AI app
+
+cli:
+  zh:
+    title: "ZhuYe CLI · 终端 AI Agent 客户端（TUI）"
+    description: "烛夜 CLI 是 Ratatui 打造的终端 AI Agent 客户端，提供 23 组 Headless 无头子命令与 /plan、/goal、/loop、/fork、/review 斜杠命令，支持 CI 自动化脚本化与多模型路由。"
+    keywords:
+      - 终端 AI Agent
+      - Claude Code CLI 替代
+      - TUI AI 编程工具
+      - 命令行 AI 助手
+      - AI Agent CLI
+  en:
+    title: "ZhuYe CLI · Terminal AI Agent Client with 23 Commands"
+    description: "Ratatui terminal AI agent client: interactive TUI plus 23 headless subcommand groups, /plan, /goal, /loop, /fork and /review slash commands, scriptable for CI."
+    keywords:
+      - terminal AI agent
+      - Claude Code CLI alternative
+      - TUI AI coding tool
+      - command line AI assistant
+      - headless AI agent CLI
+
+engine:
+  zh:
+    title: "烛夜 ZhuYe 框架 · Rust/Python AI Agent SDK"
+    description: "烛夜开发框架把完整 AI Agent 运行时嵌入你的产品：Rust 进程内直连、Python 与 TypeScript SDK 接入、命令行单轮调用，基于冻结的 Protocol v0 JSONL 契约，支持宿主工具注册、Hooks 与沙箱。"
+    keywords:
+      - Rust AI Agent SDK
+      - Python AI Agent 框架
+      - TypeScript AI Agent SDK
+      - AI Agent 嵌入
+      - AI Agent 开发框架
+      - AI Agent 白板 API
+    faq:
+      - q: "烛夜开发框架可以用什么语言接入？"
+        a: "三种方式：Rust 项目直接依赖 zhuye crate 在进程内嵌入；Python 与 TypeScript 通过官方 SDK 常驻接入（零第三方依赖）；任何语言都可以用 zhuye exec 做命令行单轮调用。三者跑的是同一个引擎，行为一致。"
+      - q: "什么是 Protocol v0 冻结契约？"
+        a: "对外暴露的事件与回调格式遵循 Protocol v0，只增不改、不做破坏性变更。SDK 会自动兼容新增事件，因此你的集成不会因为上游迭代而崩掉。"
+      - q: "能在不联网、不产生 API 费用的情况下先跑通吗？"
+        a: "可以。设置 ZHUYE_MODEL=mock 后引擎走内置离线 mock 模型，零网络请求、零费用，约 1 分钟即可跑通完整的流式输出与工具调用链路，再切换到真实供应商。"
+      - q: "宿主自定义函数能直接注册成模型工具吗？"
+        a: "可以。把 Python、TypeScript 或 Rust 函数声明为带 JSON Schema 参数的工具即可，业务逻辑完全留在你自己的进程内，模型通过 tool_execution_request 回调触发。"
+  en:
+    title: "ZhuYe Framework · Rust, Python & TypeScript AI Agent SDK"
+    description: "Embed a full AI agent runtime in your product: in-process Rust embedding, Python and TypeScript SDKs, or headless turns over a frozen Protocol v0 JSONL contract."
+    keywords:
+      - Rust AI agent SDK
+      - Python AI agent framework
+      - TypeScript AI agent SDK
+      - embed AI agent
+      - AI agent SDK
+      - agent framework protocol
+    faq:
+      - q: "Which languages can integrate with the ZhuYe framework?"
+        a: "Three ways: embed the zhuye crate in-process from Rust, run a persistent session through the Python or TypeScript SDK with zero third-party dependencies, or call a single headless turn with zhuye exec from any language. All three run the same engine."
+      - q: "What does the frozen Protocol v0 contract mean?"
+        a: "The event and callback shapes exposed to integrators follow Protocol v0: additive only, never a breaking change. SDKs pick up new events automatically, so your integration does not break when upstream evolves."
+      - q: "Can I try it offline with no API cost?"
+        a: "Yes. Set ZHUYE_MODEL=mock to use the built-in offline mock model: zero network calls, zero spend, and the full streaming plus tool-call loop runs in about a minute before you connect a real provider."
+      - q: "Can I register my own functions as model tools?"
+        a: "Yes. Declare a Python, TypeScript or Rust function as a tool with JSON Schema parameters and the business logic stays inside your own process, invoked through tool_execution_request callbacks."
+
+leaderboards:
+  zh:
+    title: "大模型排行榜 · 能力、性价比与 API 价格对比 · 烛夜"
+    description: "聚合 Arena、LiveBench、LLM2014 等多源大模型评测，输出自研综合能力榜、API 调用成本前沿与订阅套餐预算对比，全部数据经 Cloudflare 边缘缓存以开放 JSON 接口提供，可核验、可复现。"
+    keywords:
+      - 大模型排行榜
+      - LLM 排行榜
+      - 大模型能力排名
+      - 模型价格对比
+      - 大模型性价比
+      - AI 模型评测
+    faq:
+      - q: "这个排行榜的数据从哪里来？可靠吗？"
+        a: "全部来自公开可核验的数据源：Arena 官方榜单数据集、LiveBench 2.0、LLM2014、BenchLM 等，各子榜的许可证与条目数都在页面上标注。烛夜只做去重、归一化与加权，不改动原始数值。"
+      - q: "综合分是怎么算出来的？"
+        a: "以人类偏好、客观智能体能力、滚动评测与前沿考试四个支柱加权得到 0–100 的相对分。模型至少覆盖两个评测支柱才进入正式排名，因此不同覆盖范围之间不完全可比。"
+      - q: "榜单数据多久更新一次？"
+        a: "数据采集端每日同步，页面通过 Cloudflare 边缘缓存分发，通常在数小时内反映最新结果。页面上标注了最近同步时间与各子榜的抓取时间。"
+      - q: "我可以直接调用这些数据吗？"
+        a: "可以。所有榜单数据都通过开放 JSON 接口提供，配置了 Access-Control-Allow-Origin: *，浏览器前端或第三方脚本可直接跨域拉取。"
+  en:
+    title: "LLM Leaderboards · Capability, Cost & Price Comparison · ZhuYe"
+    description: "Multi-source LLM rankings from Arena, LiveBench and LLM2014: a composite capability board, API cost frontier, subscription brackets and open JSON APIs."
+    keywords:
+      - LLM leaderboard
+      - AI model comparison
+      - LLM price comparison
+      - best LLM benchmark
+      - model ranking
+      - LLM API pricing
+    faq:
+      - q: "Where does the leaderboard data come from?"
+        a: "From public, verifiable sources: the Arena official leaderboard dataset, LiveBench 2.0, LLM2014, BenchLM and others. Licenses and row counts are listed per sub-board. ZhuYe only deduplicates, normalizes and weights; it never alters the raw numbers."
+      - q: "How is the composite score calculated?"
+        a: "It is a relative 0-100 score weighted across four pillars: human preference, objective agentic ability, rolling private evaluation and frontier exams. A model needs at least two pillars to be officially ranked, so coverage differences limit comparability."
+      - q: "How often is the data refreshed?"
+        a: "The collection pipeline syncs daily and pages are distributed through Cloudflare edge cache, so results usually reflect upstream within hours. The page shows the last sync time and the fetch time per sub-board."
+      - q: "Can I call this data directly?"
+        a: "Yes. Every leaderboard dataset is exposed as an open JSON endpoint with Access-Control-Allow-Origin: *, so browser front-ends and third-party scripts can fetch it cross-origin."
+
+sponsors:
+  zh:
+    title: "赞助与开源共建 · 支持烛夜 AI Agent 项目"
+    description: "烛夜（ZhuYe）以 Apache-2.0 协议开源。欢迎赞助跨平台 CI 构建、macOS 公证与 Windows 签名、模型评测额度、WASM 插件生态与 Python / TypeScript SDK 维护。"
+    keywords:
+      - 开源项目赞助
+      - AI 开源共建
+      - Rust 开源项目
+      - AI Agent 赞助
+  en:
+    title: "Sponsors · Support the Open-Source ZhuYe AI Agent Runtime"
+    description: "ZhuYe is Apache-2.0 open source. Sponsorship funds cross-platform CI, macOS notarization and Windows signing, model evaluation credits and SDK maintenance."
+    keywords:
+      - open source sponsorship
+      - sponsor AI project
+      - Rust open source project
+      - AI agent sponsorship
+
+pricing:
+  zh:
+    title: "大模型 API 价格对比 · 每百万 Token 成本 · 烛夜"
+    description: "按输入与输出单价对比主流大模型 API 成本，含订阅套餐折算后的每百万 Token 价格，以及能力分与价格的性价比前沿排序。"
+    keywords:
+      - 大模型 API 价格对比
+      - 模型价格
+      - token 价格
+      - API 单价对比
+      - LLM 价格排行
+    faq:
+      - q: "这些价格是官方公布的吗？"
+        a: "是。表格里的输入 / 输出单价直接取自上游价格来源（Rank 等），烛夜不做任何换算或加价；订阅折算价由套餐月费除以估算的月度 token 额度得到，仅供参考，实际用量限制请以套餐页面为准。"
+      - q: "混合成本是怎么算的？"
+        a: "混合成本按输入 75%、输出 25% 加权，与排行榜图表默认比例一致。输入输出比例更极端的场景（例如只做长文摘要）应该按自己的实际比例重算。"
+      - q: "怎么选最划算的模型？"
+        a: "先看性价比前沿上的模型：在给定预算内没有更便宜的模型能拿到同等能力分。烛夜把这些模型统一放进同一套模型组，运行时按额度与复杂度自动路由。"
+  en:
+    title: "LLM API Pricing · Cost per Million Tokens · ZhuYe"
+    description: "Compare LLM API input and output prices per million tokens, with subscription-equivalent cost, capability score and the cost-performance frontier."
+    keywords:
+      - LLM API pricing
+      - model price comparison
+      - token price
+      - AI model pricing
+      - cheap LLM API
+    faq:
+      - q: "Are these the official published prices?"
+        a: "Yes. The input and output unit prices are copied verbatim from the upstream pricing source, with no conversion or markup. Subscription-equivalent figures divide the plan price by the estimated monthly token allowance, so read the plan page before budgeting."
+      - q: "How is the blended cost calculated?"
+        a: "Blended cost weights input at 75% and output at 25%, matching the default ratio on the leaderboard chart. If your workload is unusually skewed, for example long-document summarisation, recompute it with your own ratio."
+      - q: "How do I pick the cheapest model that still performs?"
+        a: "Start from the cost-performance frontier: models where nothing cheaper scores the same or better. ZhuYe keeps them in one model group and routes between them automatically based on quota and task complexity."
+
+alternatives:
+  zh:
+    title: "Claude Code 替代方案 · 开源 AI Agent 终端"
+    description: "需要 Claude Code 的替代方案？烛夜提供纯 Rust 桌面端、终端 TUI 与 23 组无头子命令，支持导入 Claude Code / Codex 会话、共享 ~/.zhuye 配置、额度耗尽自动切池，Apache-2.0 开源。"
+    keywords:
+      - Claude Code 替代
+      - Claude Code 替代品
+      - 开源 AI Agent 终端
+      - Codex 替代
+      - Claude Code Linux
+    faq:
+      - q: "烛夜和 Claude Code 是什么关系？"
+        a: "烛夜不是 Claude Code 的复刻，而是另一套独立的开源实现，遵循 Apache-2.0。它可以把 Claude Code 与 Codex 的会话直接导入进来继续工作，两者共享同一套 ~/.zhuye 配置目录，因此你可以按习惯在两者之间无缝接力。"
+      - q: "换用烛夜能省下什么？"
+        a: "主要省在额度与自动化上：模型组内多条凭据轮转，遇到 429 或额度耗尽自动切换凭据继续跑；23 组 Headless 子命令让同一套流程可以直接进 CI，而不是只能在交互式终端里点。"
+      - q: "需要自己准备 API Key 吗？"
+        a: "需要，且完全在你自己的机器上。烛夜不托管、不中转任何请求，也不上传任何代码或提示词；原生支持 Anthropic、OpenAI、Ollama、Google AI 以及任意 OpenAI 兼容网关。"
+  en:
+    title: "Claude Code Alternative · Open-Source AI Agent Harness"
+    description: "Looking for a Claude Code alternative? ZhuYe ships a pure-Rust desktop app, a Ratatui TUI and 23 headless command groups, with Claude Code import and quota failover."
+    keywords:
+      - Claude Code alternative
+      - claude code alternatives
+      - open source AI agent terminal
+      - Codex alternative
+      - claude code Linux
+    faq:
+      - q: "How is ZhuYe related to Claude Code?"
+        a: "ZhuYe is not a re-implementation of Claude Code but an independent open-source runtime under Apache-2.0. It imports Claude Code and Codex sessions directly and shares the same ~/.zhuye configuration directory, so you can move between them without losing context."
+      - q: "What do I actually gain by switching?"
+        a: "Mostly quota headroom and automation: multiple credentials per model group rotate automatically, so a 429 or an exhausted quota swaps keys instead of stopping the run. The 23 headless command groups let the same workflow run in CI instead of only in an interactive terminal."
+      - q: "Do I need my own API keys?"
+        a: "Yes, and they never leave your machine. ZhuYe hosts and proxies nothing and uploads no code or prompts; it talks natively to Anthropic, OpenAI, Ollama, Google AI and any OpenAI-compatible gateway."
+
+faq:
+  zh:
+    title: "常见问题 · AI Agent 接入与使用 FAQ"
+    description: "关于烛夜 AI Agent 运行时的常见问题：如何接入 Python / TypeScript / Rust、如何导入 Claude Code 会话、额度耗尽如何切换模型、以及开源协议与赞助方式。"
+    keywords:
+      - AI Agent 常见问题
+      - AI Agent 接入问题
+      - 开源 AI Agent FAQ
+  en:
+    title: "FAQ · Using the ZhuYe AI Agent Runtime"
+    description: "Answers about embedding the ZhuYe AI agent runtime: Python, TypeScript and Rust integration, Claude Code session import, quota failover, licensing and sponsorship."
+    keywords:
+      - AI agent FAQ
+      - AI agent integration questions
+      - open source AI agent FAQ

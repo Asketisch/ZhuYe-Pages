@@ -1,0 +1,439 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSeo, SITE_CONFIG, type Lang } from '../../lib/site-data';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  organizationSchema,
+  softwareApplicationSchema,
+  websiteSchema,
+  webPageSchema,
+} from '../../lib/seo';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const base = en ? '/en/' : '/';
+const routePath = en ? '/en/alternatives/claude-code/' : '/alternatives/claude-code/';
+const seo = getSeo('alternatives', lang);
+
+const comparison: Array<{
+  topic: { zh: string; en: string };
+  zhuYe: { zh: string; en: string };
+  claudeCode: { zh: string; en: string };
+}> = [
+  {
+    topic: { zh: '开源协议', en: 'License' },
+    zhuYe: {
+      zh: 'Apache-2.0 开源，三仓库公开，可自行构建、审计与二次分发',
+      en: 'Apache-2.0 open source across three public repositories — you can build, audit and redistribute it',
+    },
+    claudeCode: {
+      zh: '闭源产品，按 Anthropic 商业条款分发，不提供源码',
+      en: 'Closed source, distributed under Anthropic commercial terms with no source available',
+    },
+  },
+  {
+    topic: { zh: '实现方式', en: 'Implementation' },
+    zhuYe: {
+      zh: '纯 Rust 实现：GPUI 原生桌面 + Ratatui 终端 + 可嵌入运行时',
+      en: 'Pure Rust: a native GPUI desktop app, a Ratatui terminal client and an embeddable runtime',
+    },
+    claudeCode: {
+      zh: '以 TypeScript / Node.js 实现，通过 npm 包分发',
+      en: 'Implemented in TypeScript on Node.js and distributed as an npm package',
+    },
+  },
+  {
+    topic: { zh: '模型范围', en: 'Model coverage' },
+    zhuYe: {
+      zh: 'Anthropic、OpenAI、Ollama、Google AI 与任意 OpenAI 兼容网关，一个模型组统一管理',
+      en: 'Anthropic, OpenAI, Ollama, Google AI and any OpenAI-compatible gateway under one model group',
+    },
+    claudeCode: {
+      zh: '面向 Claude 系列模型，可经 Anthropic API、Amazon Bedrock 或 Google Vertex AI 调用',
+      en: 'Targets the Claude model family, served through the Anthropic API, Amazon Bedrock or Google Vertex AI',
+    },
+  },
+  {
+    topic: { zh: '会话互操作', en: 'Session interoperability' },
+    zhuYe: {
+      zh: '可直接导入 Claude Code 与 Codex 的历史会话，继续之前的上下文',
+      en: 'Imports existing Claude Code and Codex sessions and continues from that context',
+    },
+    claudeCode: {
+      zh: '没有对外的会话导入接口，会话历史只在自身运行时内可用',
+      en: 'Exposes no session import API; transcripts stay inside its own runtime',
+    },
+  },
+  {
+    topic: { zh: '额度容灾', en: 'Quota failover' },
+    zhuYe: {
+      zh: '模型组内多凭据轮转，遇到 429 或额度耗尽自动切池，任务不中断',
+      en: 'Rotates credentials inside a model group and swaps keys on 429 or exhausted quota',
+    },
+    claudeCode: {
+      zh: '单凭据调用，遇到速率限制或额度上限时直接返回错误',
+      en: 'Calls with a single credential and surfaces an error when a rate or usage limit is hit',
+    },
+  },
+  {
+    topic: { zh: '无头与 CI', en: 'Headless and CI' },
+    zhuYe: {
+      zh: '23 组 Headless 子命令 + exec / serve / session / traces / 安全审计',
+      en: '23 headless subcommand groups plus exec, serve, session, traces and security audit',
+    },
+    claudeCode: {
+      zh: '提供 -p 无头模式与 Agent SDK，可在 CI 中脚本化调用',
+      en: 'Offers a -p headless mode and an Agent SDK for scripted CI usage',
+    },
+  },
+  {
+    topic: { zh: '端形态', en: 'Surfaces' },
+    zhuYe: {
+      zh: '120Hz GPUI 桌面窗口 + Ratatui TUI + Python / TypeScript / Rust SDK，同一套 ~/.zhuye 配置',
+      en: 'A 120Hz GPUI window, a Ratatui TUI and Python, TypeScript and Rust SDKs on one ~/.zhuye config',
+    },
+    claudeCode: {
+      zh: '以终端界面为主，没有官方原生桌面 GUI',
+      en: 'Terminal-first, with no official native desktop GUI',
+    },
+  },
+  {
+    topic: { zh: '沙箱与钩子', en: 'Sandboxing and hooks' },
+    zhuYe: {
+      zh: '系统级 Seatbelt / Landlock 沙箱 + 15 类 Hooks + 输出密钥脱敏',
+      en: 'System-level Seatbelt and Landlock sandboxes, 15 hook events and output secret redaction',
+    },
+    claudeCode: {
+      zh: '以权限模式、hooks 与可选沙箱配置为主',
+      en: 'Centred on permission modes, hooks and optional sandbox configuration',
+    },
+  },
+  {
+    topic: { zh: '扩展机制', en: 'Extension model' },
+    zhuYe: {
+      zh: 'WASM 插件沙箱 + MCP 服务器，两者可在同一会话共存',
+      en: 'WASM plugin sandbox plus MCP servers, coexisting inside the same session',
+    },
+    claudeCode: {
+      zh: '以 MCP 服务器、子代理与自定义斜杠命令为主要扩展方式',
+      en: 'Extends through MCP servers, subagents and custom slash commands',
+    },
+  },
+  {
+    topic: { zh: '离线与本地模型', en: 'Offline and local models' },
+    zhuYe: {
+      zh: '支持 Ollama 与本地模型；ZHUYE_MODEL=mock 可零联网零成本跑通全链路',
+      en: 'Runs Ollama and local models; ZHUYE_MODEL=mock exercises the full loop offline at zero cost',
+    },
+    claudeCode: {
+      zh: '依赖 Anthropic 模型服务，不提供本地模型或离线 mock 模式',
+      en: 'Depends on Anthropic model services and offers no local-model or offline mock mode',
+    },
+  },
+];
+
+const pillars: Array<{ title: string; body: string }> = [
+  {
+    title: en ? 'Bring your own keys' : '凭据完全自持',
+    body: en
+      ? 'Keys live in your own ~/.zhuye directory. ZhuYe hosts and proxies nothing, and uploads no code or prompts.'
+      : 'Key 存在你自己的 ~/.zhuye 目录。烛夜不托管、不中转任何请求，也不上传代码或提示词。',
+  },
+  {
+    title: en ? 'One config across three surfaces' : '一套配置，三端通用',
+    body: en
+      ? 'Model groups, sessions, MCP servers and safety rules are shared by the desktop app, the terminal client and the SDK, so work continues where you left it.'
+      : '模型组、会话、MCP 服务器与安全规则由桌面端、终端与 SDK 共享，工作在哪个界面中断就在哪个界面续上。',
+  },
+  {
+    title: en ? 'Automation is the default' : '自动化是默认形态',
+    body: en
+      ? 'Every interactive flow has a headless counterpart, so the same workflow runs in CI without rewriting it as a script.'
+      : '每个交互流程都有对应的无头版本，同一套工作流可以直接进 CI，不必再改写成脚本。',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema(lang),
+    websiteSchema(lang),
+    webPageSchema({ name: seo.title, description: seo.description, path: routePath, lang }),
+    breadcrumbSchema([
+      { name: en ? 'Home' : '首页', path: base },
+      { name: en ? 'Alternatives' : '替代方案', path: routePath },
+    ]),
+    softwareApplicationSchema({
+      name: 'ZhuYe',
+      alternateName: '烛夜',
+      description: seo.description,
+      path: `${base}engine/`,
+      codeRepository: SITE_CONFIG.repos.engine,
+      softwareHelp: `${SITE_CONFIG.repos.engine}#readme`,
+      programmingLanguage: 'Rust',
+      featureList: [
+        'Import Claude Code and Codex sessions',
+        'Quota-aware credential rotation',
+        '23 headless subcommand groups',
+        'Rust, Python and TypeScript SDKs',
+      ],
+    }),
+    ...(seo.faq?.length ? [faqSchema(seo.faq)] : []),
+  ],
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  lang={lang}
+  routePath={routePath}
+  zhPath="/alternatives/claude-code/"
+  enPath="/en/alternatives/claude-code/"
+  jsonLd={jsonLd}
+  keywords={seo.keywords}
+>
+  <div class="alt-page">
+    <nav class="breadcrumbs" aria-label={en ? 'Breadcrumbs' : '面包屑导航'}>
+      <a href={base}>{en ? 'Home' : '首页'}</a>
+      <span aria-hidden="true">/</span>
+      <span>{en ? 'Alternatives' : '替代方案'}</span>
+    </nav>
+
+    <header class="alt-hero">
+      <p class="night-label">{en ? 'ALTERNATIVES' : '替代方案'}</p>
+      <h1>
+        {en
+          ? 'Looking for a Claude Code alternative?'
+          : '在找 Claude Code 的替代方案？'}
+      </h1>
+      <p class="alt-lead">
+        {en
+          ? 'ZhuYe is an independent, Apache-2.0 open-source Rust runtime for AI coding agents. It is not a fork or a re-implementation of Claude Code — it is a different design that happens to import Claude Code and Codex sessions, keeps your own API keys, and ships a native desktop app next to the terminal client.'
+          : '烛夜是一套独立的、Apache-2.0 协议的开源 Rust AI Agent 运行时。它不是 Claude Code 的复刻，也不是它的分支，而是另一种设计：可以导入 Claude Code 与 Codex 的会话、凭据完全自持，并且在终端客户端之外还提供原生桌面端。'}
+      </p>
+      <div class="alt-actions">
+        <a class="button primary" href={`${base}desktop/`}>{en ? 'Download Desktop' : '下载桌面端'}</a>
+        <a class="button secondary" href={`${base}cli/`}>{en ? 'Install the CLI' : '安装终端客户端'}</a>
+        <a class="button secondary" href={`${base}engine/`}>{en ? 'Embed the runtime' : '嵌入运行时'}</a>
+      </div>
+      <p class="alt-disclaimer">
+        {en
+          ? 'ZhuYe is not affiliated with, endorsed by, or connected to Anthropic. The comparison below reflects publicly documented behaviour; Claude Code specifics follow its own official documentation.'
+          : '烛夜与 Anthropic 无任何关联，未经其认可或背书。下表基于双方公开文档整理，Claude Code 一侧以其官方文档为准。'}
+      </p>
+    </header>
+
+    <section class="alt-section" aria-labelledby="alt-compare-title">
+      <h2 id="alt-compare-title">{en ? 'Where the two differ' : '两者差在哪里'}</h2>
+      <p>
+        {en
+          ? 'The honest framing is that these are different products with different goals. Claude Code is a polished closed-source agent for Anthropic models; ZhuYe is an open harness that spans providers, surfaces and embedding targets.'
+          : '坦率地说，这是两款目标不同的产品。Claude Code 是面向 Anthropic 模型的闭源成品；烛夜是横跨多厂商、多端形态与可嵌入场景的开源 Harness。'}
+      </p>
+      <div class="alt-table-wrap">
+        <table class="alt-table">
+          <caption class="sr-only">
+            {en
+              ? 'Comparison between ZhuYe and Claude Code'
+              : '烛夜与 Claude Code 的能力对比'}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{en ? 'Area' : '维度'}</th>
+              <th scope="col">ZhuYe</th>
+              <th scope="col">Claude Code</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.map((row) => (
+              <tr>
+                <th scope="row">{en ? row.topic.en : row.topic.zh}</th>
+                <td>{en ? row.zhuYe.en : row.zhuYe.zh}</td>
+                <td>{en ? row.claudeCode.en : row.claudeCode.zh}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="alt-section" aria-labelledby="alt-pillars-title">
+      <h2 id="alt-pillars-title">{en ? 'What ZhuYe adds' : '烛夜多出来的东西'}</h2>
+      <div class="alt-pillars">
+        {pillars.map((pillar) => (
+          <article class="alt-pillar">
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="alt-section" aria-labelledby="alt-migrate-title">
+      <h2 id="alt-migrate-title">{en ? 'Migrating from Claude Code' : '从 Claude Code 迁移过来'}</h2>
+      <ol class="alt-steps">
+        <li>
+          <strong>{en ? 'Import your sessions' : '导入历史会话'}</strong>
+          <span>
+            {en
+              ? 'Point ZhuYe at your Claude Code session history and continue from the existing context instead of starting over.'
+              : '把烛夜指向 Claude Code 的会话历史，直接从已有上下文继续，而不是从头再来。'}
+          </span>
+        </li>
+        <li>
+          <strong>{en ? 'Bring your own keys' : '换用自己的 Key'}</strong>
+          <span>
+            {en
+              ? 'Add provider credentials into a model group. Multiple keys per group mean the runtime can rotate when one runs out.'
+              : '把各厂商凭据放进模型组。一个组里放多把 Key，运行时就能在额度耗尽时自动轮转。'}
+          </span>
+        </li>
+        <li>
+          <strong>{en ? 'Move the workflow to headless' : '把流程搬到无头模式'}</strong>
+          <span>
+            {en
+              ? 'Port the interactive steps onto the 23 headless command groups so the same task runs unattended in CI.'
+              : '把交互步骤迁移到 23 组无头子命令上，同一个任务就能在 CI 里无人值守地跑。'}
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    {seo.faq && seo.faq.length > 0 && (
+      <section class="alt-section" aria-labelledby="alt-faq-title">
+        <h2 id="alt-faq-title">{en ? 'Questions' : '常见问题'}</h2>
+        <div class="faq-list">
+          {seo.faq.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="alt-section alt-cta" aria-labelledby="alt-cta-title">
+      <h2 id="alt-cta-title">
+        {en ? 'Try it on your own machine' : '在自己机器上先试起来'}
+      </h2>
+      <p>
+        {en
+          ? 'ZhuYe Desktop and CLI are free, open source and self-hosted. Your keys, your code, your machine.'
+          : '烛夜桌面端与 CLI 免费、开源、可自托管。Key 是你的，代码是你的，机器也是你的。'}
+      </p>
+      <div class="alt-actions">
+        <a class="button primary" href={`${base}#download`}>{en ? 'Get the installers' : '获取安装包'}</a>
+        <a
+          class="button secondary"
+          href={SITE_CONFIG.repos.engine}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {en ? 'Read the source' : '查看源码'}
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .alt-page { padding-block: clamp(28px, 4vw, 56px) clamp(48px, 6vw, 88px); }
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .breadcrumbs a { color: var(--amber); text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .alt-hero { max-width: 860px; }
+  .alt-hero h1 {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    line-height: 1.14;
+  }
+  .alt-lead { margin: 0 0 20px; color: var(--text-muted); font-size: 1.02rem; line-height: 1.75; }
+  .alt-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .alt-disclaimer {
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .alt-section { margin-top: clamp(32px, 4vw, 56px); }
+  .alt-section h2 { margin: 0 0 12px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+  .alt-section > p { margin: 0 0 18px; color: var(--text-muted); line-height: 1.75; max-width: 820px; }
+  .alt-table-wrap { overflow-x: auto; }
+  .alt-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 0.9rem;
+  }
+  .alt-table th, .alt-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  .alt-table thead th { background: var(--surface-muted); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+  .alt-table tbody th { font-weight: 700; width: 26%; }
+  .alt-table tbody td:first-of-type { width: 37%; }
+  .alt-table tbody tr:last-child th, .alt-table tbody tr:last-child td { border-bottom: 0; }
+  .alt-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .alt-pillar {
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .alt-pillar h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--amber); }
+  .alt-pillar p { margin: 0; color: var(--text-muted); line-height: 1.75; font-size: 0.92rem; }
+  .alt-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: step; }
+  .alt-steps li {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .alt-steps strong { color: var(--amber); }
+  .alt-steps span { color: var(--text-muted); line-height: 1.75; font-size: 0.92rem; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 14px 18px;
+  }
+  .faq-item summary { cursor: pointer; font-weight: 600; }
+  .faq-item p { margin: 10px 0 0; color: var(--text-muted); line-height: 1.75; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CodePanel from '../CodePanel.astro';
 import Epigraph from '../Epigraph.astro';
@@ -6,12 +7,26 @@ import FamilyMap from '../FamilyMap.astro';
 import LightboxImage from '../LightboxImage.astro';
 import {
   getAssetImage,
+  getCliSnapshot,
+  getDesktopSnapshot,
   getHighlights,
   getProductExamples,
   getProducts,
+  getSeo,
+  SITE_CONFIG,
   type Lang,
   type ProductKey,
 } from '../../lib/site-data';
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  faqSchema,
+  organizationSchema,
+  softwareApplicationSchema,
+  softwareSourceCodeSchema,
+  webPageSchema,
+  websiteSchema,
+} from '../../lib/seo';
 import '../../styles/product.css';
 
 export interface Props {
@@ -30,6 +45,8 @@ const products = getProducts();
 const product = products[productKey][lang];
 const examples = getProductExamples();
 const highlights = getHighlights();
+const desktopSnapshot = getDesktopSnapshot();
+const cliSnapshot = getCliSnapshot();
 
 const repository = desktop ? 'ZhuYe-Desktop' : cli ? 'ZhuYe-CLI' : 'ZhuYe';
 const routePath = `${base}${productKey}/`;
@@ -57,34 +74,109 @@ const screenshot = desktop
     ? getAssetImage('hero/cli.webp')
     : null;
 
-const titlePrefix: Record<ProductKey, string> = {
-  engine: 'ZhuYe Framework · ',
-  cli: 'ZhuYe CLI · ',
-  desktop: 'ZhuYe Desktop · ',
-};
-const pageTitle = `${titlePrefix[productKey]}${en ? 'ZhuYe · Every model, one harness' : '烛夜 ZhuYe · 所有模型，一个 Harness'}`;
+const screenshotUrl = screenshot
+  ? absoluteUrl((await getImage({ src: screenshot, format: 'webp', width: 1200 })).src)
+  : undefined;
+
+const seo = getSeo(productKey, lang);
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: product.name,
-  description: product.intro,
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: engine ? 'macOS, Linux, Windows (Rust / Python / Node.js)' : 'macOS, Linux, Windows',
-  license: 'https://opensource.org/licenses/Apache-2.0',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  url: `https://zhuye.info${routePath}`,
+  '@graph': [
+    organizationSchema(lang),
+    websiteSchema(lang),
+    webPageSchema({
+      name: seo.title,
+      description: seo.description,
+      path: routePath,
+      lang,
+    }),
+    breadcrumbSchema([
+      { name: en ? 'Home' : '首页', path: base },
+      { name: product.name, path: routePath },
+    ]),
+    softwareApplicationSchema({
+      name: product.name,
+      alternateName: product.label,
+      description: seo.description,
+      path: routePath,
+      softwareVersion: desktop
+        ? String(desktopSnapshot.tag_name || '')
+        : cli
+          ? String(cliSnapshot.tag_name || '')
+          : undefined,
+      downloadUrl: desktop
+        ? `${SITE_CONFIG.repos.desktop}/releases/latest`
+        : cli
+          ? `${SITE_CONFIG.repos.cli}/releases/latest`
+          : undefined,
+      softwareHelp: product.url,
+      codeRepository: desktop
+        ? SITE_CONFIG.repos.desktop
+        : cli
+          ? SITE_CONFIG.repos.cli
+          : SITE_CONFIG.repos.engine,
+      programmingLanguage: 'Rust',
+      operatingSystem: engine ? 'macOS, Linux, Windows (Rust / Python / Node.js)' : 'macOS, Linux, Windows',
+      featureList: product.features.map(([title]) => title),
+      screenshot: screenshotUrl,
+    }),
+    ...(engine
+      ? [
+          softwareSourceCodeSchema({
+            name: 'ZhuYe',
+            description: en
+              ? 'Rust AI agent runtime with in-process embedding, headless CLI turns and Python/TypeScript SDKs.'
+              : 'Rust AI Agent 运行时，支持进程内嵌入、无头单轮调用与 Python / TypeScript SDK 接入。',
+            repository: SITE_CONFIG.repos.engine,
+            programmingLanguage: 'Rust',
+          }),
+        ]
+      : []),
+    ...(seo.faq?.length ? [faqSchema(seo.faq)] : []),
+  ],
 };
+
+const relatedLinks: Array<{ href: string; title: string; body: string }> = [
+  {
+    href: `${base}leaderboards/`,
+    title: en ? 'LLM leaderboard' : '大模型排行榜',
+    body: en
+      ? 'Composite capability scores and API prices for every officially ranked model.'
+      : '正式排位模型的综合能力分与 API 单价，全部来自公开评测。',
+  },
+  {
+    href: `${base}pricing/`,
+    title: en ? 'LLM API price comparison' : '大模型 API 价格对比',
+    body: en
+      ? 'Input and output unit prices per million tokens, side by side.'
+      : '每百万 token 的输入与输出单价，并排对比。',
+  },
+  {
+    href: `${base}faq/`,
+    title: en ? 'Integration FAQ' : '接入常见问题',
+    body: en
+      ? 'How to embed the runtime and what the published numbers mean.'
+      : '如何接入运行时，以及公开数字的具体含义。',
+  },
+];
 ---
 <BaseLayout
-  title={pageTitle}
-  description={product.intro}
+  title={seo.title}
+  description={seo.description}
   lang={lang}
   routePath={routePath}
   zhPath={zhPath}
   enPath={enPath}
   product={productKey}
   jsonLd={jsonLd}
+  keywords={seo.keywords}
+  ogExtra={{
+    'product:price:amount': '0',
+    'product:price:currency': 'USD',
+    'product:availability': 'in stock',
+    'product:brand': 'ZhuYe',
+  }}
 >
   <div class={`product-detail product-detail--${productKey}`}>
     <section class="shell product-intro">
@@ -211,6 +303,32 @@ const jsonLd = {
         </div>
       </section>
     )}
+
+    {seo.faq && seo.faq.length > 0 && (
+      <section class="shell product-faq" aria-labelledby="product-faq-title">
+        <h2 id="product-faq-title">{en ? 'Frequently asked questions' : '常见问题'}</h2>
+        <div class="product-faq-list">
+          {seo.faq.map((item) => (
+            <details class="product-faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="shell product-related" aria-labelledby="product-related-title">
+      <h2 id="product-related-title">{en ? 'Keep exploring' : '继续探索'}</h2>
+      <div class="product-related-grid">
+        {relatedLinks.map((item) => (
+          <a class="product-related-card" href={item.href}>
+            <strong>{item.title}</strong>
+            <span>{item.body}</span>
+          </a>
+        ))}
+      </div>
+    </section>
 
     <section class="product-start" id="get-started" aria-labelledby="product-start-title">
       <div class="shell product-start-inner">

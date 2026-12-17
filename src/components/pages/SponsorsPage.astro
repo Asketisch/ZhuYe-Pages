@@ -1,6 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE_CONFIG, type Lang } from '../../lib/site-data';
+import { getSeo, SITE_CONFIG, type Lang } from '../../lib/site-data';
+import {
+  breadcrumbSchema,
+  organizationSchema,
+  webPageSchema,
+  websiteSchema,
+} from '../../lib/seo';
 
 export interface Props {
   lang: Lang;
@@ -9,19 +15,36 @@ export interface Props {
 const { lang } = Astro.props;
 const en = lang === 'en';
 const routePath = en ? '/en/sponsors/' : '/sponsors/';
-const title = `${en ? 'Sponsors · ' : '赞助与合作 · '}${en ? 'ZhuYe · Every model, one harness' : '烛夜 ZhuYe · 所有模型，一个 Harness'}`;
-const description = en
-  ? 'Support the open-source development of ZhuYe, ZhuYe CLI, and ZhuYe Desktop under Apache-2.0.'
-  : '支持烛夜（ZhuYe）开源 AI Agent 运行时、CLI 与 GPUI 桌面端的开发、跨平台 CI 构建与长期维护。';
+const seo = getSeo('sponsors', lang);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema(lang),
+    websiteSchema(lang),
+    webPageSchema({
+      name: seo.title,
+      description: seo.description,
+      path: routePath,
+      lang,
+    }),
+    breadcrumbSchema([
+      { name: en ? 'Home' : '首页', path: en ? '/en/' : '/' },
+      { name: en ? 'Sponsors' : '赞助与合作', path: routePath },
+    ]),
+  ],
+};
 ---
 <BaseLayout
-  title={title}
-  description={description}
+  title={seo.title}
+  description={seo.description}
   lang={lang}
   routePath={routePath}
   zhPath="/sponsors/"
   enPath="/en/sponsors/"
   section="sponsors"
+  jsonLd={jsonLd}
+  keywords={seo.keywords}
 >
   <div class="shell sponsorship">
     <header class="sponsorship-intro">
